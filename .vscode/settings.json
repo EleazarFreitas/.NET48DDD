@@ -1,0 +1,39 @@
+{
+    // ========================================================================
+    // POR QUE ESTAS CONFIGURACOES EXISTEM
+    // ========================================================================
+    // Os seis .csproj deste projeto sao do formato CLASSICO (nao-SDK), que e o
+    // formato do .NET Framework 4.8 e e parte do que o curso ensina
+    // (packages.config, lista explicita de arquivos, atualizar-csproj.ps1).
+    //
+    // A extensao "C# Dev Kit" so entende projetos no estilo SDK e mostra, em
+    // cada .csproj, o aviso "Projetos C# antigos nao tem suporte no Kit de
+    // Desenvolvimento em C#". Nao e um erro do projeto; e um limite da
+    // extensao. Converter para SDK-style resolveria o aviso trocando o
+    // material do curso - nao e o que queremos.
+    //
+    // O que fazemos: pedir a extensao "C#" (ms-dotnettools.csharp) para usar
+    // o OmniSharp, o servidor de linguagem que entende .csproj classico, e na
+    // versao que roda sobre o .NET Framework/MSBuild completo (useModernNet
+    // = false), ja que o projeto depende do Visual Studio instalado.
+    //
+    // O aviso do C# Dev Kit em si so some desativando a extensao NESTE
+    // workspace: Extensoes > C# Dev Kit > Desabilitar (Workspace). Isso e
+    // uma acao por maquina, e nao da para expressar aqui.
+    "dotnet.server.useOmnisharp": true,
+    "omnisharp.useModernNet": false,
+    "omnisharp.defaultLaunchSolution": "GestaoPedidos.sln",
+
+    // Pastas geradas pela compilacao: fora da busca e do explorador.
+    "files.exclude": {
+        "**/bin": true,
+        "**/obj": true,
+        "**/TestResults": true
+    },
+    "search.exclude": {
+        "**/bin": true,
+        "**/obj": true,
+        "**/packages": true,
+        "**/.vs": true
+    }
+}
