@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  CAMADA DE INFRAESTRUTURA.
+
+  E aqui que a tecnologia entra: EntityFramework, ASP.NET Identity, Serilog,
+  SMTP, disco. Ela IMPLEMENTA os contratos declarados em Domain e Application.
+
+  A seta de dependencia aponta para dentro:
+      Web -> Infrastructure -> Application -> Domain
+  A Infrastructure conhece o Domain; o Domain nao sabe que ela existe.
+-->
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A1B2C3D4-0003-4000-9000-000000000003}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>GestaoPedidos.Infrastructure</RootNamespace>
+    <AssemblyName>GestaoPedidos.Infrastructure</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework">
+      <HintPath>..\..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>..\..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core">
+      <HintPath>..\..\packages\Microsoft.AspNet.Identity.Core.2.2.4\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework">
+      <HintPath>..\..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.4\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog">
+      <HintPath>..\..\packages\Serilog.2.12.0\lib\net46\Serilog.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog.Sinks.File">
+      <HintPath>..\..\packages\Serilog.Sinks.File.5.0.0\lib\net45\Serilog.Sinks.File.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web" />
+  </ItemGroup>
+  <ItemGroup>
+    <!--INICIO-COMPILE-->
+    <Compile Include="Arquivos\ArmazenamentoLocalDeArquivos.cs" />
+    <Compile Include="Dados\BancoDeDados.cs" />
+    <Compile Include="Dados\Mapeamentos\ClienteMap.cs" />
+    <Compile Include="Dados\Mapeamentos\IndiceDeBanco.cs" />
+    <Compile Include="Dados\Mapeamentos\PedidoMap.cs" />
+    <Compile Include="Dados\Mapeamentos\ProdutoMap.cs" />
+    <Compile Include="Dados\Mapeamentos\RegistroDeAuditoriaMap.cs" />
+    <Compile Include="Dados\Repositorios\AuditoriaRepositorio.cs" />
+    <Compile Include="Dados\Repositorios\ClienteRepositorio.cs" />
+    <Compile Include="Dados\Repositorios\ConsultaDeRelatorios.cs" />
+    <Compile Include="Dados\Repositorios\PedidoRepositorio.cs" />
+    <Compile Include="Dados\Repositorios\ProdutoRepositorio.cs" />
+    <Compile Include="Dados\UnidadeDeTrabalho.cs" />
+    <Compile Include="Emails\EnviadorDeEmailEmArquivo.cs" />
+    <Compile Include="Emails\EnviadorDeEmailSmtp.cs" />
+    <Compile Include="Identidade\Usuario.cs" />
+    <Compile Include="Logging\LogSerilog.cs" />
+    <Compile Include="Migrations\202609120131294_Inicial.cs" />
+    <Compile Include="Migrations\202609120131294_Inicial.Designer.cs">
+      <DependentUpon>202609120131294_Inicial.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202611111310555_AdicionaIndiceDeCidade.cs" />
+    <Compile Include="Migrations\202611111310555_AdicionaIndiceDeCidade.Designer.cs">
+      <DependentUpon>202611111310555_AdicionaIndiceDeCidade.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\CargaInicial.cs" />
+    <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Servicos\ConfiguracaoDoWebConfig.cs" />
+    <!--FIM-COMPILE-->
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Migrations\202609120131294_Inicial.resx">
+      <DependentUpon>202609120131294_Inicial.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202611111310555_AdicionaIndiceDeCidade.resx">
+      <DependentUpon>202611111310555_AdicionaIndiceDeCidade.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\GestaoPedidos.Domain\GestaoPedidos.Domain.csproj">
+      <Project>{A1B2C3D4-0001-4000-9000-000000000001}</Project>
+      <Name>GestaoPedidos.Domain</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\GestaoPedidos.Application\GestaoPedidos.Application.csproj">
+      <Project>{A1B2C3D4-0002-4000-9000-000000000002}</Project>
+      <Name>GestaoPedidos.Application</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

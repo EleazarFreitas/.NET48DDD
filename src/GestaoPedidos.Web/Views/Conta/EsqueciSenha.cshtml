@@ -1,0 +1,36 @@
+@model GestaoPedidos.Web.Models.EsqueciSenhaViewModel
+@{
+    ViewBag.Title = "Esqueci minha senha";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header">Recuperar acesso</div>
+            <div class="card-body">
+                <p class="text-muted">
+                    Informe seu e-mail. Se ele estiver cadastrado, enviaremos um link
+                    para definir uma nova senha.
+                </p>
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email", autofocus = "autofocus" })
+                        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Enviar instrucoes</button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Html.Partial("_ScriptsDeValidacao")
+}

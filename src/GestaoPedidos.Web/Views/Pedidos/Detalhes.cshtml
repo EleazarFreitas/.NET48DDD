@@ -1,0 +1,329 @@
+﻿@model GestaoPedidos.Application.Pedidos.PedidoDto
+@{
+    ViewBag.Title = "Pedido " + Model.Numero;
+}
+
+@*
+    TELA MAIS RICA DO SISTEMA: itens, totais e as acoes do ciclo de vida.
+
+    === REPARE NO PADRAO DOS BOTOES DE ACAO ===
+    Quais botoes aparecem depende do STATUS. Mas a View NAO decide as regras -
+    ela apenas pergunta coisas simples ("o status atual e Pago?").
+
+    Quem decide de verdade e o dominio: se alguem burlar a tela e enviar
+    "MarcarComoEntregue" em um pedido que nem foi pago, o metodo Pedido.
+    MarcarComoEntregue() lanca ExcecaoDeDominio e a operacao e recusada.
+
+    >>> A View esconde o botao por CONVENIENCIA.
+    >>> O dominio recusa a operacao por SEGURANCA.
+    Essa e a mesma logica de esconder o menu Admin: nunca confie so na tela.
+*@
+
+<div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+        <h1 class="h3 mb-1">Pedido @Model.Numero</h1>
+        <p class="mb-0 text-muted">
+            Cliente: <a href="@Url.Action("Detalhes", "Clientes", new { id = Model.ClienteId })">@Model.NomeDoCliente</a>
+            (<a href="@Url.Action("Index", "Pedidos", new { clienteId = Model.ClienteId })">outros pedidos</a>)
+            &middot; Criado em @Model.DataDeCriacaoUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+        </p>
+    </div>
+    <span class="badge fs-6 text-bg-@GestaoPedidos.Web.Models.AuxiliarDeStatus.CorDoBadge(Model.StatusCodigo)">
+        @Model.Status
+    </span>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.MotivoDoCancelamento))
+{
+    <div class="alert alert-danger">
+        <strong>Pedido cancelado.</strong> Motivo: @Model.MotivoDoCancelamento
+    </div>
+}
+
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Itens</span>
+                <span class="text-muted small">@Model.QuantidadeDeItens unidade(s)</span>
+            </div>
+
+            <table class="table mb-0 align-middle">
+                <thead>
+                <tr>
+                    <th>Produto</th>
+                    <th class="text-end">Preco unit.</th>
+                    <th class="text-center" style="width:140px">Qtd.</th>
+                    <th class="text-end">Subtotal</th>
+                    @if (Model.PodeSerEditado)
+                    {
+                        <th></th>
+                    }
+                </tr>
+                </thead>
+                <tbody>
+                @if (!Model.Itens.Any())
+                {
+                    <tr>
+                        @* colspan acompanha o numero real de colunas: a coluna de
+                           acoes so existe quando o pedido pode ser editado. Fixo
+                           em 5, a celula "vazava" para fora da tabela num pedido
+                           ja finalizado - detalhe pequeno, tela torta. *@
+                        <td colspan="@(Model.PodeSerEditado ? 5 : 4)" class="text-center text-muted py-4">
+                            Nenhum item. Adicione ao menos um produto para finalizar o pedido.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var item in Model.Itens)
+                    {
+                        <tr>
+                            @* NomeDoProduto e a COPIA gravada no item, nao o nome
+                               atual do cadastro. E isso que faz um pedido antigo
+                               continuar correto mesmo se o produto for renomeado. *@
+                            <td>@item.NomeDoProduto</td>
+                            <td class="text-end">@item.PrecoUnitario.ToString("C")</td>
+                            <td class="text-center">
+                                @if (Model.PodeSerEditado)
+                                {
+                                    using (Html.BeginForm("AlterarQuantidade", "Pedidos",
+                                           new { id = Model.Id }, FormMethod.Post, new { @class = "d-flex gap-1" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="produtoId" value="@item.ProdutoId" />
+                                        <input type="number" name="quantidade" value="@item.Quantidade"
+                                               min="1" max="1000" class="form-control form-control-sm" />
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary">OK</button>
+                                    }
+                                }
+                                else
+                                {
+                                    @item.Quantidade
+                                }
+                            </td>
+                            <td class="text-end">@item.Subtotal.ToString("C")</td>
+                            @if (Model.PodeSerEditado)
+                            {
+                                <td class="text-end">
+                                    @using (Html.BeginForm("RemoverItem", "Pedidos",
+                                            new { id = Model.Id }, FormMethod.Post, new { @class = "d-inline" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="produtoId" value="@item.ProdutoId" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                data-confirmar="Remover este item?">Remover</button>
+                                    }
+                                </td>
+                            }
+                        </tr>
+                    }
+                }
+                </tbody>
+            </table>
+
+            @* Adicionar item so aparece enquanto o pedido esta em RASCUNHO.
+               A invariante correspondente esta em Pedido.GarantirQuePodeAlterarItens(). *@
+            @if (Model.PodeSerEditado)
+            {
+                <div class="card-footer">
+                    @using (Html.BeginForm("AdicionarItem", "Pedidos", new { id = Model.Id }, FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="row g-2 align-items-end">
+                            <div class="col-md-7">
+                                <label class="form-label" for="produtoId">Produto</label>
+
+                                @* Este combo lista apenas produtos ATIVOS E COM
+                                   ESTOQUE (Produto.DisponivelParaVenda). O texto
+                                   de cada opcao traz o preco e o saldo, para o
+                                   usuario saber o limite antes de digitar a
+                                   quantidade.
+
+                                   Isso NAO dispensa a verificacao na finalizacao:
+                                   o estoque pode acabar entre montar o pedido e
+                                   finaliza-lo. Quem garante e ReservaDeEstoque;
+                                   o combo so evita oferecer o impossivel. *@
+                                @Html.DropDownList("produtoId", (SelectList)ViewBag.Produtos,
+                                                   "Selecione...", new { @class = "form-select" })
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label" for="quantidade">Quantidade</label>
+                                <input type="number" id="quantidade" name="quantidade" value="1"
+                                       min="1" max="1000" class="form-control" />
+                            </div>
+                            <div class="col-md-2">
+                                <button type="submit" class="btn btn-outline-primary w-100">Adicionar</button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Entrega</span>
+
+                @* O botao aparece ate o pedido ser ENVIADO. A regra de verdade
+                   esta em Pedido.AlterarEnderecoDeEntrega, que recusa pedido
+                   enviado, entregue ou cancelado - esconder o botao e so
+                   conveniencia, como em todas as outras acoes desta tela. *@
+                @if (Model.StatusCodigo != (int)StatusDoPedido.Enviado &&
+                     Model.StatusCodigo != (int)StatusDoPedido.Entregue &&
+                     Model.StatusCodigo != (int)StatusDoPedido.Cancelado)
+                {
+                    <a href="@Url.Action("AlterarEntrega", new { id = Model.Id })"
+                       class="btn btn-sm btn-outline-secondary">Alterar endereco</a>
+                }
+            </div>
+            <div class="card-body">
+                <p class="mb-0">@Model.EnderecoDeEntrega</p>
+                <p class="text-muted small mb-0 mt-2">
+                    Este endereco e uma COPIA feita no momento da venda. Alterar o
+                    cadastro do cliente nao muda os pedidos ja criados.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card mb-3">
+            <div class="card-header">Resumo</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-6">Subtotal</dt>
+                    <dd class="col-6 text-end">@Model.Subtotal.ToString("C")</dd>
+
+                    @* Desconto por volume: 5% acima de R$ 500, 10% acima de R$ 1.000.
+                       A regra e calculada na entidade Pedido (propriedade Desconto),
+                       nunca aqui. A View so exibe o numero pronto. *@
+                    <dt class="col-6">Desconto</dt>
+                    <dd class="col-6 text-end text-success">- @Model.Desconto.ToString("C")</dd>
+
+                    <dt class="col-6 fs-5 border-top pt-2">Total</dt>
+                    <dd class="col-6 fs-5 text-end border-top pt-2">@Model.Total.ToString("C")</dd>
+                </dl>
+            </div>
+        </div>
+
+        @if (Model.Pagamento != null)
+        {
+            <div class="card mb-3 border-success">
+                <div class="card-header bg-success text-white">Pagamento confirmado</div>
+                <dl class="card-body row mb-0 small">
+                    <dt class="col-5">Forma</dt><dd class="col-7">@Model.Pagamento.Forma</dd>
+                    <dt class="col-5">Valor</dt><dd class="col-7">@Model.Pagamento.Valor.ToString("C")</dd>
+                    <dt class="col-5">Data</dt>
+                    <dd class="col-7">@Model.Pagamento.DataDeConfirmacaoUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd>
+                    <dt class="col-5">Transacao</dt>
+                    <dd class="col-7"><code>@Model.Pagamento.IdentificadorDaTransacao</code></dd>
+                </dl>
+            </div>
+        }
+
+        <div class="card">
+            <div class="card-header">Acoes</div>
+            <div class="card-body d-grid gap-2">
+
+                @* RASCUNHO -> AGUARDANDO PAGAMENTO (baixa o estoque) *@
+                @if (Model.StatusCodigo == (int)StatusDoPedido.Rascunho && Model.Itens.Any())
+                {
+                    using (Html.BeginForm("Finalizar", "Pedidos", new { id = Model.Id }, FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-primary w-100"
+                                data-confirmar="Finalizar o pedido? O estoque dos itens sera baixado.">
+                            Finalizar pedido
+                        </button>
+                    }
+                }
+
+                @* AGUARDANDO PAGAMENTO -> PAGO *@
+                @if (Model.StatusCodigo == (int)StatusDoPedido.AguardandoPagamento)
+                {
+                    using (Html.BeginForm("ConfirmarPagamento", "Pedidos", new { id = Model.Id }, FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <label class="form-label" for="forma">Forma de pagamento</label>
+                        <select name="forma" id="forma" class="form-select mb-2">
+                            @foreach (FormaDePagamento valor in Enum.GetValues(typeof(FormaDePagamento)))
+                            {
+                                <option value="@((int)valor)">@valor</option>
+                            }
+                        </select>
+                        <button type="submit" class="btn btn-success w-100">Confirmar pagamento</button>
+                    }
+                }
+
+                @* PAGO -> ENVIADO *@
+                @if (Model.StatusCodigo == (int)StatusDoPedido.Pago)
+                {
+                    using (Html.BeginForm("MarcarComoEnviado", "Pedidos", new { id = Model.Id }, FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-primary w-100">Marcar como enviado</button>
+                    }
+                }
+
+                @* ENVIADO -> ENTREGUE *@
+                @if (Model.StatusCodigo == (int)StatusDoPedido.Enviado)
+                {
+                    using (Html.BeginForm("MarcarComoEntregue", "Pedidos", new { id = Model.Id }, FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-success w-100">Marcar como entregue</button>
+                    }
+                }
+
+                @* CANCELAR: possivel em qualquer status, menos Entregue e Cancelado.
+                   Se o estoque ja tiver sido baixado, o cancelamento o devolve -
+                   quem decide isso e Pedido.CancelamentoDeveReporEstoque(). *@
+                @if (Model.StatusCodigo != (int)StatusDoPedido.Entregue &&
+                     Model.StatusCodigo != (int)StatusDoPedido.Cancelado)
+                {
+                    <button type="button" class="btn btn-outline-danger w-100"
+                            data-bs-toggle="modal" data-bs-target="#modalCancelamento">
+                        Cancelar pedido
+                    </button>
+                }
+
+                <a href="@Url.Action("Index")" class="btn btn-link">Voltar para a lista</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*
+    MODAL DO BOOTSTRAP para pedir o motivo do cancelamento.
+
+    Usamos modal porque o motivo e obrigatorio (regra do dominio: Pedido.Cancelar
+    recusa motivo vazio) e um window.prompt() do navegador nao permite validacao
+    nem estilo. O modal e HTML normal - nada de JavaScript escrito por nos.
+*@
+<div class="modal fade" id="modalCancelamento" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            @using (Html.BeginForm("Cancelar", "Pedidos", new { id = Model.Id }, FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <div class="modal-header">
+                    <h5 class="modal-title">Cancelar pedido @Model.Numero</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label" for="motivo">Motivo do cancelamento</label>
+                    <textarea id="motivo" name="motivo" class="form-control" rows="3" required
+                              maxlength="500" placeholder="Descreva o motivo"></textarea>
+                    <div class="form-text">
+                        O motivo fica registrado no pedido e na trilha de auditoria.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Voltar</button>
+                    <button type="submit" class="btn btn-danger">Confirmar cancelamento</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>

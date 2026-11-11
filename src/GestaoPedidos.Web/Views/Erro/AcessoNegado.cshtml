@@ -1,0 +1,15 @@
+@{
+    ViewBag.Title = "Acesso negado";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-4">403</h1>
+    <p class="lead text-muted">
+        Voce esta autenticado, mas nao tem permissao para acessar esta area.
+    </p>
+    <p class="text-muted small">
+        Diferente do 401 ("faca login"), o 403 significa que o sistema sabe quem
+        voce e &mdash; e justamente por isso nega o acesso.
+    </p>
+    <a href="@Url.Action("Index", "Home")" class="btn btn-primary">Voltar ao inicio</a>
+</div>

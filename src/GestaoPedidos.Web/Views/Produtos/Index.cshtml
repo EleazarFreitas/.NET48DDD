@@ -1,0 +1,128 @@
+@model GestaoPedidos.Web.Models.ProdutoListaViewModel
+@{
+    ViewBag.Title = "Produtos";
+    // Dados da paginacao preparados AQUI, no bloco de cabecalho da View.
+    //
+    // Poderiam ficar no meio do markup, dentro do else, mas blocos de codigo
+    // aninhados dentro de if/else as vezes confundem o analisador do Razor -
+    // e o erro que aparece ("Unexpected { after @ character") aponta para uma
+    // linha diferente da causa, o que torna o diagnostico penoso.
+    //
+    // Preparar os dados no cabecalho e mais robusto e deixa o markup limpo:
+    // a View passa a so DESENHAR, que e o papel dela.
+    ViewBag.PaginaAtual = Model.PaginaAtual;
+    ViewBag.TotalDePaginas = Model.TotalDePaginas;
+    ViewBag.TotalDeItens = Model.TotalDeItens;
+
+    // Os parametros vem PRONTOS do ViewModel (ValoresDeRota). Esta View ja
+    // montou esse dicionario a mao; um filtro novo tinha que ser lembrado aqui
+    // E no Controller, e esquecer era silencioso (a pagina 2 perdia o filtro).
+    ViewBag.ParametrosDeFiltro = Model.ValoresDeRota();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Produtos</h1>
+    @* Esconder o botao e cosmetico: quem protege de verdade e o
+       [Authorize(Roles = "Administrador")] nas actions de escrita de
+       ProdutosController. Um Vendedor que digitar /Produtos/Novo na barra de
+       endereco recebe "acesso negado" - a View so evita oferecer um caminho
+       que vai dar errado. *@
+    @if (User.IsInRole("Administrador"))
+    {
+        <a href="@Url.Action("Novo")" class="btn btn-primary">Novo produto</a>
+    }
+</div>
+
+<form method="get" class="card card-body mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label" for="termoDeBusca">Buscar</label>
+            <input type="text" id="termoDeBusca" name="termoDeBusca" class="form-control"
+                   value="@Model.TermoDeBusca" placeholder="Nome ou SKU" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label" for="categoriaId">Categoria</label>
+            @Html.DropDownList("categoriaId", (SelectList)ViewBag.Categorias, "Todas", new { @class = "form-select" })
+        </div>
+        <div class="col-md-3">
+            <label class="form-label" for="apenasAtivos">Situacao</label>
+            <select name="apenasAtivos" id="apenasAtivos" class="form-select">
+                <option value="">Todos</option>
+                <option value="true" @(Model.ApenasAtivos == true ? "selected" : "")>Somente ativos</option>
+                <option value="false" @(Model.ApenasAtivos == false ? "selected" : "")>Somente inativos</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-outline-secondary w-100">Buscar</button>
+        </div>
+    </div>
+</form>
+
+@if (!Model.Produtos.Any())
+{
+    <div class="alert alert-info">Nenhum produto encontrado.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+        <tr>
+            <th>SKU</th>
+            <th>Produto</th>
+            <th>Categoria</th>
+            <th class="text-end">Preco</th>
+            <th class="text-end">Estoque</th>
+            <th>Situacao</th>
+            <th class="text-end">Acoes</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var produto in Model.Produtos)
+        {
+            <tr>
+                <td><code>@produto.Sku</code></td>
+                <td>@produto.Nome</td>
+                <td>@produto.NomeDaCategoria</td>
+                <td class="text-end">@produto.PrecoFormatado</td>
+                <td class="text-end">
+                    @* EstoqueBaixo e uma propriedade do DTO: a decisao de
+                       DESTACAR e de apresentacao, e por isso mora la e nao na
+                       entidade. Veja o comentario em ProdutoDto. *@
+                    <span class="@(produto.EstoqueBaixo ? "text-danger fw-bold" : "")">
+                        @produto.QuantidadeEmEstoque
+                    </span>
+                </td>
+                <td>
+                    @if (produto.Ativo)
+                    {
+                        <span class="badge text-bg-success">Ativo</span>
+                    }
+                    else
+                    {
+                        <span class="badge text-bg-secondary">Inativo</span>
+                    }
+                </td>
+                <td class="text-end text-nowrap">
+                    <a href="@Url.Action("Detalhes", new { id = produto.Id })" class="btn btn-sm btn-outline-primary">Ver</a>
+
+                    @if (User.IsInRole("Administrador"))
+                    {
+                        <a href="@Url.Action("Editar", new { id = produto.Id })" class="btn btn-sm btn-outline-secondary">Editar</a>
+
+                        using (Html.BeginForm(produto.Ativo ? "Inativar" : "Reativar", "Produtos",
+                                              new { id = produto.Id }, FormMethod.Post, new { @class = "d-inline" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm @(produto.Ativo ? "btn-outline-danger" : "btn-outline-success")">
+                                @(produto.Ativo ? "Inativar" : "Reativar")
+                            </button>
+                        }
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    @Html.Partial("_Paginacao")
+}

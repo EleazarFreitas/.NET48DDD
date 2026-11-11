@@ -1,0 +1,103 @@
+@model GestaoPedidos.Web.Models.CategoriaListaViewModel
+@{
+    ViewBag.Title = "Categorias";
+    // Dados da paginacao preparados AQUI, no bloco de cabecalho da View.
+    //
+    // Poderiam ficar no meio do markup, dentro do else, mas blocos de codigo
+    // aninhados dentro de if/else as vezes confundem o analisador do Razor -
+    // e o erro que aparece ("Unexpected { after @ character") aponta para uma
+    // linha diferente da causa, o que torna o diagnostico penoso.
+    //
+    // Preparar os dados no cabecalho e mais robusto e deixa o markup limpo:
+    // a View passa a so DESENHAR, que e o papel dela.
+    ViewBag.PaginaAtual = Model.PaginaAtual;
+    ViewBag.TotalDePaginas = Model.TotalDePaginas;
+    ViewBag.TotalDeItens = Model.TotalDeItens;
+
+    // Os parametros vem PRONTOS do ViewModel (ValoresDeRota) - mesmo padrao
+    // das outras listagens. Veja o comentario em CategoriaListaViewModel.
+    ViewBag.ParametrosDeFiltro = Model.ValoresDeRota();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Categorias</h1>
+    <a href="@Url.Action("Novo")" class="btn btn-primary">Nova categoria</a>
+</div>
+
+<form method="get" class="card card-body mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-9">
+            <label class="form-label" for="termoDeBusca">Buscar</label>
+            <input type="text" id="termoDeBusca" name="termoDeBusca" class="form-control"
+                   value="@Model.TermoDeBusca" placeholder="Nome da categoria" />
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-outline-secondary w-100">Buscar</button>
+        </div>
+    </div>
+</form>
+
+@if (!Model.Categorias.Any())
+{
+    <div class="alert alert-info">Nenhuma categoria encontrada.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Descricao</th>
+            <th>Situacao</th>
+            <th class="text-end">Acoes</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var categoria in Model.Categorias)
+        {
+            <tr>
+                <td>@categoria.Nome</td>
+                <td>@(categoria.Descricao ?? "-")</td>
+                <td>
+                    @if (categoria.Ativa)
+                    {
+                        <span class="badge text-bg-success">Ativa</span>
+                    }
+                    else
+                    {
+                        <span class="badge text-bg-secondary">Inativa</span>
+                    }
+                </td>
+                <td class="text-end text-nowrap">
+                    <a href="@Url.Action("Editar", new { id = categoria.Id })" class="btn btn-sm btn-outline-secondary">Editar</a>
+
+                    @using (Html.BeginForm(categoria.Ativa ? "Inativar" : "Reativar", "Categorias",
+                                           new { id = categoria.Id }, FormMethod.Post, new { @class = "d-inline" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm @(categoria.Ativa ? "btn-outline-warning" : "btn-outline-success")">
+                            @(categoria.Ativa ? "Inativar" : "Reativar")
+                        </button>
+                    }
+
+                    @* Excluir so aparece para Administrador - e o Controller
+                       tambem exige a role. A View esconde por conveniencia;
+                       quem protege de verdade e o [Authorize(Roles=...)]. *@
+                    @if (User.IsInRole("Administrador"))
+                    {
+                        using (Html.BeginForm("Excluir", "Categorias",
+                                              new { id = categoria.Id }, FormMethod.Post, new { @class = "d-inline" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    data-confirmar="Excluir definitivamente esta categoria?">Excluir</button>
+                        }
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    @Html.Partial("_Paginacao")
+}

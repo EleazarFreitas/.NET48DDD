@@ -1,0 +1,43 @@
+@model GestaoPedidos.Web.Models.RedefinirSenhaViewModel
+@{
+    ViewBag.Title = "Definir nova senha";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header">Definir nova senha</div>
+            <div class="card-body">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    @* O token vem do link enviado por e-mail. Ele e assinado e vale
+                       6 horas - por isso nao precisa de limite de tentativas como o
+                       codigo numerico do 2FA. *@
+                    @Html.HiddenFor(m => m.Token)
+                    @Html.HiddenFor(m => m.Email)
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.NovaSenha, new { @class = "form-label" })
+                        @Html.PasswordFor(m => m.NovaSenha, new { @class = "form-control", autofocus = "autofocus" })
+                        @Html.ValidationMessageFor(m => m.NovaSenha, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.ConfirmacaoDeSenha, new { @class = "form-label" })
+                        @Html.PasswordFor(m => m.ConfirmacaoDeSenha, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.ConfirmacaoDeSenha, "", new { @class = "text-danger" })
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Salvar nova senha</button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Html.Partial("_ScriptsDeValidacao")
+}

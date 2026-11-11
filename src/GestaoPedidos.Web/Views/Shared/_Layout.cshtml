@@ -1,0 +1,128 @@
+@*
+    LAYOUT PRINCIPAL - o "molde" de todas as telas.
+
+    Toda View que nao diga o contrario e renderizada DENTRO deste arquivo, no
+    ponto onde esta @RenderBody(). Por isso o menu, o rodape e os alertas sao
+    escritos UMA vez aqui, e nao repetidos em 40 telas.
+
+    Quem define que este e o layout padrao e Views/_ViewStart.cshtml.
+
+    === O QUE VOCE PRECISA SABER SOBRE RAZOR ===
+      @variavel          -> imprime o valor JA ESCAPADO (protege contra XSS)
+      @Html.Raw(x)       -> imprime SEM escapar. PERIGOSO - veja o aviso abaixo.
+      @{ ... }           -> bloco de codigo C#
+      @RenderBody()      -> onde a View filha e inserida
+      @RenderSection()   -> ponto de extensao opcional (ex.: scripts da pagina)
+*@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Gestao de Pedidos</title>
+    @Styles.Render("~/Content/css")
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="@Url.Action("Index", "Home")">Gestao de Pedidos</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+            @if (Request.IsAuthenticated)
+            {
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Clientes")">Clientes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Produtos")">Produtos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Categorias")">Categorias</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Pedidos")">Pedidos</a></li>
+
+                    @*
+                        AUTORIZACAO NA VIEW: o menu Admin so aparece para quem tem a role.
+
+                        >>> ATENCAO: ISTO NAO E SEGURANCA. <<<
+                        Esconder o link so melhora a experiencia - evita mostrar uma
+                        opcao que resultaria em "acesso negado". Qualquer pessoa pode
+                        digitar /Admin/Usuarios na barra de enderecos.
+                        Quem REALMENTE protege e o [Authorize(Roles = "Administrador")]
+                        em ControllerAdministrativoBase.
+
+                        Regra: autorizacao na View e cosmetica; no Controller e seguranca.
+                        Nunca dependa apenas do primeiro.
+                    *@
+                    @if (User.IsInRole("Administrador"))
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Admin</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="@Url.Action("Index", "Dashboard", new { area = "Admin" })">Painel</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("Index", "Usuarios", new { area = "Admin" })">Usuarios</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("Index", "Auditoria", new { area = "Admin" })">Auditoria</a></li>
+                            </ul>
+                        </li>
+                    }
+                </ul>
+
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            @User.Identity.Name
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="@Url.Action("Index", "Perfil")">Meu perfil</a></li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li>
+                                @*
+                                    Logout e um FORMULARIO POST, nao um link.
+                                    Com link (GET), outro site poderia deslogar o usuario
+                                    com uma simples tag <img>. Veja ContaController.Sair.
+                                *@
+                                @using (Html.BeginForm("Sair", "Conta", FormMethod.Post, new { id = "formSair" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="dropdown-item">Sair</button>
+                                }
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            }
+            else
+            {
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Login", "Conta")">Entrar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Registrar", "Conta")">Criar conta</a></li>
+                </ul>
+            }
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    @* Alertas de sucesso/erro, vindos de TempData. Centralizados aqui para
+       nao repetir o mesmo bloco de markup em cada tela. *@
+    @Html.Partial("_Alertas")
+
+    @RenderBody()
+</div>
+
+<footer class="mt-5 py-4 border-top">
+    <div class="container text-muted small">
+        Gestao de Pedidos &mdash; projeto didatico .NET Framework 4.8 / ASP.NET MVC 5.
+        <a href="@Url.Action("Sobre", "Home")">Sobre</a>
+    </div>
+</footer>
+
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/bootstrap")
+@Scripts.Render("~/bundles/app")
+
+@* RenderSection opcional: cada View pode declarar @section Scripts { ... }
+   com o JavaScript especifico dela. O "required: false" evita erro nas telas
+   que nao precisam de script proprio. *@
+@RenderSection("Scripts", required: false)
+</body>
+</html>

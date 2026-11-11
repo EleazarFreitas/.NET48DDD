@@ -1,0 +1,188 @@
+@*
+    ============================================================================
+    PAGINACAO REUTILIZAVEL (clientes, produtos, categorias, pedidos, auditoria)
+    ============================================================================
+
+    Recebe por ViewBag, e nao por model tipado, porque e usada por telas com
+    modelos diferentes. E um dos poucos lugares onde ViewBag se justifica: a
+    alternativa seria criar uma interface so para isto, implementada por cinco
+    ViewModels que nao tem mais nada em comum.
+
+    O que a tela precisa passar:
+        ViewBag.PaginaAtual         (int)
+        ViewBag.TotalDePaginas      (int)
+        ViewBag.TotalDeItens        (int)
+        ViewBag.ParametrosDeFiltro  (Dictionary<string, object>) - opcional
+        ViewBag.TamanhoDaPagina     (int) - opcional; sem ele o seletor nao aparece
+
+    === OS LINKS PRESERVAM OS FILTROS ===
+    Sem isso, o usuario filtra por "padaria", clica na pagina 2 e o filtro some.
+    E um bug classico de listagem, e o pior tipo: nada quebra, nada avisa, o
+    usuario so acha o sistema ruim. Os parametros vem prontos do ViewModel
+    (metodo ValoresDeRota) - a View nao monta query string a mao.
+
+    === POR QUE UMA JANELA DE PAGINAS, E NAO TODAS? ===
+    A versao anterior desta partial renderizava um link para CADA pagina. Com
+    40 registros isso e uma barrinha simpatica; com 200 mil registros e 8.000
+    paginas, sao 8.000 elementos <li> em cada carregamento - a pagina trava no
+    navegador, e o servidor gastou tempo montando HTML que ninguem clica.
+
+    Aqui mostramos no maximo JANELA paginas em volta da atual, mais atalhos para
+    a primeira e a ultima. O custo do HTML passa a ser constante, independente
+    do tamanho da base. E o mesmo raciocinio da paginacao no banco: nunca deixe
+    o volume de dados decidir o tamanho da resposta.
+*@
+@{
+    var paginaAtual = (int)ViewBag.PaginaAtual;
+    var totalDePaginas = (int)ViewBag.TotalDePaginas;
+    var totalDeItens = (int)ViewBag.TotalDeItens;
+
+    var parametros = ViewBag.ParametrosDeFiltro as System.Collections.Generic.Dictionary<string, object>
+                     ?? new System.Collections.Generic.Dictionary<string, object>();
+
+    var acao = ViewContext.RouteData.Values["action"].ToString();
+
+    const int janela = 2;
+    var primeiraVisivel = Math.Max(1, paginaAtual - janela);
+    var ultimaVisivel = Math.Min(totalDePaginas, paginaAtual + janela);
+
+    Func<int, RouteValueDictionary> rotaDaPagina = numero =>
+    {
+        var rota = new RouteValueDictionary(parametros);
+        rota["pagina"] = numero;
+        return rota;
+    };
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+        @if (totalDePaginas > 1)
+        {
+            <nav aria-label="Paginacao">
+                <ul class="pagination mb-0">
+                    @* "Anterior" desabilitado em vez de escondido: um botao que
+                       aparece e some faz os outros dancarem de lugar entre as
+                       paginas, e o usuario clica no botao errado. *@
+                    <li class="page-item @(paginaAtual > 1 ? "" : "disabled")">
+                        @if (paginaAtual > 1)
+                        {
+                            @Html.ActionLink("Anterior", acao, rotaDaPagina(paginaAtual - 1),
+                                             new { @class = "page-link" })
+                        }
+                        else
+                        {
+                            <span class="page-link">Anterior</span>
+                        }
+                    </li>
+
+                    @if (primeiraVisivel > 1)
+                    {
+                        <li class="page-item">
+                            @Html.ActionLink("1", acao, rotaDaPagina(1), new { @class = "page-link" })
+                        </li>
+                        if (primeiraVisivel > 2)
+                        {
+                            <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+                        }
+                    }
+
+                    @for (var pagina = primeiraVisivel; pagina <= ultimaVisivel; pagina++)
+                    {
+                        <li class="page-item @(pagina == paginaAtual ? "active" : "")">
+                            @if (pagina == paginaAtual)
+                            {
+                                @* aria-current: leitores de tela anunciam qual e a
+                                   pagina atual. Cor sozinha nao informa quem nao
+                                   enxerga - e acessibilidade tambem e correcao. *@
+                                <span class="page-link" aria-current="page">@pagina</span>
+                            }
+                            else
+                            {
+                                @Html.ActionLink(pagina.ToString(), acao, rotaDaPagina(pagina),
+                                                 new { @class = "page-link" })
+                            }
+                        </li>
+                    }
+
+                    @if (ultimaVisivel < totalDePaginas)
+                    {
+                        if (ultimaVisivel < totalDePaginas - 1)
+                        {
+                            <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+                        }
+                        <li class="page-item">
+                            @Html.ActionLink(totalDePaginas.ToString(), acao, rotaDaPagina(totalDePaginas),
+                                             new { @class = "page-link" })
+                        </li>
+                    }
+
+                    <li class="page-item @(paginaAtual < totalDePaginas ? "" : "disabled")">
+                        @if (paginaAtual < totalDePaginas)
+                        {
+                            @Html.ActionLink("Proxima", acao, rotaDaPagina(paginaAtual + 1),
+                                             new { @class = "page-link" })
+                        }
+                        else
+                        {
+                            <span class="page-link">Proxima</span>
+                        }
+                    </li>
+                </ul>
+            </nav>
+        }
+    </div>
+
+    <div class="d-flex align-items-center gap-3">
+        @if (ViewBag.TamanhoDaPagina != null)
+        {
+            var tamanhoAtual = (int)ViewBag.TamanhoDaPagina;
+
+            @* === SELETOR DE ITENS POR PAGINA ===
+               Sao LINKS, e nao um <select> com JavaScript, por dois motivos:
+               funciona sem script nenhum, e cada opcao vira uma URL que o
+               usuario pode favoritar ou compartilhar. Quando um link resolve,
+               nao escreva JavaScript.
+
+               Os valores permitidos vem de Paginacao.TamanhosPermitidos - a
+               MESMA lista que o servidor usa para validar. Se a tela oferecesse
+               opcoes por conta propria, um dia ofereceria uma que o servidor
+               recusa. *@
+            <div class="btn-group btn-group-sm" role="group" aria-label="Itens por pagina">
+                <span class="align-self-center text-muted small me-2">Por pagina:</span>
+
+                @foreach (var tamanho in GestaoPedidos.Domain.Comum.Paginacao.TamanhosPermitidos)
+                {
+                    var rota = new RouteValueDictionary(parametros);
+                    rota["tamanho"] = tamanho;
+
+                    @* Voltar para a pagina 1 ao trocar o tamanho nao e detalhe:
+                       quem esta na pagina 9 de 10 com 10 itens e passa para 50
+                       por pagina cairia numa pagina que nao existe mais, e veria
+                       uma lista vazia achando que o filtro quebrou. *@
+                    rota["pagina"] = 1;
+
+                    if (tamanho == tamanhoAtual)
+                    {
+                        <span class="btn btn-sm btn-primary disabled">@tamanho</span>
+                    }
+                    else
+                    {
+                        @Html.ActionLink(tamanho.ToString(), acao, rota,
+                                         new { @class = "btn btn-sm btn-outline-secondary" })
+                    }
+                }
+            </div>
+        }
+
+        <span class="text-muted small">
+            @if (totalDeItens == 0)
+            {
+                <text>Nenhum registro encontrado.</text>
+            }
+            else
+            {
+                <text>@totalDeItens registro(s) &middot; pagina @paginaAtual de @totalDePaginas</text>
+            }
+        </span>
+    </div>
+</div>

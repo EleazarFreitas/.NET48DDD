@@ -1,0 +1,20 @@
+@*
+    Scripts da validacao do lado do CLIENTE (unobtrusive validation).
+
+    === COMO FUNCIONA ===
+    As DataAnnotations do ViewModel ([Required], [StringLength], [Compare])
+    viram atributos data-val-* no HTML. Estes scripts leem esses atributos e
+    validam no navegador, sem ida ao servidor.
+
+    === E FUNDAMENTAL ENTENDER ===
+    Isto e CONVENIENCIA, nunca seguranca. Qualquer pessoa desativa o JavaScript,
+    ou envia a requisicao por outra ferramenta, e passa direto.
+
+    >>> A validacao do lado do cliente melhora a experiencia.
+    >>> A validacao do lado do servidor (ModelState + dominio) e a que protege.
+    >>> Voce precisa das duas, e nunca so da primeira.
+
+    So incluimos estes scripts nas telas com formulario - nao faz sentido
+    carregar em uma tela de listagem.
+*@
+@Scripts.Render("~/bundles/jqueryval")

@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  CAMADA DE DOMINIO.
+
+  Olhe a lista de referencias abaixo: sao apenas assemblies do proprio .NET.
+  NAO HA EntityFramework, NAO HA System.Web, NAO HA MVC, NAO HA pacote NuGet
+  nenhum - nem existe packages.config neste projeto.
+
+  Isso nao e detalhe de configuracao, e a garantia da arquitetura: se alguem
+  tentar usar o DbContext dentro de uma entidade, o projeto simplesmente NAO
+  COMPILA. A regra deixa de depender de disciplina e passa a ser verificada
+  pelo compilador.
+
+  Se um dia voce precisar adicionar uma referencia aqui, pare e pergunte:
+  "isso e mesmo regra de negocio, ou e infraestrutura disfarcada?"
+-->
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A1B2C3D4-0001-4000-9000-000000000001}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>GestaoPedidos.Domain</RootNamespace>
+    <AssemblyName>GestaoPedidos.Domain</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Security" />
+  </ItemGroup>
+  <ItemGroup>
+    <!--INICIO-COMPILE-->
+    <Compile Include="Auditoria\IAuditoriaRepositorio.cs" />
+    <Compile Include="Auditoria\RegistroDeAuditoria.cs" />
+    <Compile Include="Clientes\Cliente.cs" />
+    <Compile Include="Clientes\Documento.cs" />
+    <Compile Include="Clientes\Email.cs" />
+    <Compile Include="Clientes\Endereco.cs" />
+    <Compile Include="Clientes\IClienteRepositorio.cs" />
+    <Compile Include="Comum\Dinheiro.cs" />
+    <Compile Include="Comum\Entidade.cs" />
+    <Compile Include="Comum\ExcecaoDeConcorrencia.cs" />
+    <Compile Include="Comum\ExcecaoDeDominio.cs" />
+    <Compile Include="Comum\ExcecoesEspecificas.cs" />
+    <Compile Include="Comum\IUnidadeDeTrabalho.cs" />
+    <Compile Include="Comum\ObjetoDeValor.cs" />
+    <Compile Include="Comum\Paginacao.cs" />
+    <Compile Include="Comum\ResultadoPaginado.cs" />
+    <Compile Include="Pedidos\IPedidoRepositorio.cs" />
+    <Compile Include="Pedidos\ItemDoPedido.cs" />
+    <Compile Include="Pedidos\Pagamento.cs" />
+    <Compile Include="Pedidos\Pedido.cs" />
+    <Compile Include="Pedidos\ReservaDeEstoque.cs" />
+    <Compile Include="Pedidos\StatusDoPedido.cs" />
+    <Compile Include="Produtos\Categoria.cs" />
+    <Compile Include="Produtos\ICategoriaRepositorio.cs" />
+    <Compile Include="Produtos\IProdutoRepositorio.cs" />
+    <Compile Include="Produtos\Produto.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Seguranca\AssinaturaDeLinkTemporario.cs" />
+    <Compile Include="Seguranca\CodigoDeVerificacao.cs" />
+    <Compile Include="Seguranca\GeradorDeCodigoNumerico.cs" />
+    <Compile Include="Seguranca\ICodigoDeVerificacaoRepositorio.cs" />
+    <!--FIM-COMPILE-->
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

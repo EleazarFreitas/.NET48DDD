@@ -1,0 +1,110 @@
+@model GestaoPedidos.Web.Areas.Admin.Controllers.AuditoriaListaViewModel
+@{
+    ViewBag.Title = "Auditoria";
+
+    // A lista de entidades vem do ViewModel, e nao escrita direto no cabecalho
+    // do laco la embaixo. Motivo: um inicializador de array dentro dos
+    // parenteses de um foreach do Razor confunde o analisador (as chaves sao
+    // contadas como bloco de codigo), e o erro aponta para uma linha MUITO
+    // DEPOIS da causa real.
+    //
+    // (Cuidado tambem ao escrever exemplos de Razor DENTRO de um bloco de
+    // codigo: o analisador conta as chaves mesmo em linhas comentadas.)
+    var entidadesAuditaveis = GestaoPedidos.Web.Areas.Admin.Controllers.AuditoriaListaViewModel.EntidadesAuditaveis;
+
+    // Dados da paginacao preparados AQUI, no bloco de cabecalho, e nao no meio
+    // do markup. Alem de deixar a tela mais limpa, evita blocos de codigo
+    // aninhados dentro de if/else - que o analisador do Razor as vezes
+    // interpreta mal, gerando erros de sintaxe com mensagem enganosa.
+    ViewBag.PaginaAtual = Model.PaginaAtual;
+    ViewBag.TotalDePaginas = Model.TotalDePaginas;
+    ViewBag.TotalDeItens = Model.TotalDeItens;
+
+    // Os parametros vem PRONTOS do ViewModel (ValoresDeRota): mesmo padrao
+    // das outras listagens. As datas saem em yyyy-MM-dd, que e o que o
+    // input type="date" envia - antes o DateTime ia cru para a query string,
+    // na cultura do servidor, e a pagina 2 podia nao entender a pagina 1.
+    ViewBag.ParametrosDeFiltro = Model.ValoresDeRota();
+}
+
+<h1 class="h3 mb-1">Auditoria</h1>
+<p class="text-muted">
+    Trilha de negocio: <strong>quem</strong> fez <strong>o que</strong>, em qual
+    registro e quando. Nao confunda com o log tecnico (arquivos em
+    <code>App_Data/Logs</code>), que serve para diagnosticar erros.
+</p>
+
+<form method="get" class="card card-body mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label" for="termoDeBusca">Buscar</label>
+            <input type="text" id="termoDeBusca" name="termoDeBusca" class="form-control"
+                   value="@Model.TermoDeBusca" placeholder="Usuario ou detalhe" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label" for="entidade">Entidade</label>
+            <select name="entidade" id="entidade" class="form-select">
+                <option value="">Todas</option>
+                @foreach (var nome in entidadesAuditaveis)
+                {
+                    <option value="@nome" @(Model.Entidade == nome ? "selected" : "")>@nome</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label" for="dataInicial">De</label>
+            <input type="date" id="dataInicial" name="dataInicial" class="form-control"
+                   value="@(Model.DataInicial.HasValue ? Model.DataInicial.Value.ToString("yyyy-MM-dd") : "")" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label" for="dataFinal">Ate</label>
+            <input type="date" id="dataFinal" name="dataFinal" class="form-control"
+                   value="@(Model.DataFinal.HasValue ? Model.DataFinal.Value.ToString("yyyy-MM-dd") : "")" />
+        </div>
+        <div class="col-md-1">
+            <button type="submit" class="btn btn-outline-secondary w-100">Ir</button>
+        </div>
+    </div>
+</form>
+
+@if (!Model.Registros.Any())
+{
+    <div class="alert alert-info">Nenhum registro de auditoria no periodo.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-sm table-striped align-middle">
+            <thead>
+            <tr>
+                <th>Data</th>
+                <th>Usuario</th>
+                <th>Acao</th>
+                <th>Entidade</th>
+                <th>Detalhes</th>
+                <th>IP</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var registro in Model.Registros)
+            {
+                <tr>
+                    <td class="text-nowrap small">@registro.DataUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss")</td>
+                    <td class="small">@registro.UsuarioEmail</td>
+                    <td><span class="badge text-bg-light">@registro.Acao</span></td>
+                    <td class="small">@registro.Entidade @("#" + registro.EntidadeId)</td>
+                    <td class="small">@registro.Detalhes</td>
+                    <td class="small text-muted">@registro.EnderecoIp</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+
+    @Html.Partial("_Paginacao")
+}
+
+<p class="text-muted small">
+    Nao existe opcao de editar ou excluir registros nesta tela &mdash; e proposital.
+    Uma trilha que pode ser alterada nao prova nada.
+</p>

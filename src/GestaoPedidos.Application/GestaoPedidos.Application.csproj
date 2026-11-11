@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  CAMADA DE APLICACAO (casos de uso).
+
+  Dependencias: apenas GestaoPedidos.Domain e assemblies base do .NET.
+  Assim como no Domain, NAO ha packages.config: nenhum pacote NuGet, nenhum
+  EntityFramework, nenhum System.Web.
+
+  Consequencia pratica: e impossivel escrever "new DbContext()" ou usar
+  HttpContext dentro de um caso de uso - o projeto nao compilaria. As regras de
+  arquitetura ficam verificadas pelo compilador, e nao dependendo de revisao
+  humana.
+
+  Se voce precisar de algo de infraestrutura em um caso de uso (e-mail, arquivo,
+  hora atual), o caminho e: criar uma INTERFACE em Abstracoes\ e implementa-la
+  na Infrastructure.
+-->
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A1B2C3D4-0002-4000-9000-000000000002}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>GestaoPedidos.Application</RootNamespace>
+    <AssemblyName>GestaoPedidos.Application</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+  </ItemGroup>
+  <ItemGroup>
+    <!--INICIO-COMPILE-->
+    <Compile Include="Abstracoes\IArmazenamentoDeArquivos.cs" />
+    <Compile Include="Abstracoes\IConfiguracaoDaAplicacao.cs" />
+    <Compile Include="Abstracoes\IEnviadorDeEmail.cs" />
+    <Compile Include="Abstracoes\ILogAplicacao.cs" />
+    <Compile Include="Abstracoes\IRelogio.cs" />
+    <Compile Include="Abstracoes\IUsuarioAtual.cs" />
+    <Compile Include="Auditoria\AuditoriaServico.cs" />
+    <Compile Include="Categorias\CategoriaAppServico.cs" />
+    <Compile Include="Clientes\ClienteAppServico.cs" />
+    <Compile Include="Clientes\ClienteDtos.cs" />
+    <Compile Include="Clientes\IClienteAppServico.cs" />
+    <Compile Include="Pedidos\PedidoAppServico.cs" />
+    <Compile Include="Pedidos\PedidoDtos.cs" />
+    <Compile Include="Produtos\ProdutoAppServico.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Relatorios\IConsultaDeRelatorios.cs" />
+    <Compile Include="Seguranca\ServicoDeCodigoDeVerificacao.cs" />
+    <!--FIM-COMPILE-->
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\GestaoPedidos.Domain\GestaoPedidos.Domain.csproj">
+      <Project>{A1B2C3D4-0001-4000-9000-000000000001}</Project>
+      <Name>GestaoPedidos.Domain</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

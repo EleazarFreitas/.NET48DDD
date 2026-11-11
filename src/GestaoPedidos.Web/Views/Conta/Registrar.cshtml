@@ -1,0 +1,52 @@
+@model GestaoPedidos.Web.Models.RegistroViewModel
+@{
+    ViewBag.Title = "Criar conta";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header">Criar conta</div>
+            <div class="card-body">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.NomeCompleto, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.NomeCompleto, new { @class = "form-control", autofocus = "autofocus" })
+                        @Html.ValidationMessageFor(m => m.NomeCompleto, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" })
+                        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.Senha, new { @class = "form-label" })
+                        @Html.PasswordFor(m => m.Senha, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.Senha, "", new { @class = "text-danger" })
+                        <div class="form-text">
+                            Minimo 8 caracteres, com maiuscula, minuscula, numero e simbolo.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.ConfirmacaoDeSenha, new { @class = "form-label" })
+                        @Html.PasswordFor(m => m.ConfirmacaoDeSenha, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.ConfirmacaoDeSenha, "", new { @class = "text-danger" })
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Criar conta</button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Html.Partial("_ScriptsDeValidacao")
+}

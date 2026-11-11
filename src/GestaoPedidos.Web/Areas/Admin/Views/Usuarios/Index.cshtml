@@ -1,0 +1,115 @@
+@model GestaoPedidos.Web.Areas.Admin.Controllers.UsuariosListaViewModel
+@{
+    ViewBag.Title = "Usuarios";
+}
+
+<h1 class="h3 mb-3">Usuarios</h1>
+
+<form method="get" class="card card-body mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-9">
+            <label class="form-label" for="termoDeBusca">Buscar</label>
+            <input type="text" id="termoDeBusca" name="termoDeBusca" class="form-control"
+                   value="@Model.TermoDeBusca" placeholder="E-mail ou nome" />
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-outline-secondary w-100">Buscar</button>
+        </div>
+    </div>
+</form>
+
+@if (Model.LimiteAtingido)
+{
+    <div class="alert alert-warning">
+        Mostrando apenas os primeiros @Model.Usuarios.Count usuarios. Refine a busca
+        para encontrar quem nao aparece aqui.
+    </div>
+}
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+        <tr>
+            <th>Usuario</th>
+            <th>Permissoes</th>
+            <th>Situacao</th>
+            <th>Ultimo acesso</th>
+            <th class="text-end">Acoes</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var usuario in Model.Usuarios)
+        {
+            <tr>
+                <td>
+                    <div>@usuario.NomeCompleto</div>
+                    <div class="text-muted small">@usuario.Email</div>
+                </td>
+                <td>@(string.IsNullOrEmpty(usuario.Roles) ? "-" : usuario.Roles)</td>
+                <td>
+                    @if (usuario.Bloqueado)
+                    {
+                        <span class="badge text-bg-danger">Bloqueado</span>
+                    }
+                    @if (!usuario.EmailConfirmado)
+                    {
+                        <span class="badge text-bg-warning">E-mail nao confirmado</span>
+                    }
+                    @if (usuario.DoisFatoresAtivo)
+                    {
+                        <span class="badge text-bg-info">2FA</span>
+                    }
+                    @if (!usuario.Bloqueado && usuario.EmailConfirmado)
+                    {
+                        <span class="badge text-bg-success">Ativo</span>
+                    }
+                </td>
+                <td class="small">
+                    @(usuario.UltimoAcessoUtc.HasValue
+                        ? usuario.UltimoAcessoUtc.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                        : "-")
+                </td>
+                <td class="text-end text-nowrap">
+                    @* Conceder/remover role. Cada acao e AUDITADA no controller,
+                       porque alteracao de permissao e a primeira coisa que se
+                       investiga em um incidente de seguranca. *@
+                    @foreach (var role in Model.RolesDisponiveis)
+                    {
+                        var possui = usuario.Roles != null && usuario.Roles.Contains(role);
+
+                        using (Html.BeginForm("AlterarPermissao", "Usuarios",
+                               new { area = "Admin" }, FormMethod.Post, new { @class = "d-inline" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="usuarioId" value="@usuario.Id" />
+                            <input type="hidden" name="role" value="@role" />
+                            <input type="hidden" name="conceder" value="@((!possui).ToString().ToLower())" />
+                            <button type="submit" class="btn btn-sm @(possui ? "btn-secondary" : "btn-outline-secondary")"
+                                    title="@(possui ? "Remover" : "Conceder") a permissao @role">
+                                @role
+                            </button>
+                        }
+                    }
+
+                    @if (usuario.Bloqueado)
+                    {
+                        using (Html.BeginForm("Desbloquear", "Usuarios",
+                               new { area = "Admin" }, FormMethod.Post, new { @class = "d-inline" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="usuarioId" value="@usuario.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-success">Desbloquear</button>
+                        }
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<p class="text-muted small">
+    Clique em uma permissao para conceder ou remover. O sistema impede remover o
+    ultimo Administrador &mdash; caso contrario, ninguem mais conseguiria
+    administrar o sistema sem acesso direto ao banco.
+</p>

@@ -1,0 +1,83 @@
+@model GestaoPedidos.Web.Models.AlterarEntregaViewModel
+@{
+    ViewBag.Title = "Endereco de entrega - pedido " + Model.NumeroDoPedido;
+}
+
+<h1 class="h3 mb-1">Endereco de entrega</h1>
+<p class="text-muted">Pedido <code>@Model.NumeroDoPedido</code></p>
+
+@*
+    Esta tela existe porque o endereco do pedido e uma COPIA do endereco do
+    cliente, tirada no momento da venda (veja Domain/Pedidos/Pedido.cs).
+
+    A copia resolve o problema certo - um pedido de 2024 nao pode mudar de
+    destino porque o cliente se mudou em 2026 - mas, sozinha, congela tambem os
+    erros: um CEP digitado errado, ou um "manda para o meu trabalho" que chegou
+    depois. Sem esta tela, a unica saida seria cancelar o pedido e refaze-lo.
+
+    Ate QUANDO a alteracao e permitida nao esta decidido aqui: quem decide e
+    Pedido.AlterarEnderecoDeEntrega, que recusa pedido enviado, entregue ou
+    cancelado. Se alguem chegar nesta URL com um pedido ja enviado, a mensagem
+    de erro vem do dominio - a tela nao precisa repetir a regra.
+*@
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    @Html.LabelFor(m => m.Cep, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Cep, new { @class = "form-control", data_mascara = "cep", autofocus = "autofocus" })
+                    @Html.ValidationMessageFor(m => m.Cep, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-7">
+                    @Html.LabelFor(m => m.Logradouro, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Logradouro, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Logradouro, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-2">
+                    @Html.LabelFor(m => m.NumeroDoEndereco, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.NumeroDoEndereco, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.NumeroDoEndereco, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(m => m.Complemento, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Complemento, new { @class = "form-control" })
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(m => m.Bairro, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Bairro, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Bairro, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3">
+                    @Html.LabelFor(m => m.Cidade, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Cidade, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Cidade, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-1">
+                    @Html.LabelFor(m => m.Uf, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Uf, new { @class = "form-control", maxlength = "2" })
+                    @Html.ValidationMessageFor(m => m.Uf, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Salvar endereco</button>
+        <a href="@Url.Action("Detalhes", new { id = Model.PedidoId })" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+
+    <p class="text-muted small mt-3">
+        A alteracao fica registrada na trilha de auditoria, com o endereco anterior
+        e o novo.
+    </p>
+}
+
+@section Scripts {
+    @Html.Partial("_ScriptsDeValidacao")
+}

@@ -1,0 +1,8 @@
+@*
+    Roda ANTES de toda View, definindo o layout padrao.
+    Sem este arquivo, seria preciso repetir "Layout = ..." em cada .cshtml.
+    Uma View pode sobrescrever definindo Layout = null (ex.: retorno parcial).
+*@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}

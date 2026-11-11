@@ -1,0 +1,129 @@
+﻿@model GestaoPedidos.Web.Models.PedidoListaViewModel
+@{
+    ViewBag.Title = "Pedidos";
+
+    // Dados da paginacao preparados AQUI, no bloco de cabecalho da View.
+    //
+    // Poderiam ficar no meio do markup, dentro do else, mas blocos de codigo
+    // aninhados dentro de if/else as vezes confundem o analisador do Razor -
+    // e o erro que aparece ("Unexpected { after @ character") aponta para uma
+    // linha diferente da causa, o que torna o diagnostico penoso.
+    //
+    // Preparar os dados no cabecalho e mais robusto e deixa o markup limpo:
+    // a View passa a so DESENHAR, que e o papel dela.
+    ViewBag.PaginaAtual = Model.PaginaAtual;
+    ViewBag.TotalDePaginas = Model.TotalDePaginas;
+    ViewBag.TotalDeItens = Model.TotalDeItens;
+    ViewBag.TamanhoDaPagina = Model.TamanhoDaPagina;
+    ViewBag.ParametrosDeFiltro = Model.ValoresDeRota();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Pedidos</h1>
+    <a href="@Url.Action("Novo")" class="btn btn-primary">Novo pedido</a>
+</div>
+
+<form method="get" class="card card-body mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label" for="termoDeBusca">Numero</label>
+            <input type="text" id="termoDeBusca" name="termoDeBusca" class="form-control"
+                   value="@Model.TermoDeBusca" placeholder="PED-2026-000001" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label" for="status">Status</label>
+            @* Os textos vem de PedidoDto.DescreverStatus - os MESMOS que
+               aparecem no badge de cada linha. Escrever "@valor" aqui (o nome
+               do enum) mostraria "AguardandoPagamento" no filtro e "Aguardando
+               pagamento" na tabela: dois vocabularios para a mesma coisa, na
+               mesma tela. *@
+            <select name="status" id="status" class="form-select">
+                <option value="">Todos</option>
+                @foreach (var status in GestaoPedidos.Web.Models.PedidoListaViewModel.StatusDisponiveis())
+                {
+                    <option value="@status.Key" @(Model.Status == status.Key ? "selected" : "")>@status.Value</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label" for="dataInicial">De</label>
+            <input type="date" id="dataInicial" name="dataInicial" class="form-control"
+                   value="@(Model.DataInicial.HasValue ? Model.DataInicial.Value.ToString("yyyy-MM-dd") : "")" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label" for="dataFinal">Ate</label>
+            <input type="date" id="dataFinal" name="dataFinal" class="form-control"
+                   value="@(Model.DataFinal.HasValue ? Model.DataFinal.Value.ToString("yyyy-MM-dd") : "")" />
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-outline-secondary w-100">Buscar</button>
+        </div>
+    </div>
+
+    @* Filtros que nao tem campo visivel precisam viajar escondidos, senao a
+       busca os apaga. Formulario GET envia somente o que esta dentro dele. *@
+    @if (Model.ClienteId.HasValue)
+    {
+        <input type="hidden" name="clienteId" value="@Model.ClienteId.Value" />
+    }
+    @if (Model.TamanhoDaPagina != GestaoPedidos.Domain.Comum.Paginacao.TamanhoPadrao)
+    {
+        <input type="hidden" name="tamanho" value="@Model.TamanhoDaPagina" />
+    }
+</form>
+
+@* O filtro por cliente nao tem campo proprio: ele chega pela URL, dos links
+   "ver pedidos deste cliente" da tela de cliente. Quando esta ativo, a tela
+   precisa DIZER isso - senao o usuario ve uma lista curta e conclui que o
+   sistema perdeu pedidos. Filtro invisivel e filtro que assusta. *@
+@if (Model.ClienteId.HasValue)
+{
+    <div class="alert alert-secondary d-flex justify-content-between align-items-center">
+        <span>Mostrando apenas os pedidos de um cliente.</span>
+        <a href="@Url.Action("Index")" class="btn btn-sm btn-outline-secondary">Ver todos os pedidos</a>
+    </div>
+}
+
+@if (!Model.Pedidos.Any())
+{
+    <div class="alert alert-info">Nenhum pedido encontrado.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+        <tr>
+            <th>Numero</th>
+            <th>Cliente</th>
+            <th>Data</th>
+            <th>Status</th>
+            <th class="text-end">Itens</th>
+            <th class="text-end">Total</th>
+            <th class="text-end"></th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var pedido in Model.Pedidos)
+        {
+            <tr>
+                <td><code>@pedido.Numero</code></td>
+                <td>@pedido.NomeDoCliente</td>
+                <td>@pedido.DataDeCriacaoUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                <td>
+                    @* A cor do badge e decisao visual; o texto vem pronto do DTO. *@
+                    <span class="badge text-bg-@GestaoPedidos.Web.Models.AuxiliarDeStatus.CorDoBadge(pedido.StatusCodigo)">
+                        @pedido.Status
+                    </span>
+                </td>
+                <td class="text-end">@pedido.QuantidadeDeItens</td>
+                <td class="text-end">@pedido.Total.ToString("C")</td>
+                <td class="text-end">
+                    <a href="@Url.Action("Detalhes", new { id = pedido.Id })" class="btn btn-sm btn-outline-primary">Abrir</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    @Html.Partial("_Paginacao")
+}

@@ -1,0 +1,111 @@
+/*
+    ESTILOS DO PROJETO.
+
+    === ORGANIZACAO DE CSS ===
+    Este arquivo contem APENAS o que o Bootstrap nao resolve. Antes de escrever
+    qualquer regra aqui, verifique se ja existe uma classe utilitaria do
+    Bootstrap (mb-3, text-end, d-flex...). Reescrever o que o framework ja faz e
+    a forma mais rapida de acabar com um CSS que ninguem entende.
+
+    === POR QUE NAO ESTILO INLINE NAS VIEWS? ===
+    Porque style="..." espalhado pelas telas nao pode ser reaproveitado, nao
+    pode ser sobrescrito por tema e obriga a caçar o mesmo ajuste em 20 arquivos.
+    Ha pouquissimas excecoes neste projeto, todas para um valor unico e pontual
+    (uma altura maxima de imagem, por exemplo).
+*/
+
+/* ---------------------------------------------------------------
+   VALIDACAO
+   O jquery.validate.unobtrusive aplica estas classes automaticamente.
+   O Bootstrap 5 usa outros nomes (is-invalid / invalid-feedback), entao
+   fazemos a ponte aqui - sem isso, os campos com erro nao ficariam
+   destacados e o usuario so veria a mensagem em texto.
+   --------------------------------------------------------------- */
+.input-validation-error {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 .2rem rgba(220, 53, 69, .15);
+}
+
+.field-validation-error {
+    display: block;
+    margin-top: .25rem;
+    font-size: .875rem;
+    color: #dc3545;
+}
+
+.validation-summary-errors ul {
+    margin-bottom: 0;
+    padding-left: 1.1rem;
+}
+
+/* Esconde o resumo de validacao quando nao ha erro nenhum.
+   Sem isto, uma caixa vermelha vazia aparece no topo do formulario. */
+.validation-summary-valid {
+    display: none;
+}
+
+/* ---------------------------------------------------------------
+   AJUSTES GERAIS
+   --------------------------------------------------------------- */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Empurra o rodape para baixo mesmo em paginas curtas. */
+body > .container {
+    flex: 1 0 auto;
+}
+
+.table > :not(caption) > * > * {
+    vertical-align: middle;
+}
+
+/* Indicador de carregamento usado nas chamadas AJAX (Scripts/app/comum.js). */
+.carregando {
+    position: relative;
+    pointer-events: none;
+    opacity: .6;
+}
+
+.carregando::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: -.625rem 0 0 -.625rem;
+    border: 2px solid #0d6efd;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: girar .75s linear infinite;
+}
+
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
+
+/* Lista do autocomplete de clientes (Scripts/app/pedidos.js). */
+.sugestoes {
+    position: absolute;
+    z-index: 1050;
+    width: 100%;
+    max-height: 260px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: .375rem;
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .1);
+}
+
+.sugestoes .item {
+    padding: .5rem .75rem;
+    cursor: pointer;
+}
+
+.sugestoes .item:hover,
+.sugestoes .item.ativo {
+    background: #e9ecef;
+}

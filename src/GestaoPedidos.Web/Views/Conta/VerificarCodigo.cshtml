@@ -1,0 +1,71 @@
+@model GestaoPedidos.Web.Models.VerificacaoDeCodigoViewModel
+@{
+    ViewBag.Title = "Verificacao em duas etapas";
+}
+
+@*
+    TELA DO SEGUNDO FATOR (2FA).
+
+    REPARE NO QUE NAO EXISTE NESTE FORMULARIO: nao ha campo com o Id nem com o
+    e-mail do usuario. A identidade de quem esta sendo autenticado vem do COOKIE
+    TEMPORARIO de 2FA, criado pelo OWIN quando a senha foi validada.
+
+    Se o Id viesse em um input escondido, qualquer pessoa poderia troca-lo pelo
+    Id de outro usuario e tentar adivinhar o codigo alheio.
+*@
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header">Verificacao em duas etapas</div>
+            <div class="card-body">
+                <p class="text-muted">
+                    Enviamos um codigo de 6 digitos para o seu e-mail.
+                    Ele expira em 5 minutos.
+                </p>
+
+                @using (Html.BeginForm("VerificarCodigo", "Conta", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.LembrarDeMim)
+                    @Html.HiddenFor(m => m.UrlDeRetorno)
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.Codigo, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.Codigo, new
+                        {
+                            @class = "form-control form-control-lg text-center",
+                            autocomplete = "one-time-code",
+                            inputmode = "numeric",
+                            maxlength = "6",
+                            autofocus = "autofocus"
+                        })
+                        @Html.ValidationMessageFor(m => m.Codigo, "", new { @class = "text-danger" })
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Confirmar</button>
+                }
+
+                <hr />
+
+                @using (Html.BeginForm("ReenviarCodigo", "Conta",
+                        new { lembrarDeMim = Model.LembrarDeMim, urlDeRetorno = Model.UrlDeRetorno }, FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-link p-0">Reenviar codigo</button>
+                }
+            </div>
+        </div>
+
+        <div class="alert alert-info mt-3 small">
+            <strong>Em desenvolvimento</strong>, o e-mail nao e enviado de verdade:
+            ele e gravado como arquivo <code>.eml</code> na pasta
+            <code>App_Data/Emails</code> do projeto Web. Abra o arquivo mais
+            recente para ler o codigo.
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Html.Partial("_ScriptsDeValidacao")
+}

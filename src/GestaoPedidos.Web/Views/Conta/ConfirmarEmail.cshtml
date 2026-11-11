@@ -1,0 +1,36 @@
+@{
+    ViewBag.Title = "Confirmar e-mail";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header">Confirme seu e-mail</div>
+            <div class="card-body">
+                <p class="text-muted">
+                    Enviamos um codigo de 6 digitos para <strong>@ViewBag.Email</strong>.
+                </p>
+
+                @using (Html.BeginForm("ConfirmarEmail", "Conta", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="email" value="@ViewBag.Email" />
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                    <div class="mb-3">
+                        <label class="form-label" for="codigo">Codigo de verificacao</label>
+                        <input type="text" id="codigo" name="codigo" maxlength="6" inputmode="numeric"
+                               class="form-control form-control-lg text-center" autofocus />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Confirmar</button>
+                }
+            </div>
+        </div>
+
+        <div class="alert alert-info mt-3 small">
+            Em desenvolvimento, leia o codigo no arquivo <code>.eml</code> mais recente
+            dentro de <code>App_Data/Emails</code>.
+        </div>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+# ============================================================================
+# FINAIS DE LINHA - a mesma regra para todo mundo, independente do core.autocrlf
+# ============================================================================
+# Sem este arquivo, cada maquina decide sozinha (pela configuracao global
+# core.autocrlf) se grava CRLF ou LF, e o repositorio vira uma mistura: diffs
+# com o arquivo inteiro alterado e "warning: LF will be replaced by CRLF" em
+# todo commit. "text=auto" faz o Git normalizar para LF no repositorio e
+# devolver no final de linha nativo do sistema operacional no checkout.
+* text=auto
+
+# Arquivos que o Visual Studio prefere em CRLF, inclusive no Linux/macOS.
+*.sln     text eol=crlf
+*.csproj  text eol=crlf
+
+# Binarios: nunca normalizar.
+*.exe  binary
+*.dll  binary
+*.png  binary
+*.jpg  binary
+*.gif  binary
+*.ico  binary
+*.pfx  binary
+*.snk  binary

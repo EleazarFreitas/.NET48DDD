@@ -1,0 +1,95 @@
+@model GestaoPedidos.Web.Models.ProdutoFormViewModel
+@{
+    ViewBag.Title = Model.EhEdicao ? "Editar produto" : "Novo produto";
+}
+
+<h1 class="h3 mb-4">@ViewBag.Title</h1>
+
+@*
+    UPLOAD DE ARQUIVO: repare no enctype = "multipart/form-data".
+
+    >>> SEM ESSE ATRIBUTO O ARQUIVO NAO E ENVIADO. <<<
+    O formulario submete normalmente, os outros campos chegam certinhos e a
+    propriedade Imagem chega NULA - sem erro nenhum. E um dos bugs mais
+    frustrantes de quem esta aprendendo, porque nada indica o que houve.
+*@
+@using (Html.BeginForm(Model.EhEdicao ? "Editar" : "Novo", "Produtos",
+                       Model.EhEdicao ? new { id = Model.Id } : null,
+                       FormMethod.Post,
+                       new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Id)
+    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-8">
+                    @Html.LabelFor(m => m.Nome, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Nome, new { @class = "form-control", autofocus = "autofocus" })
+                    @Html.ValidationMessageFor(m => m.Nome, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    @Html.LabelFor(m => m.Sku, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Sku, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Sku, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-12">
+                    @Html.LabelFor(m => m.Descricao, new { @class = "form-label" })
+                    @Html.TextAreaFor(m => m.Descricao, new { @class = "form-control", rows = 3 })
+                </div>
+
+                <div class="col-md-4">
+                    @Html.LabelFor(m => m.CategoriaId, new { @class = "form-label" })
+                    @Html.DropDownListFor(m => m.CategoriaId, (SelectList)ViewBag.Categorias,
+                                          "Selecione...", new { @class = "form-select" })
+                    @Html.ValidationMessageFor(m => m.CategoriaId, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    @Html.LabelFor(m => m.Preco, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Preco, new { @class = "form-control", type = "number", step = "0.01", min = "0.01" })
+                    @Html.ValidationMessageFor(m => m.Preco, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    @Html.LabelFor(m => m.QuantidadeEmEstoque, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.QuantidadeEmEstoque, new { @class = "form-control", type = "number", min = "0" })
+                    @Html.ValidationMessageFor(m => m.QuantidadeEmEstoque, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.Imagem, new { @class = "form-label" })
+                    <input type="file" name="Imagem" class="form-control" accept="image/*" />
+                    <div class="form-text">
+                        @* accept="image/*" e apenas um filtro do seletor de arquivos.
+                           A validacao REAL (extensao permitida, magic bytes, tamanho)
+                           acontece no servidor, em ArmazenamentoLocalDeArquivos. *@
+                        A validacao de tipo e tamanho tambem e feita no servidor.
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.UrlDaImagemAtual))
+                {
+                    <div class="col-md-6">
+                        <label class="form-label">Imagem atual</label>
+                        <div><img src="@Model.UrlDaImagemAtual" alt="Imagem do produto" class="img-thumbnail" style="max-height:120px" /></div>
+                        <div class="form-text">Envie um arquivo novo apenas se quiser substituir.</div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a href="@Url.Action("Index")" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+}
+
+@section Scripts {
+    @Html.Partial("_ScriptsDeValidacao")
+}

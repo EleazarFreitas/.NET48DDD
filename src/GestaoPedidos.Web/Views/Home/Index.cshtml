@@ -1,0 +1,85 @@
+@model GestaoPedidos.Application.Relatorios.ResumoDoDashboard
+@{
+    ViewBag.Title = "Painel";
+}
+
+<h1 class="h3 mb-4">Painel</h1>
+
+@* Cada card apenas exibe um numero JA calculado pelo banco (GROUP BY/COUNT).
+   Nenhuma conta acontece aqui - a View desenha, nao calcula. *@
+<div class="row g-3 mb-4">
+    <div class="col-md-4 col-lg-2">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <div class="display-6">@Model.TotalDeClientesAtivos</div>
+                <div class="text-muted small">Clientes ativos</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <div class="display-6">@Model.TotalDeProdutosAtivos</div>
+                <div class="text-muted small">Produtos ativos</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <div class="display-6 text-warning">@Model.PedidosAguardandoPagamento</div>
+                <div class="text-muted small">Aguardando pagamento</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <div class="display-6">@Model.PedidosNoMes</div>
+                <div class="text-muted small">Pedidos no mes</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <div class="h4 mt-3 text-success">@Model.FaturamentoNoMes.ToString("C")</div>
+                <div class="text-muted small">Faturamento no mes</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <div class="display-6 text-danger">@Model.ProdutosComEstoqueBaixo</div>
+                <div class="text-muted small">Estoque baixo</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Comecar</div>
+            <div class="list-group list-group-flush">
+                <a href="@Url.Action("Novo", "Pedidos")" class="list-group-item list-group-item-action">Criar um pedido</a>
+                <a href="@Url.Action("Novo", "Clientes")" class="list-group-item list-group-item-action">Cadastrar um cliente</a>
+                <a href="@Url.Action("Novo", "Produtos")" class="list-group-item list-group-item-action">Cadastrar um produto</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Estudando o projeto?</div>
+            <div class="card-body">
+                <p class="mb-1">A trilha completa esta em <code>docs/docs.md</code>.</p>
+                <p class="mb-0 text-muted small">
+                    Sugestao de leitura do codigo, nesta ordem:
+                    <code>ClientesController</code> &rarr; <code>ClienteAppServico</code> &rarr;
+                    <code>Cliente</code> (dominio) &rarr; <code>ClienteRepositorio</code>.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

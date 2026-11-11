@@ -1,0 +1,180 @@
+@model GestaoPedidos.Web.Models.ClienteListaViewModel
+@{
+    ViewBag.Title = "Clientes";
+    // Dados da paginacao preparados AQUI, no bloco de cabecalho da View.
+    //
+    // Poderiam ficar no meio do markup, dentro do else, mas blocos de codigo
+    // aninhados dentro de if/else as vezes confundem o analisador do Razor -
+    // e o erro que aparece ("Unexpected { after @ character") aponta para uma
+    // linha diferente da causa, o que torna o diagnostico penoso.
+    //
+    // Preparar os dados no cabecalho e mais robusto e deixa o markup limpo:
+    // a View passa a so DESENHAR, que e o papel dela.
+    ViewBag.PaginaAtual = Model.PaginaAtual;
+    ViewBag.TotalDePaginas = Model.TotalDePaginas;
+    ViewBag.TotalDeItens = Model.TotalDeItens;
+    ViewBag.TamanhoDaPagina = Model.TamanhoDaPagina;
+
+    // Os parametros vem PRONTOS do ViewModel (ValoresDeRota), e nao montados
+    // aqui. Quando um filtro novo nasce, ele entra em um lugar so - a View nao
+    // precisa ser lembrada, e os links de paginacao nunca perdem um filtro.
+    ViewBag.ParametrosDeFiltro = Model.ValoresDeRota();
+
+    var cidades = ViewBag.Cidades as IReadOnlyList<string> ?? new List<string>();
+}
+
+@*
+    VIEW DE LISTAGEM DE REFERENCIA.
+    Demonstra: filtro, busca, tabela, paginacao e acoes com POST.
+
+    === REGRA MAIS IMPORTANTE DESTE ARQUIVO ===
+    NAO EXISTE REGRA DE NEGOCIO AQUI. A View apenas DESENHA o que o Controller
+    entregou. Voce nao vai encontrar calculo de total, decisao de quem pode o
+    que, nem acesso a banco.
+
+    O unico "if" permitido e de APRESENTACAO ("mostrar o botao Reativar ou o
+    botao Inativar?"), que e uma decisao visual, nao de negocio.
+*@
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Clientes</h1>
+    <a href="@Url.Action("Novo")" class="btn btn-primary">Novo cliente</a>
+</div>
+
+@* FILTRO - formulario GET.
+   GET e o verbo certo aqui: filtrar apenas LE dados, nao altera nada. Como
+   bonus, a URL resultante (?termoDeBusca=padaria) pode ser salva nos favoritos
+   e compartilhada. Formulario GET nao precisa de token anti-forgery. *@
+<form method="get" class="card card-body mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            @Html.LabelFor(m => m.TermoDeBusca, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.TermoDeBusca, new { @class = "form-control", placeholder = "Nome, e-mail ou CPF/CNPJ" })
+        </div>
+
+        @* FILTRO POR CIDADE - combo, e nao campo livre.
+           A lista vem de "SELECT DISTINCT Cidade" (ClienteRepositorio.ListarCidades),
+           entao o usuario so escolhe cidades que existem: nao ha como filtrar
+           por "Sao Paolo" e concluir que o sistema perdeu os clientes.
+
+           O servidor ainda trata o valor como texto qualquer - combo e
+           conveniencia de tela, e tela nao valida nada de verdade. *@
+        <div class="col-md-3">
+            @Html.LabelFor(m => m.Cidade, new { @class = "form-label" })
+            <select name="cidade" class="form-select">
+                <option value="">Todas as cidades</option>
+                @foreach (var cidade in cidades)
+                {
+                    <option value="@cidade" @(Model.Cidade == cidade ? "selected" : "")>@cidade</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            @Html.LabelFor(m => m.ApenasAtivos, new { @class = "form-label" })
+            <select name="apenasAtivos" class="form-select">
+                <option value="">Todos</option>
+                <option value="true" @(Model.ApenasAtivos == true ? "selected" : "")>Somente ativos</option>
+                <option value="false" @(Model.ApenasAtivos == false ? "selected" : "")>Somente inativos</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-outline-secondary w-100">Buscar</button>
+        </div>
+    </div>
+
+    @* O "itens por pagina" escolhido precisa SOBREVIVER a uma nova busca.
+       Sem este campo escondido, o usuario seleciona 50 por pagina, digita um
+       termo, clica em Buscar e volta para 25 - sem entender por que. Formulario
+       GET so envia o que esta dentro dele. *@
+    @if (Model.TamanhoDaPagina != GestaoPedidos.Domain.Comum.Paginacao.TamanhoPadrao)
+    {
+        <input type="hidden" name="tamanho" value="@Model.TamanhoDaPagina" />
+    }
+</form>
+
+@if (!Model.Clientes.Any())
+{
+    @* Estado vazio com mensagem util. Uma tabela vazia sem explicacao faz o
+       usuario achar que o sistema quebrou. *@
+    <div class="alert alert-info">
+        Nenhum cliente encontrado com os filtros informados.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+            <tr>
+                <th>Nome</th>
+                <th>CPF/CNPJ</th>
+                <th>E-mail</th>
+                <th>Cidade/UF</th>
+                <th>Situacao</th>
+                <th class="text-end">Acoes</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var cliente in Model.Clientes)
+            {
+                <tr>
+                    @*
+                        @cliente.Nome imprime o valor ESCAPADO automaticamente.
+                        Se o nome fosse <script>alert('xss')</script>, o Razor
+                        geraria &lt;script&gt;... e o navegador exibiria o texto
+                        em vez de EXECUTAR o script.
+
+                        >>> ESSA PROTECAO SO SOME SE VOCE USAR @Html.Raw(). <<<
+                        Use Html.Raw apenas com conteudo que VOCE gerou e sabe
+                        ser seguro. Nunca com texto vindo do usuario ou do banco.
+                    *@
+                    <td>@cliente.Nome</td>
+                    <td>@cliente.DocumentoFormatado</td>
+                    <td>@cliente.Email</td>
+                    <td>@cliente.Cidade/@cliente.Uf</td>
+                    <td>
+                        @if (cliente.Ativo)
+                        {
+                            <span class="badge text-bg-success">Ativo</span>
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-secondary">Inativo</span>
+                        }
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <a href="@Url.Action("Detalhes", new { id = cliente.Id })" class="btn btn-sm btn-outline-primary">Ver</a>
+                        <a href="@Url.Action("Editar", new { id = cliente.Id })" class="btn btn-sm btn-outline-secondary">Editar</a>
+
+                        @*
+                            Inativar/Reativar sao FORMULARIOS POST, nunca links.
+
+                            Se fossem links (GET), qualquer coisa que percorra a
+                            pagina - um pre-carregador do navegador, um antivirus,
+                            um rastreador - poderia inativar clientes ao "visitar"
+                            os links. Ja aconteceu em sistemas reais.
+
+                            O @Html.AntiForgeryToken() dentro do form e o que
+                            satisfaz o filtro global anti-CSRF.
+                        *@
+                        @using (Html.BeginForm(cliente.Ativo ? "Inativar" : "Reativar", "Clientes",
+                                               new { id = cliente.Id }, FormMethod.Post, new { @class = "d-inline" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <button type="submit"
+                                    class="btn btn-sm @(cliente.Ativo ? "btn-outline-danger" : "btn-outline-success")"
+                                    data-confirmar="@(cliente.Ativo ? "Inativar este cliente?" : "Reativar este cliente?")">
+                                @(cliente.Ativo ? "Inativar" : "Reativar")
+                            </button>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+
+    @Html.Partial("_Paginacao")
+}

@@ -1,0 +1,169 @@
+@model GestaoPedidos.Web.Models.ClienteFormViewModel
+@{
+    ViewBag.Title = Model.EhEdicao ? "Editar cliente" : "Novo cliente";
+}
+
+@*
+    FORMULARIO DE REFERENCIA.
+
+    O MESMO arquivo atende "Novo" e "Editar" - as duas telas sao identicas, a
+    unica diferenca e para onde o POST vai. Criar dois .cshtml quase iguais
+    significaria corrigir todo ajuste em dois lugares (e esquecer um deles).
+
+    === OS HELPERS DO RAZOR E POR QUE USA-LOS ===
+      Html.LabelFor          -> le o [Display(Name=...)] do ViewModel
+      Html.TextBoxFor        -> gera o input com o name correto para o binding
+      Html.ValidationMessageFor -> onde a mensagem de erro do campo aparece
+
+    Escrever <input name="Nome"> a mao funciona ate alguem renomear a
+    propriedade: o helper quebra a COMPILACAO, o HTML escrito a mao quebra
+    silenciosamente em producao (o campo simplesmente chega vazio).
+*@
+
+<h1 class="h3 mb-4">@ViewBag.Title</h1>
+
+@using (Html.BeginForm(Model.EhEdicao ? "Editar" : "Novo", "Clientes",
+                       Model.EhEdicao ? new { id = Model.Id } : null, FormMethod.Post, null))
+{
+    @* OBRIGATORIO em todo formulario POST. Sem isto, o filtro global
+       anti-forgery rejeita a requisicao. Veja App_Start/FilterConfig.cs. *@
+    @Html.AntiForgeryToken()
+
+    @* Id em campo escondido para o formulario se conhecer.
+       NOTE que o Controller NAO confia neste valor: ele usa o id vindo da ROTA.
+       Veja o comentario em ClientesController.Editar. *@
+    @Html.HiddenFor(m => m.Id)
+
+    @* Resumo dos erros que NAO pertencem a um campo especifico
+       (ex.: "Ja existe um cliente com este CPF"). O "true" significa
+       "somente os erros gerais" - os de campo aparecem ao lado de cada input. *@
+    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+    <div class="card mb-3">
+        <div class="card-header">Dados cadastrais</div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.Nome, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Nome, new { @class = "form-control", autofocus = "autofocus" })
+                    @Html.ValidationMessageFor(m => m.Nome, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" })
+                    @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    @Html.LabelFor(m => m.Documento, new { @class = "form-label" })
+                    @*
+                        data-mascara e lido por Scripts/app/mascaras.js.
+
+                        A mascara e SO VISUAL. O valor enviado pode conter pontos
+                        e tracos, e o Value Object Documento remove tudo que nao
+                        for digito antes de validar. Nunca confie na mascara para
+                        garantir formato - ela nao existe se o JavaScript falhar.
+                    *@
+                    @{
+                        // Atributos montados em codigo porque "readonly" e um
+                        // atributo BOOLEANO do HTML: ele vale pela PRESENCA, nao
+                        // pelo valor. Passar readonly = null no objeto anonimo
+                        // ainda renderiza readonly="" (campo travado no "Novo"),
+                        // e um nome improvisado como readonly_attr vira o
+                        // atributo "readonly-attr", que o navegador ignora - foi
+                        // exatamente esse o defeito que este bloco corrige: o
+                        // CPF ficava editavel na edicao, o servidor descartava a
+                        // mudanca e a tela dizia "salvo".
+                        var atributosDoDocumento = new Dictionary<string, object>
+                        {
+                            { "class", "form-control" },
+                            { "data-mascara", "documento" },
+                            { "placeholder", "CPF ou CNPJ" }
+                        };
+
+                        // Chaves obrigatorias mesmo em uma linha: dentro de um
+                        // bloco Razor, "if" sem { } nao compila (a armadilha
+                        // descrita na secao 11 de docs/docs.md).
+                        if (Model.EhEdicao)
+                        {
+                            atributosDoDocumento["readonly"] = "readonly";
+                        }
+                    }
+                    @Html.TextBoxFor(m => m.Documento, atributosDoDocumento)
+                    @Html.ValidationMessageFor(m => m.Documento, "", new { @class = "text-danger" })
+                    @if (Model.EhEdicao)
+                    {
+                        <div class="form-text">O CPF/CNPJ nao pode ser alterado apos o cadastro.</div>
+                    }
+                </div>
+
+                <div class="col-md-4">
+                    @Html.LabelFor(m => m.Telefone, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Telefone, new { @class = "form-control", data_mascara = "telefone" })
+                    @Html.ValidationMessageFor(m => m.Telefone, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-header">Endereco</div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    @Html.LabelFor(m => m.Cep, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Cep, new { @class = "form-control", data_mascara = "cep" })
+                    @Html.ValidationMessageFor(m => m.Cep, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-7">
+                    @Html.LabelFor(m => m.Logradouro, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Logradouro, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Logradouro, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-2">
+                    @Html.LabelFor(m => m.NumeroDoEndereco, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.NumeroDoEndereco, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.NumeroDoEndereco, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    @Html.LabelFor(m => m.Complemento, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Complemento, new { @class = "form-control" })
+                </div>
+
+                <div class="col-md-4">
+                    @Html.LabelFor(m => m.Bairro, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Bairro, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Bairro, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-3">
+                    @Html.LabelFor(m => m.Cidade, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Cidade, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Cidade, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-1">
+                    @Html.LabelFor(m => m.Uf, new { @class = "form-label" })
+                    @Html.DropDownListFor(m => m.Uf,
+                        new SelectList(GestaoPedidos.Web.Models.ClienteFormViewModel.UnidadesFederativas, Model.Uf),
+                        "--", new { @class = "form-select" })
+                    @Html.ValidationMessageFor(m => m.Uf, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a href="@Url.Action("Index")" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+}
+
+@section Scripts {
+    @* Carregado so nas telas com formulario - listagens nao precisam. *@
+    @Html.Partial("_ScriptsDeValidacao")
+}

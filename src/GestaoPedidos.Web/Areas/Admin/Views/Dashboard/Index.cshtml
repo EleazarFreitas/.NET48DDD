@@ -1,0 +1,95 @@
+@model GestaoPedidos.Application.Relatorios.ResumoDoDashboard
+@{
+    ViewBag.Title = "Painel administrativo";
+    var vendas = ViewBag.VendasPorDia as System.Collections.Generic.IReadOnlyList<GestaoPedidos.Application.Relatorios.VendaPorPeriodo>;
+    var maisVendidos = ViewBag.MaisVendidos as System.Collections.Generic.IReadOnlyList<GestaoPedidos.Application.Relatorios.ProdutoMaisVendido>;
+}
+
+<h1 class="h3 mb-4">Painel administrativo</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-center"><div class="card-body">
+            <div class="display-6">@Model.TotalDeClientesAtivos</div>
+            <div class="text-muted small">Clientes ativos</div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center"><div class="card-body">
+            <div class="display-6">@Model.PedidosNoMes</div>
+            <div class="text-muted small">Pedidos no mes</div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center"><div class="card-body">
+            <div class="h4 mt-3 text-success">@Model.FaturamentoNoMes.ToString("C")</div>
+            <div class="text-muted small">Faturamento no mes</div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center"><div class="card-body">
+            <div class="display-6 text-danger">@Model.ProdutosComEstoqueBaixo</div>
+            <div class="text-muted small">Estoque baixo</div>
+        </div></div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Produtos mais vendidos (30 dias)</div>
+            <table class="table mb-0">
+                <thead><tr><th>Produto</th><th class="text-end">Qtd.</th><th class="text-end">Total</th></tr></thead>
+                <tbody>
+                @if (maisVendidos == null || !maisVendidos.Any())
+                {
+                    <tr><td colspan="3" class="text-center text-muted py-3">Sem vendas no periodo.</td></tr>
+                }
+                else
+                {
+                    foreach (var produto in maisVendidos)
+                    {
+                        <tr>
+                            <td>@produto.Nome <code class="small">@produto.Sku</code></td>
+                            <td class="text-end">@produto.QuantidadeVendida</td>
+                            <td class="text-end">@produto.TotalVendido.ToString("C")</td>
+                        </tr>
+                    }
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Vendas por dia (30 dias)</div>
+            <table class="table mb-0">
+                <thead><tr><th>Dia</th><th class="text-end">Pedidos</th><th class="text-end">Total</th></tr></thead>
+                <tbody>
+                @if (vendas == null || !vendas.Any())
+                {
+                    <tr><td colspan="3" class="text-center text-muted py-3">Sem vendas no periodo.</td></tr>
+                }
+                else
+                {
+                    foreach (var venda in vendas)
+                    {
+                        <tr>
+                            <td>@venda.Dia.ToString("dd/MM/yyyy")</td>
+                            <td class="text-end">@venda.QuantidadeDePedidos</td>
+                            <td class="text-end">@venda.Total.ToString("C")</td>
+                        </tr>
+                    }
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<p class="text-muted small mt-3">
+    Estes numeros vem de consultas com GROUP BY feitas no SQL Server
+    (<code>ConsultaDeRelatorios.cs</code>), e nao de carregar pedidos na memoria.
+    Veja o comentario daquele arquivo para entender a diferenca de custo.
+</p>

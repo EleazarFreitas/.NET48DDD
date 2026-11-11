@@ -1,0 +1,82 @@
+# ============================================================================
+# ARQUIVOS QUE NAO DEVEM ENTRAR NO CONTROLE DE VERSAO
+# ============================================================================
+
+# --- Resultado de compilacao -------------------------------------------------
+# Sao gerados a partir do codigo. Versiona-los causa conflito em toda alteracao
+# e incha o repositorio sem nenhum ganho.
+[Bb]in/
+[Oo]bj/
+*.dll
+*.pdb
+*.exe
+!scripts/ferramentas/*.exe
+
+# --- Pacotes NuGet -----------------------------------------------------------
+# A pasta packages/ e RECONSTRUIDA pelo restore a partir do packages.config.
+# O que voce versiona e o packages.config (a lista), nunca o conteudo baixado.
+packages/
+*.nupkg
+
+# --- Visual Studio -----------------------------------------------------------
+.vs/
+*.user
+*.suo
+*.userprefs
+*.sln.docstates
+
+# ============================================================================
+# SEGREDOS - A PARTE MAIS IMPORTANTE DESTE ARQUIVO
+# ============================================================================
+# Segredo que entra em um repositorio esta comprometido para sempre: mesmo
+# apagando depois, ele continua no historico do Git e em todos os clones.
+#
+# Se acontecer, nao basta remover o arquivo: e preciso ROTACIONAR a chave.
+segredos.config
+conexoes.config
+*.secrets.config
+appsettings.local.json
+
+# --- Certificados e chaves privadas ------------------------------------------
+*.pfx
+*.snk
+*.key
+*.p12
+
+# ============================================================================
+# DADOS DE EXECUCAO
+# ============================================================================
+# Logs, e-mails de desenvolvimento e uploads sao dados LOCAIS de cada maquina.
+# Alem de nao servirem para ninguem, podem conter dados pessoais.
+#
+# Repare no "/*" no fim: ignoramos o CONTEUDO das pastas, nao as pastas.
+# Com "Logs/" (sem o asterisco) o Git exclui o diretorio inteiro, e a regra
+# "!Logs/.gitkeep" logo abaixo nao tem efeito nenhum - o Git nao re-inclui um
+# arquivo cujo diretorio pai foi excluido. Este arquivo ja teve esse erro:
+# os .gitkeep ficavam de fora e as pastas nao existiam em um clone novo.
+# Confira com:  git check-ignore -v src/GestaoPedidos.Web/App_Data/Logs/.gitkeep
+# (sem saida = nao esta ignorado = vai para o repositorio).
+src/GestaoPedidos.Web/App_Data/Logs/*
+src/GestaoPedidos.Web/App_Data/Emails/*
+src/GestaoPedidos.Web/App_Data/Uploads/*
+
+# Mantem as pastas no repositorio (o Git nao versiona pasta vazia).
+!src/GestaoPedidos.Web/App_Data/Logs/.gitkeep
+!src/GestaoPedidos.Web/App_Data/Emails/.gitkeep
+!src/GestaoPedidos.Web/App_Data/Uploads/.gitkeep
+
+# --- Ferramentas de IA locais ------------------------------------------------
+# Configuracao e cache por maquina do Claude Code. Nao e do projeto.
+.claude/
+
+# --- Banco de dados local ----------------------------------------------------
+*.mdf
+*.ldf
+
+# --- Script de migration gerado ----------------------------------------------
+migrations.sql
+
+# --- Resultados de teste -----------------------------------------------------
+TestResults/
+*.trx
+*.coverage

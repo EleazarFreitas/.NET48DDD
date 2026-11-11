@@ -1,0 +1,84 @@
+@model GestaoPedidos.Web.Models.PerfilViewModel
+@{
+    ViewBag.Title = "Meu perfil";
+}
+
+<h1 class="h3 mb-4">Meu perfil</h1>
+
+<div class="row g-3">
+    <div class="col-md-8">
+        @using (Html.BeginForm("Index", "Perfil", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+            <div class="card mb-3">
+                <div class="card-header">Dados</div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+                        @* readonly: o e-mail e o login e tambem o destino dos codigos
+                           2FA. Troca-lo exigiria reconfirmar o novo endereco - um
+                           fluxo proprio que esta fora do escopo deste projeto. *@
+                        <input type="email" class="form-control" value="@Model.Email" readonly />
+                        @if (!Model.EmailConfirmado)
+                        {
+                            <div class="form-text text-warning">E-mail ainda nao confirmado.</div>
+                        }
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.NomeCompleto, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.NomeCompleto, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.NomeCompleto, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.Avatar, new { @class = "form-label" })
+                        <input type="file" name="Avatar" class="form-control" accept="image/*" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-header">Seguranca</div>
+                <div class="card-body">
+                    <div class="form-check">
+                        @Html.CheckBoxFor(m => m.AutenticacaoEmDoisFatores, new { @class = "form-check-input" })
+                        @Html.LabelFor(m => m.AutenticacaoEmDoisFatores, new { @class = "form-check-label" })
+                        <div class="form-text">
+                            Com o 2FA ativo, alem da senha sera pedido um codigo de 6 digitos
+                            enviado para o seu e-mail a cada login. Mesmo que alguem descubra
+                            sua senha, nao conseguira entrar sem acesso ao seu e-mail.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Salvar</button>
+                <a href="@Url.Action("AlterarSenha")" class="btn btn-outline-secondary">Alterar senha</a>
+            </div>
+        }
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">Foto</div>
+            <div class="card-body text-center">
+                @if (!string.IsNullOrEmpty(Model.UrlDoAvatar))
+                {
+                    <img src="@Model.UrlDoAvatar" alt="Foto de perfil" class="img-thumbnail rounded-circle" style="max-height:160px" />
+                }
+                else
+                {
+                    <p class="text-muted mb-0">Nenhuma foto enviada.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Html.Partial("_ScriptsDeValidacao")
+}

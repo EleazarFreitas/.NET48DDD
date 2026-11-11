@@ -1,0 +1,32 @@
+@{
+    ViewBag.Title = "Erro";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-5">Algo deu errado</h1>
+    <p class="lead text-muted">
+        Ocorreu um erro inesperado ao processar sua solicitacao.
+        O problema foi registrado e sera analisado.
+    </p>
+    <a href="@Url.Action("Index", "Home")" class="btn btn-primary">Voltar ao inicio</a>
+</div>
+
+@*
+    O detalhe tecnico SO aparece em desenvolvimento: o filtro preenche
+    ViewData["DetalheTecnico"] apenas quando Ambiente:Desenvolvimento = true.
+
+    Em producao esta variavel e nula e o bloco nem e renderizado. Mostrar stack
+    trace ao usuario final entrega a um atacante os nomes das suas classes, os
+    caminhos do servidor e as versoes das bibliotecas que voce usa.
+*@
+@if (ViewData["DetalheTecnico"] != null)
+{
+    <div class="card border-danger">
+        <div class="card-header bg-danger text-white">
+            Detalhe tecnico (visivel apenas em desenvolvimento)
+        </div>
+        <div class="card-body">
+            <pre class="small mb-0" style="white-space:pre-wrap">@ViewData["DetalheTecnico"]</pre>
+        </div>
+    </div>
+}

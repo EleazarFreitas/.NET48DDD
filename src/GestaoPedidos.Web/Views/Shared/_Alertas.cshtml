@@ -1,0 +1,26 @@
+@*
+    Mensagens de sucesso e erro guardadas em TempData.
+
+    === POR QUE TempData E NAO ViewBag? ===
+      ViewBag  -> vive apenas na requisicao ATUAL. Some em um redirect.
+      TempData -> SOBREVIVE a exatamente um redirecionamento.
+
+    Como as actions de POST terminam em RedirectToAction (padrao PRG), a
+    mensagem precisa atravessar o redirect. Com ViewBag, ela desapareceria e o
+    usuario nao veria confirmacao nenhuma - um "bug" comum e confuso.
+*@
+@if (TempData["MensagemDeSucesso"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["MensagemDeSucesso"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["MensagemDeErro"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["MensagemDeErro"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}

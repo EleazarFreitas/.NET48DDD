@@ -1,0 +1,62 @@
+@model GestaoPedidos.Web.Models.LoginViewModel
+@{
+    ViewBag.Title = "Entrar";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header">Entrar</div>
+            <div class="card-body">
+                @using (Html.BeginForm("Login", "Conta", new { urlDeRetorno = ViewBag.UrlDeRetorno }, FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email", autofocus = "autofocus" })
+                        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.Senha, new { @class = "form-label" })
+                        @Html.PasswordFor(m => m.Senha, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.Senha, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-check mb-3">
+                        @Html.CheckBoxFor(m => m.LembrarDeMim, new { @class = "form-check-input" })
+                        @Html.LabelFor(m => m.LembrarDeMim, new { @class = "form-check-label" })
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                }
+            </div>
+            <div class="card-footer d-flex justify-content-between small">
+                <a href="@Url.Action("EsqueciSenha")">Esqueci minha senha</a>
+                <a href="@Url.Action("Registrar")">Criar conta</a>
+            </div>
+        </div>
+
+        @* So em desenvolvimento (Ambiente:Desenvolvimento = true). Em producao
+           este bloco nao existe - exibir a senha padrao na tela de login seria
+           entregar a conta de administrador a qualquer visitante enquanto a
+           senha inicial nao fosse trocada. Quem decide e o Controller, lendo a
+           configuracao; a View so obedece. *@
+        @if (ViewBag.MostrarCredenciaisDeExemplo == true)
+        {
+            <div class="alert alert-secondary mt-3 small">
+                <strong>Usuario inicial:</strong> admin@@gestaopedidos.local<br />
+                <strong>Senha:</strong> Admin@@123456<br />
+                <span class="text-muted">
+                    Criado pela carga inicial (CargaInicial.cs). Troque no primeiro acesso.
+                </span>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Html.Partial("_ScriptsDeValidacao")
+}

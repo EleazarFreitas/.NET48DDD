@@ -1,0 +1,52 @@
+@model GestaoPedidos.Web.Models.AlterarSenhaViewModel
+@{
+    ViewBag.Title = "Alterar senha";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header">Alterar senha</div>
+            <div class="card-body">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.SenhaAtual, new { @class = "form-label" })
+                        @Html.PasswordFor(m => m.SenhaAtual, new { @class = "form-control", autofocus = "autofocus" })
+                        @Html.ValidationMessageFor(m => m.SenhaAtual, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.NovaSenha, new { @class = "form-label" })
+                        @Html.PasswordFor(m => m.NovaSenha, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.NovaSenha, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.ConfirmacaoDeSenha, new { @class = "form-label" })
+                        @Html.PasswordFor(m => m.ConfirmacaoDeSenha, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.ConfirmacaoDeSenha, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Salvar</button>
+                        <a href="@Url.Action("Index")" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <p class="text-muted small mt-3">
+            Trocar a senha encerra suas sessoes nos demais dispositivos. Isso acontece
+            porque o Identity muda o <code>SecurityStamp</code> do usuario, e os cookies
+            antigos deixam de ser validos.
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    @Html.Partial("_ScriptsDeValidacao")
+}

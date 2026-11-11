@@ -1,0 +1,49 @@
+@model GestaoPedidos.Application.Clientes.ClienteDto
+@{
+    ViewBag.Title = Model.Nome;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">@Model.Nome</h1>
+    <div>
+        <a href="@Url.Action("Editar", new { id = Model.Id })" class="btn btn-outline-secondary">Editar</a>
+        <a href="@Url.Action("Index")" class="btn btn-link">Voltar</a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Dados cadastrais</div>
+            <dl class="card-body row mb-0">
+                <dt class="col-4">CPF/CNPJ</dt><dd class="col-8">@Model.DocumentoFormatado</dd>
+                <dt class="col-4">E-mail</dt><dd class="col-8">@Model.Email</dd>
+                <dt class="col-4">Telefone</dt><dd class="col-8">@(Model.Telefone ?? "-")</dd>
+                <dt class="col-4">Situacao</dt>
+                <dd class="col-8">
+                    @if (Model.Ativo)
+                    {
+                        <span class="badge text-bg-success">Ativo</span>
+                    }
+                    else
+                    {
+                        <span class="badge text-bg-secondary">Inativo</span>
+                    }
+                </dd>
+                <dt class="col-4">Cadastro</dt>
+                @* Data gravada em UTC, exibida no fuso local.
+                   Converter SO na exibicao e a regra: veja IRelogio. *@
+                <dd class="col-8">@Model.DataDeCadastroUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Endereco</div>
+            <div class="card-body">
+                <p class="mb-0">@Model.EnderecoCompleto</p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,55 @@
+@model GestaoPedidos.Application.Categorias.DadosDaCategoria
+@{
+    var id = ViewBag.Id as int?;
+    var ehEdicao = id.HasValue && id.Value > 0;
+    ViewBag.Title = ehEdicao ? "Editar categoria" : "Nova categoria";
+}
+
+@*
+    Formulario mais simples do sistema - use como ponto de partida ao criar uma
+    tela nova (docs/docs.md, secao 25).
+
+    Repare que aqui o model e o proprio DTO da Application (DadosDaCategoria),
+    sem um ViewModel intermediario. Por que a excecao?
+
+    Porque nao ha NADA que a tela precise e que o DTO nao tenha: sem lista de
+    apoio, sem campo calculado, sem upload. Criar um CategoriaFormViewModel
+    identico ao DTO seria uma classe a mais para manter, sem beneficio.
+
+    A regra continua valendo: CRIE o ViewModel quando a tela precisar de algo
+    proprio - e a de Cliente e a de Produto precisam. Nao crie por simetria.
+*@
+
+<h1 class="h3 mb-4">@ViewBag.Title</h1>
+
+@using (Html.BeginForm(ehEdicao ? "Editar" : "Novo", "Categorias",
+                       ehEdicao ? new { id = id.Value } : null, FormMethod.Post, null))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="mb-3">
+                <label class="form-label" for="Nome">Nome</label>
+                @Html.TextBoxFor(m => m.Nome, new { @class = "form-control", autofocus = "autofocus" })
+                @Html.ValidationMessageFor(m => m.Nome, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="Descricao">Descricao</label>
+                @Html.TextAreaFor(m => m.Descricao, new { @class = "form-control", rows = 3 })
+                @Html.ValidationMessageFor(m => m.Descricao, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a href="@Url.Action("Index")" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+}
+
+@section Scripts {
+    @Html.Partial("_ScriptsDeValidacao")
+}
