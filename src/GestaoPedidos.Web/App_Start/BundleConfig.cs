@@ -72,7 +72,7 @@ namespace GestaoPedidos.Web
             // Ordem errada gera "$ is not defined" - um erro comum que nao aponta
             // para este arquivo.
             bundles.Add(ConcatenarJs("~/bundles/jquery",
-                "~/Scripts/jquery-{version}.min.js"));
+                "~/Scripts/jquery-{version}.js"));
 
             bundles.Add(ConcatenarJs("~/bundles/jqueryval",
                 "~/Scripts/jquery.validate.min.js",
