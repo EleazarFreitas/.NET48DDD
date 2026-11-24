@@ -29,7 +29,7 @@ namespace GestaoPedidos.Domain.Clientes
         public string Valor { get; private set; }
 
         // Construtor sem parametros exigido pelo EF6 para materializar o Value
-        // Object ao ler do banco (ele e mapeado como ComplexType). Fica privado
+        // Object ao ler do banco (ele é mapeado como ComplexType). Fica privado
         // para que o resto do sistema continue obrigado a usar Email.De(...).
         private Email() { }
 

@@ -28,7 +28,7 @@ namespace GestaoPedidos.Infrastructure.Dados.Repositorios
     ///       um GROUP BY no banco devolvendo 10 linhas.
     ///       -> alguns milissegundos, alguns KB.
     ///
-    /// A diferenca nao e "estilo": e a diferenca entre a tela abrir e a
+    /// A diferenca nao é "estilo": é a diferenca entre a tela abrir e a
     /// aplicacao cair.
     /// ===================================================================
     /// </summary>
@@ -47,7 +47,7 @@ namespace GestaoPedidos.Infrastructure.Dados.Repositorios
             var inicioDoMes = new DateTime(agora.Year, agora.Month, 1);
 
             // Status que representam venda efetivada. Cancelados e rascunhos nao
-            // entram no faturamento - contar rascunho como venda e um erro de
+            // entram no faturamento - contar rascunho como venda é um erro de
             // relatorio que so aparece quando alguem questiona o numero.
             var statusFaturados = new[]
             {
@@ -60,7 +60,7 @@ namespace GestaoPedidos.Infrastructure.Dados.Repositorios
                 .AsNoTracking()
                 .Where(p => p.DataDeCriacaoUtc >= inicioDoMes && statusFaturados.Contains(p.Status));
 
-            // Cada Count()/Sum() abaixo e uma consulta enxuta que NAO traz linha
+            // Cada Count()/Sum() abaixo é uma consulta enxuta que NAO traz linha
             // nenhuma para a memoria - so o numero agregado.
             return new ResumoDoDashboard
             {
@@ -75,12 +75,12 @@ namespace GestaoPedidos.Infrastructure.Dados.Repositorios
 
                 PedidosNoMes = pedidosDoMes.Count(),
 
-                // O total do pedido e calculado (soma dos itens menos desconto) e,
+                // O total do pedido é calculado (soma dos itens menos desconto) e,
                 // por isso, NAO existe como coluna. Somamos os itens no banco.
                 //
-                // Nota honesta: esta soma ignora o desconto por volume, que e uma
+                // Nota honesta: esta soma ignora o desconto por volume, que é uma
                 // regra de dominio em C# e o SQL nao conhece. Para um indicador de
-                // dashboard, a aproximacao e aceitavel e esta documentada. Se o
+                // dashboard, a aproximacao é aceitavel e esta documentada. Se o
                 // numero precisasse bater com o financeiro ao centavo, a saida
                 // correta seria gravar o total no fechamento do pedido (snapshot)
                 // - e nao tentar reimplementar a regra de desconto em SQL, que
@@ -106,14 +106,14 @@ namespace GestaoPedidos.Infrastructure.Dados.Repositorios
 
             // DbFunctions.TruncateTime remove a hora. O EF6 traduz para algo
             // como "convert(datetime2, convert(varchar(255), coluna, 102), 102)"
-            // - nao e o CAST(... AS date) que voce escreveria a mao, mas o
-            // efeito e o mesmo. Sem isso, cada pedido cairia em um grupo
-            // diferente (porque o horario e distinto) e o "por dia" nao
+            // - nao é o CAST(... AS date) que voce escreveria a mao, mas o
+            // efeito é o mesmo. Sem isso, cada pedido cairia em um grupo
+            // diferente (porque o horario é distinto) e o "por dia" nao
             // agruparia nada.
             //
             // Nao da para usar ".Date" aqui: o EF6 nao sabe traduzir a propriedade
             // Date do C# para SQL e lanca NotSupportedException em tempo de
-            // execucao. Esse e um erro comum e a mensagem nao ajuda muito.
+            // execucao. Esse é um erro comum e a mensagem nao ajuda muito.
             var agrupado = _contexto.Pedidos
                 .AsNoTracking()
                 .Where(p => p.DataDeCriacaoUtc >= inicioUtc

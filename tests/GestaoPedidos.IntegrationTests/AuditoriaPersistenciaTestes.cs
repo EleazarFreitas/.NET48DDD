@@ -13,15 +13,15 @@ namespace GestaoPedidos.IntegrationTests
     /// ============================================================================
     ///
     /// Registrar() NAO grava: ele apenas ADICIONA o registro ao contexto. Quem
-    /// grava e a Unidade de Trabalho.
+    /// grava é a Unidade de Trabalho.
     ///
-    /// Isso e proposital e certo - e o que permite a auditoria entrar na MESMA
-    /// transacao do fato auditado. Mas e uma armadilha para quem chama:
+    /// Isso é proposital e certo - é o que permite a auditoria entrar na MESMA
+    /// transacao do fato auditado. Mas é uma armadilha para quem chama:
     ///
     ///   nos casos de uso do dominio  -> o proprio caso de uso chama Salvar()
     ///                                   no fim, e a auditoria vai junto.
     ///   fora de um caso de uso       -> se ninguem chamar Salvar(), o registro
-    ///                                   e DESCARTADO em silencio.
+    ///                                   é DESCARTADO em silencio.
     ///
     /// Foi exatamente isso que aconteceu no UsuariosController da area Admin: as
     /// permissoes mudavam, a tela dizia "atualizadas" e a trilha de auditoria do
@@ -71,11 +71,11 @@ namespace GestaoPedidos.IntegrationTests
         }
 
         /// <summary>
-        /// >>> ESTE E O TESTE QUE FALTAVA QUANDO A TRILHA FICOU VAZIA. <<<
+        /// >>> ESTE É O TESTE QUE FALTAVA QUANDO A TRILHA FICOU VAZIA. <<<
         ///
         /// RegistrarEGravar existe para quem NAO tem um Salvar() logo adiante -
         /// o caso do UsuariosController da area Admin, onde quem persiste a
-        /// mudanca de permissao e o UserManager do Identity, por outro caminho.
+        /// mudanca de permissao é o UserManager do Identity, por outro caminho.
         ///
         /// Repare no que este teste verifica: NAO ha Salvar() nenhum no corpo
         /// dele. Se alguem "simplificar" RegistrarEGravar transformando-o em um
@@ -98,7 +98,7 @@ namespace GestaoPedidos.IntegrationTests
                 CriarServico(contexto).RegistrarEGravar(
                     AcaoAuditada.AlteracaoDePermissao, EntidadeDeTeste, "7", detalhes);
 
-                // Nenhum Salvar() aqui - o metodo grava sozinho, e e esse o ponto.
+                // Nenhum Salvar() aqui - o metodo grava sozinho, e é esse o ponto.
             }
 
             Assert.AreEqual(1, ContarPorDetalhes(detalhes),

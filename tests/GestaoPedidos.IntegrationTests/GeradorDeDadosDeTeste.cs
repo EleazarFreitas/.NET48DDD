@@ -6,7 +6,7 @@ namespace GestaoPedidos.IntegrationTests
     /// <summary>
     /// Gera dados VALIDOS e UNICOS para os testes de integracao.
     ///
-    /// === POR QUE ISTO E NECESSARIO? ===
+    /// === POR QUE ISTO É NECESSARIO? ===
     /// Duas restricoes se somam nos testes com banco real:
     ///
     ///   1. O dominio recusa CPF/CNPJ invalido (o Value Object Documento valida
@@ -16,12 +16,12 @@ namespace GestaoPedidos.IntegrationTests
     ///      um valor fixo colide com a CARGA INICIAL (que ja cadastra clientes de
     ///      exemplo) e tambem com outros testes.
     ///
-    /// A colisao com o seed e uma armadilha real: o teste passa na maquina de
+    /// A colisao com o seed é uma armadilha real: o teste passa na maquina de
     /// quem escreveu, e falha na primeira vez que roda em um banco que ja tem os
     /// dados de exemplo. Gerando valores unicos, o teste fica independente do que
     /// ja existe no banco.
     ///
-    /// Repare que isto e uma classe de APOIO AOS TESTES - ela nao existe no
+    /// Repare que isto é uma classe de APOIO AOS TESTES - ela nao existe no
     /// codigo de producao e nao deve ser usada por ele.
     /// </summary>
     public static class GeradorDeDadosDeTeste
@@ -56,7 +56,7 @@ namespace GestaoPedidos.IntegrationTests
         public static string Cpf()
         {
             // lock: o MSTest pode executar classes de teste em paralelo, e
-            // System.Random nao e thread-safe. Sem isto, duas threads chamando ao
+            // System.Random nao é thread-safe. Sem isto, duas threads chamando ao
             // mesmo tempo podem receber sequencias identicas - o que geraria
             // exatamente a colisao de chave que estamos tentando evitar.
             lock (Trava)

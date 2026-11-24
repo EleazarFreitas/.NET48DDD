@@ -17,15 +17,15 @@ namespace GestaoPedidos.Web.Filtros
     ///
     ///   ExcecaoDeDominio -> "o usuario tentou algo que o negocio nao permite".
     ///        Ex.: "Estoque insuficiente", "CPF ja cadastrado".
-    ///        Nao e bug. A mensagem FOI ESCRITA para o usuario ler.
+    ///        Nao é bug. A mensagem FOI ESCRITA para o usuario ler.
     ///        Resposta: volta para a tela com a mensagem. Log em nivel Aviso.
     ///
     ///   Qualquer outra   -> "algo quebrou": bug, banco fora do ar, null reference.
-    ///        A mensagem e tecnica e NAO pode ser mostrada (vaza nome de tabela,
+    ///        A mensagem é tecnica e NAO pode ser mostrada (vaza nome de tabela,
     ///        caminho de arquivo, versao de biblioteca).
     ///        Resposta: pagina amigavel + log completo em nivel Erro.
     ///
-    /// Essa separacao e o que permite dar mensagens uteis ao usuario sem nunca
+    /// Essa separacao é o que permite dar mensagens uteis ao usuario sem nunca
     /// expor detalhes internos.
     ///
     /// ============================================================================
@@ -41,7 +41,7 @@ namespace GestaoPedidos.Web.Filtros
     ///         // deixa passar
     ///     }
     ///
-    /// POR QUE ISSO E TAO RUIM?
+    /// POR QUE ISSO É TAO RUIM?
     ///   1. O usuario clica em "Salvar", nao ve erro nenhum, e acredita que
     ///      salvou. O dado simplesmente nao existe. Ele so descobre depois.
     ///   2. Nao ha log: nem voce fica sabendo.
@@ -49,7 +49,7 @@ namespace GestaoPedidos.Web.Filtros
     ///      situacoes normais.
     ///   4. Na hora de investigar, nao ha rastro nenhum do que aconteceu.
     ///
-    /// Um erro que aparece na tela e barato. Um erro silencioso custa dias de
+    /// Um erro que aparece na tela é barato. Um erro silencioso custa dias de
     /// investigacao e, as vezes, dados perdidos.
     ///
     /// REGRA: so use catch quando voce SABE o que fazer com aquela excecao
@@ -60,12 +60,12 @@ namespace GestaoPedidos.Web.Filtros
         private readonly ILogAplicacao _log;
         private readonly IConfiguracaoDaAplicacao _configuracao;
 
-        // As dependencias chegam pelo construtor, mas NAO e o Autofac quem as
-        // injeta: um filtro GLOBAL e instanciado uma vez, na inicializacao, e
+        // As dependencias chegam pelo construtor, mas NAO é o Autofac quem as
+        // injeta: um filtro GLOBAL é instanciado uma vez, na inicializacao, e
         // FilterConfig.cs resolve as duas dependencias a mao e faz o "new".
         // (O RegisterFilterProvider() do Autofac so injeta por PROPRIEDADE em
         // filtros declarados como atributo - nao cobre este caso.) O comentario
-        // em FilterConfig explica por que esse atalho e seguro aqui.
+        // em FilterConfig explica por que esse atalho é seguro aqui.
         public TratamentoDeErroFilter(ILogAplicacao log, IConfiguracaoDaAplicacao configuracao)
         {
             _log = log;
@@ -92,7 +92,7 @@ namespace GestaoPedidos.Web.Filtros
 
         private void TratarErroDeNegocio(ExceptionContext contexto, ExcecaoDeDominio excecao, string rota)
         {
-            // Nivel Aviso, nao Erro: regra de negocio violada e comportamento
+            // Nivel Aviso, nao Erro: regra de negocio violada é comportamento
             // esperado do sistema. Se isso fosse registrado como Erro, o log de
             // erros ficaria cheio de "CPF ja cadastrado" e os erros de verdade
             // se perderiam no meio.
@@ -115,7 +115,7 @@ namespace GestaoPedidos.Web.Filtros
                 // voltamos para a pagina anterior. O _Layout exibe o alerta.
                 //
                 // TempData (e nao ViewBag) porque o valor precisa SOBREVIVER a um
-                // redirecionamento - e essa e exatamente a diferenca entre os dois.
+                // redirecionamento - e essa é exatamente a diferenca entre os dois.
                 contexto.Controller.TempData["MensagemDeErro"] = excecao.Message;
 
                 var urlDeOrigem = contexto.HttpContext.Request.UrlReferrer;
@@ -130,7 +130,7 @@ namespace GestaoPedidos.Web.Filtros
 
         private void TratarErroInesperado(ExceptionContext contexto, Exception excecao, string rota)
         {
-            // Log COMPLETO, com stack trace e InnerExceptions. Esta e a unica
+            // Log COMPLETO, com stack trace e InnerExceptions. Esta é a unica
             // copia do que aconteceu - o usuario so vera a pagina generica.
             _log.Erro(excecao, "Erro nao tratado em {Rota}", rota);
 
@@ -173,7 +173,7 @@ namespace GestaoPedidos.Web.Filtros
             contexto.HttpContext.Response.StatusCode = 500;
 
             // TrySkipIisCustomErrors: sem isto, o IIS substitui a nossa pagina
-            // por uma tela de erro generica dele quando o status e 500, e o
+            // por uma tela de erro generica dele quando o status é 500, e o
             // usuario nunca ve o que escrevemos.
             contexto.HttpContext.Response.TrySkipIisCustomErrors = true;
 

@@ -25,15 +25,15 @@ namespace GestaoPedidos.Web.Filtros
     ///   ExcecaoDeDominio (as demais)   -> 400 Bad Request
     ///   qualquer outra                 -> 500 + log completo
     ///
-    /// === A DECISAO E POR TIPO, NUNCA POR TEXTO ===
+    /// === A DECISAO É POR TIPO, NUNCA POR TEXTO ===
     /// Uma versao anterior deste filtro lia a MENSAGEM para deduzir o status
     /// (`if (mensagem.Contains("nao encontrad")) return 404`). Funcionava, e era
     /// uma armadilha: bastava alguem melhorar a redacao de uma mensagem - coisa
     /// que ninguem considera arriscada - para um 404 virar 400 sem nenhum aviso,
     /// sem erro de compilacao e sem teste quebrando.
     ///
-    /// Status HTTP e ESTRUTURA. Estrutura se expressa com tipo, e ai o
-    /// compilador participa da conversa. Mensagem e texto para humano ler, e
+    /// Status HTTP é ESTRUTURA. Estrutura se expressa com tipo, e ai o
+    /// compilador participa da conversa. Mensagem é texto para humano ler, e
     /// texto para humano tem que poder mudar livremente.
     ///
     /// Os tipos estao em Domain/Comum/ExcecoesEspecificas.cs.
@@ -113,7 +113,7 @@ namespace GestaoPedidos.Web.Filtros
             if (excecao is ExcecaoDeRegistroDuplicado) return HttpStatusCode.Conflict;
 
             // Qualquer outra violacao de regra de negocio: o cliente mandou algo
-            // que o negocio nao aceita. 400 e a resposta honesta.
+            // que o negocio nao aceita. 400 é a resposta honesta.
             return HttpStatusCode.BadRequest;
         }
     }

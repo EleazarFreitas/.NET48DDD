@@ -9,12 +9,12 @@ namespace GestaoPedidos.Domain.Produtos
     /// Categoria tem praticamente so nome e status. Nao inventamos Value Objects,
     /// eventos de dominio ou servicos para ela - isso seria cerimonia sem valor.
     ///
-    /// Mesmo assim ela NAO e uma classe de propriedades publicas soltas: o nome
+    /// Mesmo assim ela NAO é uma classe de propriedades publicas soltas: o nome
     /// continua sendo validado em um unico lugar. O padrao (construtor privado +
-    /// metodo de fabrica + metodos de negocio) e mantido por consistencia, para
+    /// metodo de fabrica + metodos de negocio) é mantido por consistencia, para
     /// que qualquer entidade do sistema seja lida da mesma forma.
     ///
-    /// Este e o agregado mais simples do sistema, e por isso o modelo recomendado
+    /// Este é o agregado mais simples do sistema, e por isso o modelo recomendado
     /// para copiar ao criar uma entidade nova (docs/docs.md, secoes 10 e 25).
     /// </summary>
     public class Categoria : Entidade

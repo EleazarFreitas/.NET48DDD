@@ -15,11 +15,11 @@ namespace GestaoPedidos.Web.Models
     /// classes CSS do Bootstrap. Trocar de framework de front-end obrigaria a
     /// mexer na camada de negocio, o que nao faz o menor sentido.
     ///
-    /// Entao fica aqui, na camada Web: e uma decisao de APRESENTACAO, escrita uma
+    /// Entao fica aqui, na camada Web: é uma decisao de APRESENTACAO, escrita uma
     /// unica vez, no lugar onde as decisoes de apresentacao moram.
     ///
-    /// Note tambem que e uma classe estatica simples, sem interface e sem
-    /// injecao: e uma funcao pura, determinada apenas pela entrada. Abstrair
+    /// Note tambem que é uma classe estatica simples, sem interface e sem
+    /// injecao: é uma funcao pura, determinada apenas pela entrada. Abstrair
     /// isso nao traria beneficio nenhum.
     /// </summary>
     public static class AuxiliarDeStatus

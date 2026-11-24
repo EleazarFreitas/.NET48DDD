@@ -8,9 +8,9 @@
 @*
     UPLOAD DE ARQUIVO: repare no enctype = "multipart/form-data".
 
-    >>> SEM ESSE ATRIBUTO O ARQUIVO NAO E ENVIADO. <<<
+    >>> SEM ESSE ATRIBUTO O ARQUIVO NAO É ENVIADO. <<<
     O formulario submete normalmente, os outros campos chegam certinhos e a
-    propriedade Imagem chega NULA - sem erro nenhum. E um dos bugs mais
+    propriedade Imagem chega NULA - sem erro nenhum. É um dos bugs mais
     frustrantes de quem esta aprendendo, porque nada indica o que houve.
 *@
 @using (Html.BeginForm(Model.EhEdicao ? "Editar" : "Novo", "Produtos",
@@ -65,7 +65,7 @@
                     @Html.LabelFor(m => m.Imagem, new { @class = "form-label" })
                     <input type="file" name="Imagem" class="form-control" accept="image/*" />
                     <div class="form-text">
-                        @* accept="image/*" e apenas um filtro do seletor de arquivos.
+                        @* accept="image/*" é apenas um filtro do seletor de arquivos.
                            A validacao REAL (extensao permitida, magic bytes, tamanho)
                            acontece no servidor, em ArmazenamentoLocalDeArquivos. *@
                         A validacao de tipo e tamanho tambem e feita no servidor.

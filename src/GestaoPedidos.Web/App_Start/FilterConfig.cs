@@ -7,7 +7,7 @@ namespace GestaoPedidos.Web
     /// <summary>
     /// FILTROS GLOBAIS: comportamento aplicado a TODAS as actions do sistema.
     ///
-    /// Filtro e o mecanismo do MVC para resolver preocupacoes transversais - as
+    /// Filtro é o mecanismo do MVC para resolver preocupacoes transversais - as
     /// que aparecem em todo lugar mas nao sao regra de negocio (erro, seguranca,
     /// log, cache). A alternativa seria repetir o mesmo codigo em 60 actions.
     /// </summary>
@@ -33,12 +33,12 @@ namespace GestaoPedidos.Web
         /// Nosso filtro cobre os quatro pontos. Veja Filtros/TratamentoDeErroFilter.cs.
         ///
         /// === POR QUE RESOLVER AS DEPENDENCIAS AQUI, NA MAO? ===
-        /// Um filtro GLOBAL e uma instancia unica, criada na inicializacao - ele
+        /// Um filtro GLOBAL é uma instancia unica, criada na inicializacao - ele
         /// nao passa pela criacao de Controllers, entao a injecao por construtor
         /// nao acontece sozinha.
         ///
         /// Como ILogAplicacao e IConfiguracaoDaAplicacao sao SingleInstance e nao
-        /// tem estado por requisicao, resolve-los uma vez aqui e seguro.
+        /// tem estado por requisicao, resolve-los uma vez aqui é seguro.
         ///
         /// ATENCAO: esse atalho SO vale porque as dependencias sao singletons.
         /// Se o filtro precisasse de algo por requisicao (o DbContext, por
@@ -63,7 +63,7 @@ namespace GestaoPedidos.Web
             // ANTI-FORGERY GLOBAL - UMA DAS CONFIGURACOES MAIS IMPORTANTES
             // ================================================================
             //
-            // === O QUE E CSRF? ===
+            // === O QUE É CSRF? ===
             // Voce esta logado no nosso sistema. Em outra aba, abre um site
             // qualquer que contem escondido:
             //
@@ -72,27 +72,27 @@ namespace GestaoPedidos.Web
             //     </form>
             //     <script>document.forms[0].submit()</script>
             //
-            // O navegador envia o SEU cookie de sessao junto - afinal, e uma
-            // requisicao para o nosso dominio. Sem protecao, o cliente 42 e
+            // O navegador envia o SEU cookie de sessao junto - afinal, é uma
+            // requisicao para o nosso dominio. Sem protecao, o cliente 42 é
             // excluido e voce nem viu.
             //
             // === COMO O TOKEN RESOLVE ===
             // Cada formulario nosso carrega um token secreto, que tambem vai em
             // um cookie. O site atacante NAO consegue ler nosso cookie (a regra
             // de "same-origin" do navegador impede), entao nao tem como montar o
-            // campo escondido com o valor certo. A requisicao e recusada.
+            // campo escondido com o valor certo. A requisicao é recusada.
             //
             // === POR QUE GLOBAL E NAO ACTION POR ACTION? ===
             // Porque [ValidateAntiForgeryToken] em cada POST depende de alguem
             // LEMBRAR de colocar. Um esquecimento = uma porta aberta, e ninguem
             // percebe, porque a tela continua funcionando normalmente.
             //
-            // Este filtro inverte o padrao: TODO POST e protegido por default.
+            // Este filtro inverte o padrao: TODO POST é protegido por default.
             // Quem precisar de excecao tem que dizer isso explicitamente com
             // [DispensarAntiForgery] - e ai a excecao aparece na revisao de
-            // codigo, que e onde ela deve ser discutida.
+            // codigo, que é onde ela deve ser discutida.
             //
-            // Nas Views, o token e emitido por @Html.AntiForgeryToken() dentro
+            // Nas Views, o token é emitido por @Html.AntiForgeryToken() dentro
             // do formulario. Em chamadas AJAX, veja Scripts/app/comum.js.
             //
             // ATENCAO: isto vale para o MVC. A Web API (/api) usa JWT e NAO

@@ -138,7 +138,7 @@ namespace GestaoPedidos.IntegrationTests
 
             Assert.AreEqual(2, segundaPagina.Itens.Count);
 
-            // Nenhum registro se repete entre paginas - e isso so e garantido
+            // Nenhum registro se repete entre paginas - e isso so é garantido
             // porque a consulta tem OrderBy antes do Skip/Take.
             var idsPrimeira = pagina.Itens.Select(c => c.Id).ToList();
             var idsSegunda = segundaPagina.Itens.Select(c => c.Id).ToList();

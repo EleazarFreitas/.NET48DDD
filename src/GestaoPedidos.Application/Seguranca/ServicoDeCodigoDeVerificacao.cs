@@ -164,9 +164,9 @@ namespace GestaoPedidos.Application.Seguranca
                 ? "Use o codigo abaixo para concluir seu login."
                 : "Use o codigo abaixo para confirmar seu endereco de e-mail.";
 
-            // O corpo e montado com valores controlados por nos (o codigo e
+            // O corpo é montado com valores controlados por nos (o codigo é
             // numerico, gerado pelo sistema). Nao ha dado livre do usuario aqui -
-            // e por isso que nao ha risco de injecao de HTML neste ponto.
+            // é por isso que nao ha risco de injecao de HTML neste ponto.
             var corpo = string.Format(
                 "<div style=\"font-family:Segoe UI,Arial,sans-serif;font-size:15px;color:#212529\">" +
                 "<h2 style=\"margin:0 0 12px\">{0}</h2>" +

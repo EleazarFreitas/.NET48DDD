@@ -21,7 +21,7 @@
       Seguranca:ChaveDeLinks
           Assina os links temporarios de arquivo (imagem de produto enviada
           por e-mail). Quem tiver esta chave consegue forjar link para
-          qualquer arquivo servido - e NADA ALEM DISSO. E uma chave separada
+          qualquer arquivo servido - e NADA ALEM DISSO. É uma chave separada
           das outras duas de proposito: o estrago de um vazamento fica
           proporcional ao que vazou. Veja Domain/Seguranca/AssinaturaDeLinkTemporario.cs.
 
@@ -30,8 +30,8 @@
     ATENCAO: a aplicacao aceita qualquer valor com 32+ caracteres
     (Infrastructure/Servicos/ConfiguracaoDoWebConfig.cs). Esse check barra
     apenas o esquecimento grosseiro - ele NAO mede entropia. A chave de
-    desenvolvimento do Web.config passa nele, e e publica. Por isso este
-    script existe: ele e a unica garantia de que as tres chaves de producao
+    desenvolvimento do Web.config passa nele, e é publica. Por isso este
+    script existe: ele é a unica garantia de que as tres chaves de producao
     sao realmente aleatorias.
 
 .EXAMPLE
@@ -51,7 +51,7 @@ function Nova-Chave([int]$bytes) {
     # RandomNumberGenerator, e NAO Get-Random.
     #
     # Get-Random usa System.Random, um gerador PSEUDO-aleatorio semeado pelo
-    # relogio: a sequencia e previsivel. Para material criptografico o correto e
+    # relogio: a sequencia é previsivel. Para material criptografico o correto é
     # sempre um gerador criptograficamente seguro.
     $buffer = New-Object byte[] $bytes
     $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()

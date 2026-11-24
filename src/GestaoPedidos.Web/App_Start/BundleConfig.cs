@@ -15,45 +15,45 @@ namespace GestaoPedidos.Web
     /// normalmente. Com debug="false" (producao), os arquivos sao combinados.
     ///
     /// >>> Se um erro de JavaScript so acontece em producao, a primeira suspeita
-    /// >>> e o bundling. Para reproduzir localmente, coloque temporariamente
+    /// >>> é o bundling. Para reproduzir localmente, coloque temporariamente
     /// >>> BundleTable.EnableOptimizations = true no fim deste metodo.
     ///
     /// ============================================================================
     /// POR QUE "Bundle" E NAO "ScriptBundle" NAS BIBLIOTECAS DE TERCEIROS?
     /// ============================================================================
-    /// Esta e uma limitacao real que vale conhecer.
+    /// Esta é uma limitacao real que vale conhecer.
     ///
     /// ScriptBundle MINIFICA o conteudo usando o WebGrease/Microsoft Ajax Minifier,
-    /// que e de 2013 e so entende JavaScript ES5. O Bootstrap 5 e escrito com
+    /// que é de 2013 e so entende JavaScript ES5. O Bootstrap 5 é escrito com
     /// sintaxe moderna (ES2015+), e o minificador simplesmente NAO CONSEGUE
-    /// interpreta-la: o resultado e um erro na renderizacao da pagina, com uma
+    /// interpreta-la: o resultado é um erro na renderizacao da pagina, com uma
     /// pilha cheia de "Microsoft.Ajax.Utilities.JSParser" - que nao diz nada
     /// obvio sobre a causa.
     ///
-    /// A solucao correta nao e desistir da minificacao, e sim usar os arquivos
+    /// A solucao correta nao é desistir da minificacao, e sim usar os arquivos
     /// que os PROPRIOS AUTORES ja distribuem minificados (.min.js). Eles sao
     /// melhores que qualquer coisa que o WebGrease produziria. Usamos entao
     /// "Bundle", que apenas CONCATENA, sem tentar reprocessar.
     ///
-    /// Para o nosso proprio codigo (Scripts/app/), mantemos ScriptBundle: ele e
+    /// Para o nosso proprio codigo (Scripts/app/), mantemos ScriptBundle: ele é
     /// escrito em ES5 e o minificador da conta.
     ///
     /// ============================================================================
     /// A ARMADILHA DO "Bundle" PURO: ELE NAO DEFINE O Content-Type
     /// ============================================================================
-    /// Quem define o Content-Type da resposta nao e a classe do bundle, e o
+    /// Quem define o Content-Type da resposta nao é a classe do bundle, é o
     /// TRANSFORM. ScriptBundle carrega o JsMinify, que marca "text/javascript";
     /// StyleBundle carrega o CssMinify, que marca "text/css". Um "Bundle" puro
     /// nao tem transform nenhum: ninguem marca nada, e o ASP.NET responde com o
-    /// padrao do HttpResponse, que e "text/html".
+    /// padrao do HttpResponse, que é "text/html".
     ///
     /// Como o Web.config envia "X-Content-Type-Options: nosniff", o navegador se
     /// recusa a executar um script servido como text/html. O jQuery simplesmente
     /// nao carrega, e a primeira linha do nosso codigo que usa jQuery estoura
     /// "$ is not defined" - apontando para comum.js, que nao tem culpa nenhuma.
     ///
-    /// >>> E um erro que SO APARECE EM PRODUCAO: com debug="true" o bundling
-    /// >>> esta desligado, os arquivos vao separados como .js e quem responde e
+    /// >>> É um erro que SO APARECE EM PRODUCAO: com debug="true" o bundling
+    /// >>> esta desligado, os arquivos vao separados como .js e quem responde é
     /// >>> o handler de arquivo estatico do IIS, com o Content-Type correto.
     ///
     /// Por isso os bundles de terceiros sao montados por ConcatenarJs/ConcatenarCss
@@ -61,7 +61,7 @@ namespace GestaoPedidos.Web
     ///
     /// Em um projeto novo hoje, o normal seria usar Webpack/Vite/esbuild no lugar
     /// do System.Web.Optimization. Mantemos o mecanismo nativo porque o objetivo
-    /// aqui e ensinar o ecossistema .NET Framework 4.8 como ele e.
+    /// aqui é ensinar o ecossistema .NET Framework 4.8 como ele é.
     /// ============================================================================
     /// </summary>
     public static class BundleConfig
@@ -83,7 +83,7 @@ namespace GestaoPedidos.Web
 
             // Nosso JavaScript, organizado por assunto (veja Scripts/app/).
             // Aqui usamos ScriptBundle porque queremos a minificacao - e o codigo
-            // e ES5, entao o WebGrease consegue processar.
+            // é ES5, entao o WebGrease consegue processar.
             //
             // Este bundle vai em TODAS as paginas (_Layout.cshtml), entao ele so
             // pode conter o que TODAS as paginas usam: confirmacao de acoes,
@@ -100,7 +100,7 @@ namespace GestaoPedidos.Web
             // para procurar um elemento [data-autocomplete-cliente] que so
             // existe em um lugar.
             //
-            // Nao e questao de bytes: e a regra de so executar codigo onde ele
+            // Nao é questao de bytes: é a regra de so executar codigo onde ele
             // faz sentido. Script de tela carrega na tela, com
             // @Scripts.Render("~/bundles/pedidos") dentro do @section Scripts.
             bundles.Add(new ScriptBundle("~/bundles/pedidos").Include(
@@ -136,7 +136,7 @@ namespace GestaoPedidos.Web
 
         /// <summary>
         /// Transform que nao transforma nada: so carimba o Content-Type da
-        /// resposta. E o menor substituto possivel para o JsMinify/CssMinify
+        /// resposta. É o menor substituto possivel para o JsMinify/CssMinify
         /// quando queremos o cabecalho certo mas NAO queremos a minificacao.
         /// </summary>
         private sealed class DefinirContentType : IBundleTransform

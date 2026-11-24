@@ -207,7 +207,7 @@ namespace GestaoPedidos.IntegrationTests
                 Assert.AreEqual(200m, lido.Pagamento.Valor.Valor);
                 Assert.AreEqual(FormaDePagamento.Pix, lido.Pagamento.Forma);
 
-                // A PK de Pagamentos E o PedidoId (1-para-1 por chave compartilhada).
+                // A PK de Pagamentos É o PedidoId (1-para-1 por chave compartilhada).
                 Assert.AreEqual(lido.Id, lido.Pagamento.PedidoId);
             }
         }

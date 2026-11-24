@@ -19,7 +19,7 @@ namespace GestaoPedidos.UnitTests.Aplicacao
     ///   atualizado com sucesso" e o estoque continuava 10.
     ///
     /// O caminho do dado parava no meio: o ViewModel tinha o campo, o DTO tinha
-    /// o campo, e `Produto.AlterarDados` - que e quem finalmente altera a
+    /// o campo, e `Produto.AlterarDados` - que é quem finalmente altera a
     /// entidade - simplesmente nao recebia esse parametro. Nada falhava, nada
     /// ia para o log. O unico sintoma era um numero que nao mudava.
     ///
@@ -31,7 +31,7 @@ namespace GestaoPedidos.UnitTests.Aplicacao
     /// mora exatamente na camada que ninguem estava testando.
     ///
     /// Fica a licao mais util deste arquivo: teste de dominio nao substitui
-    /// teste de caso de uso. O dominio estava perfeito; o dado e que nao
+    /// teste de caso de uso. O dominio estava perfeito; o dado é que nao
     /// chegava nele.
     /// </summary>
     [TestClass]
@@ -70,7 +70,7 @@ namespace GestaoPedidos.UnitTests.Aplicacao
         // =====================================================================
 
         /// <summary>
-        /// >>> ESTE E O TESTE QUE FALHARIA ANTES DA CORRECAO. <<<
+        /// >>> ESTE É O TESTE QUE FALHARIA ANTES DA CORRECAO. <<<
         ///
         /// Se alguem remover a chamada a AjustarEstoque de
         /// ProdutoAppServico.Atualizar, ele volta a vermelho imediatamente.
@@ -91,7 +91,7 @@ namespace GestaoPedidos.UnitTests.Aplicacao
         }
 
         /// <summary>
-        /// Mexer em estoque e a operacao que mais se investiga depois ("o
+        /// Mexer em estoque é a operacao que mais se investiga depois ("o
         /// inventario nao fecha - quem mudou o saldo?"). A trilha precisa trazer
         /// os DOIS numeros, senao ela responde "alguem mexeu" e nada mais.
         /// </summary>
@@ -116,7 +116,7 @@ namespace GestaoPedidos.UnitTests.Aplicacao
         /// mexeu no preco. Sem a comparacao antes de agir, toda edicao geraria
         /// uma linha dizendo que o estoque mudou de 10 para 10.
         ///
-        /// Trilha cheia de ruido e trilha que ninguem le - e uma trilha que
+        /// Trilha cheia de ruido é trilha que ninguem le - e uma trilha que
         /// ninguem le nao serve como trilha.
         /// </summary>
         [TestMethod]
@@ -152,7 +152,7 @@ namespace GestaoPedidos.UnitTests.Aplicacao
         /// <summary>
         /// >>> TESTE DE REGRESSAO DO COMBO "ADICIONAR ITEM". <<<
         ///
-        /// O combo listava produtos ATIVOS. Produto ativo com estoque zero e
+        /// O combo listava produtos ATIVOS. Produto ativo com estoque zero é
         /// ativo - entao ele aparecia, o usuario o adicionava, montava o pedido
         /// e so descobria o problema ao clicar em Finalizar.
         ///
@@ -181,8 +181,8 @@ namespace GestaoPedidos.UnitTests.Aplicacao
         /// <summary>
         /// A reativacao NAO gerava auditoria, e a inativacao gerava.
         ///
-        /// O efeito e pior do que "faltar um registro": a trilha mostrava
-        /// produtos sendo inativados e nunca voltando ao catalogo, o que e uma
+        /// O efeito é pior do que "faltar um registro": a trilha mostrava
+        /// produtos sendo inativados e nunca voltando ao catalogo, o que é uma
         /// historia FALSA contada com aparencia de completa. Trilha incompleta
         /// engana mais do que trilha ausente.
         /// </summary>
@@ -211,7 +211,7 @@ namespace GestaoPedidos.UnitTests.Aplicacao
         {
             _servico.Criar(DadosValidos(sku: "ABC-123"));
 
-            // O TIPO importa: e ele que faz a API responder 409 Conflict em vez
+            // O TIPO importa: é ele que faz a API responder 409 Conflict em vez
             // de 400. Ver Web/Filtros/TratamentoDeErroApiFilter.cs.
             Assert.ThrowsException<ExcecaoDeRegistroDuplicado>(
                 () => _servico.Criar(DadosValidos(sku: "abc-123")));
@@ -241,7 +241,7 @@ namespace GestaoPedidos.UnitTests.Aplicacao
         /// Na EDICAO, campo de upload vazio significa "manter a imagem atual", e
         /// nao "apagar a imagem".
         ///
-        /// Confundir os dois e um bug classico de CRUD, e cruel: o usuario edita
+        /// Confundir os dois é um bug classico de CRUD, e cruel: o usuario edita
         /// o preco e perde a foto do produto, sem nenhum aviso.
         /// </summary>
         [TestMethod]
@@ -263,7 +263,7 @@ namespace GestaoPedidos.UnitTests.Aplicacao
         }
 
         /// <summary>
-        /// Ao trocar a imagem, a antiga so e apagada DEPOIS que a nova foi
+        /// Ao trocar a imagem, a antiga so é apagada DEPOIS que a nova foi
         /// gravada com sucesso. Na ordem inversa, uma falha no upload deixaria o
         /// produto sem imagem nenhuma - um dado perdido para sempre.
         /// </summary>

@@ -5,7 +5,7 @@
   Testam REGRAS em memoria: sem banco, sem rede, sem arquivo. A suite inteira
   roda em milissegundos, o que permite executa-la a cada alteracao.
 
-  ProjectTypeGuids contem o GUID de projeto de teste ({3AC096D0-...}), que e o
+  ProjectTypeGuids contem o GUID de projeto de teste ({3AC096D0-...}), que é o
   que faz o Visual Studio reconhecer a montagem como suite de testes.
 
   Repare que ele referencia Domain e Application, mas NAO a Infrastructure:

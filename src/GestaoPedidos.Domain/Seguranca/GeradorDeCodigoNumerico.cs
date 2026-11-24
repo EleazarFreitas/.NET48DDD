@@ -7,19 +7,19 @@ namespace GestaoPedidos.Domain.Seguranca
     /// Gera o codigo numerico enviado por e-mail no 2FA.
     ///
     /// POR QUE NAO USAR new Random()?
-    /// Porque System.Random e um gerador PSEUDO-aleatorio, criado para simulacoes
-    /// e jogos, nao para seguranca. Ele e semeado pelo relogio e sua sequencia e
+    /// Porque System.Random é um gerador PSEUDO-aleatorio, criado para simulacoes
+    /// e jogos, nao para seguranca. Ele é semeado pelo relogio e sua sequencia é
     /// previsivel: quem descobre o estado interno consegue prever os proximos
     /// valores. Para qualquer coisa que protege uma conta (codigo 2FA, token de
-    /// recuperacao de senha, id de sessao) o correto e um gerador
+    /// recuperacao de senha, id de sessao) o correto é um gerador
     /// CRIPTOGRAFICAMENTE SEGURO - no .NET Framework, RandomNumberGenerator.
     ///
-    /// Esta e uma daquelas trocas que nao custam nada e evitam uma falha seria.
+    /// Esta é uma daquelas trocas que nao custam nada e evitam uma falha seria.
     ///
     /// Detalhe adicional: o descarte do modulo enviesado (rejection sampling)
     /// abaixo garante que todos os codigos sejam igualmente provaveis. Fazer
     /// simplesmente "valor % 1000000" tornaria os codigos baixos um pouco mais
-    /// frequentes. O impacto e pequeno, mas o custo de fazer certo tambem e.
+    /// frequentes. O impacto é pequeno, mas o custo de fazer certo tambem é.
     /// </summary>
     public static class GeradorDeCodigoNumerico
     {

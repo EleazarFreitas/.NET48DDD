@@ -56,7 +56,7 @@ namespace GestaoPedidos.Infrastructure.Dados.Mapeamentos
             //
             // IMPORTANTE: esta coluna guarda o HASH, nunca o codigo. Se voce abrir
             // esta tabela no SQL Server, nao consegue descobrir o codigo de
-            // ninguem - nem sendo administrador do banco. E esse o objetivo.
+            // ninguem - nem sendo administrador do banco. É esse o objetivo.
             Property(c => c.CodigoHash).IsRequired().HasMaxLength(128);
 
             Property(c => c.CriadoEmUtc).IsRequired();

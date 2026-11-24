@@ -20,15 +20,15 @@ namespace GestaoPedidos.Infrastructure.Migrations
     /// Por isso TUDO aqui verifica antes de inserir.
     ///
     /// === SOBRE A SENHA DO ADMINISTRADOR ===
-    /// A senha inicial e fixa e esta no codigo. Isso e ACEITAVEL apenas porque:
-    ///   a) e um projeto de estudo;
+    /// A senha inicial é fixa e esta no codigo. Isso é ACEITAVEL apenas porque:
+    ///   a) é um projeto de estudo;
     ///   b) esta documentada no README como "troque no primeiro acesso".
     ///
     /// Em um sistema real voce NUNCA faria isso. As alternativas corretas:
     ///   - gerar uma senha aleatoria e exibi-la uma unica vez no console do setup;
     ///   - criar o usuario sem senha e obrigar a definir por link de e-mail;
     ///   - ler de variavel de ambiente no momento da instalacao.
-    /// Senha fixa em codigo publicado e como deixar a chave debaixo do tapete:
+    /// Senha fixa em codigo publicado é como deixar a chave debaixo do tapete:
     /// todo mundo que le o repositorio sabe onde ela esta.
     /// </summary>
     public static class CargaInicial
@@ -51,7 +51,7 @@ namespace GestaoPedidos.Infrastructure.Migrations
 
         /// <summary>
         /// === ROLES (PAPEIS) ===
-        /// Uma role e um grupo de permissoes. Aqui temos dois papeis:
+        /// Uma role é um grupo de permissoes. Aqui temos dois papeis:
         ///
         ///   Administrador : acesso total, incluindo a area /Admin.
         ///   Vendedor      : opera clientes, produtos e pedidos, mas NAO administra
@@ -94,13 +94,13 @@ namespace GestaoPedidos.Infrastructure.Migrations
             // BLOQUEIO POR TENTATIVAS PRECISA ESTAR HABILITADO **NO USUARIO**
             // ================================================================
             //
-            // Este UserManager e criado aqui, na mao, e NAO e o
+            // Este UserManager é criado aqui, na mao, e NAO é o
             // GerenciadorDeUsuarios da aplicacao (que nao existe nesta camada).
             // Por isso ele nao herda as politicas de
             // Web/Infraestrutura/GerenciadoresDeIdentidade.cs - inclusive
             // UserLockoutEnabledByDefault.
             //
-            // >>> O EFEITO DE ESQUECER ESTA LINHA E SILENCIOSO E GRAVE. <<<
+            // >>> O EFEITO DE ESQUECER ESTA LINHA É SILENCIOSO E GRAVE. <<<
             //
             // A coluna AspNetUsers.LockoutEnabled fica 0 para o administrador.
             // Com ela em 0, IsLockedOutAsync SEMPRE devolve false: a conta mais
@@ -149,11 +149,11 @@ namespace GestaoPedidos.Infrastructure.Migrations
                 //
                 // ATENCAO - O LOGIN DAS TELAS NAO EXIGE CONFIRMACAO DE E-MAIL.
                 // ContaController.Login chama PasswordSignInAsync, que nao olha
-                // EmailConfirmed. A confirmacao e exigida em apenas tres pontos:
+                // EmailConfirmed. A confirmacao é exigida em apenas tres pontos:
                 //   - POST /api/token (Controllers/Api/TokenController.cs);
                 //   - ContaController.EsqueciSenha;
                 //   - ProvedorDeSegundoFator, ou seja: sem e-mail confirmado o
-                //     2FA fica marcado no banco mas NAO e aplicado.
+                //     2FA fica marcado no banco mas NAO é aplicado.
                 //
                 // Marcamos true aqui para que o administrador ja possa usar a API
                 // e ligar o 2FA logo apos a instalacao, sem depender de um
@@ -192,7 +192,7 @@ namespace GestaoPedidos.Infrastructure.Migrations
             contexto.Categorias.Add(papelaria);
             contexto.Categorias.Add(mobiliario);
 
-            // SaveChanges aqui e necessario: os produtos precisam do Id das
+            // SaveChanges aqui é necessario: os produtos precisam do Id das
             // categorias, e o Id so existe depois do INSERT.
             contexto.SaveChanges();
 

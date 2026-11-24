@@ -3,8 +3,8 @@
     PAGINACAO REUTILIZAVEL (clientes, produtos, categorias, pedidos, auditoria)
     ============================================================================
 
-    Recebe por ViewBag, e nao por model tipado, porque e usada por telas com
-    modelos diferentes. E um dos poucos lugares onde ViewBag se justifica: a
+    Recebe por ViewBag, e nao por model tipado, porque é usada por telas com
+    modelos diferentes. É um dos poucos lugares onde ViewBag se justifica: a
     alternativa seria criar uma interface so para isto, implementada por cinco
     ViewModels que nao tem mais nada em comum.
 
@@ -17,19 +17,19 @@
 
     === OS LINKS PRESERVAM OS FILTROS ===
     Sem isso, o usuario filtra por "padaria", clica na pagina 2 e o filtro some.
-    E um bug classico de listagem, e o pior tipo: nada quebra, nada avisa, o
+    É um bug classico de listagem, e o pior tipo: nada quebra, nada avisa, o
     usuario so acha o sistema ruim. Os parametros vem prontos do ViewModel
     (metodo ValoresDeRota) - a View nao monta query string a mao.
 
     === POR QUE UMA JANELA DE PAGINAS, E NAO TODAS? ===
     A versao anterior desta partial renderizava um link para CADA pagina. Com
-    40 registros isso e uma barrinha simpatica; com 200 mil registros e 8.000
+    40 registros isso é uma barrinha simpatica; com 200 mil registros e 8.000
     paginas, sao 8.000 elementos <li> em cada carregamento - a pagina trava no
     navegador, e o servidor gastou tempo montando HTML que ninguem clica.
 
     Aqui mostramos no maximo JANELA paginas em volta da atual, mais atalhos para
     a primeira e a ultima. O custo do HTML passa a ser constante, independente
-    do tamanho da base. E o mesmo raciocinio da paginacao no banco: nunca deixe
+    do tamanho da base. É o mesmo raciocinio da paginacao no banco: nunca deixe
     o volume de dados decidir o tamanho da resposta.
 *@
 @{
@@ -91,9 +91,9 @@
                         <li class="page-item @(pagina == paginaAtual ? "active" : "")">
                             @if (pagina == paginaAtual)
                             {
-                                @* aria-current: leitores de tela anunciam qual e a
+                                @* aria-current: leitores de tela anunciam qual é a
                                    pagina atual. Cor sozinha nao informa quem nao
-                                   enxerga - e acessibilidade tambem e correcao. *@
+                                   enxerga - e acessibilidade tambem é correcao. *@
                                 <span class="page-link" aria-current="page">@pagina</span>
                             }
                             else
@@ -155,7 +155,7 @@
                     var rota = new RouteValueDictionary(parametros);
                     rota["tamanho"] = tamanho;
 
-                    @* Voltar para a pagina 1 ao trocar o tamanho nao e detalhe:
+                    @* Voltar para a pagina 1 ao trocar o tamanho nao é detalhe:
                        quem esta na pagina 9 de 10 com 10 itens e passa para 50
                        por pagina cairia numa pagina que nao existe mais, e veria
                        uma lista vazia achando que o filtro quebrou. *@

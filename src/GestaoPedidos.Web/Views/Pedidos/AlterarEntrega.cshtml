@@ -7,7 +7,7 @@
 <p class="text-muted">Pedido <code>@Model.NumeroDoPedido</code></p>
 
 @*
-    Esta tela existe porque o endereco do pedido e uma COPIA do endereco do
+    Esta tela existe porque o endereco do pedido é uma COPIA do endereco do
     cliente, tirada no momento da venda (veja Domain/Pedidos/Pedido.cs).
 
     A copia resolve o problema certo - um pedido de 2024 nao pode mudar de
@@ -15,7 +15,7 @@
     erros: um CEP digitado errado, ou um "manda para o meu trabalho" que chegou
     depois. Sem esta tela, a unica saida seria cancelar o pedido e refaze-lo.
 
-    Ate QUANDO a alteracao e permitida nao esta decidido aqui: quem decide e
+    Ate QUANDO a alteracao é permitida nao esta decidido aqui: quem decide é
     Pedido.AlterarEnderecoDeEntrega, que recusa pedido enviado, entregue ou
     cancelado. Se alguem chegar nesta URL com um pedido ja enviado, a mensagem
     de erro vem do dominio - a tela nao precisa repetir a regra.

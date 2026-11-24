@@ -93,9 +93,9 @@ namespace GestaoPedidos.Domain.Seguranca
             if (!long.TryParse(expiraEmUnix, NumberStyles.Integer, CultureInfo.InvariantCulture, out expira))
                 return false;
 
-            // A EXPIRACAO E CONFERIDA ANTES DA ASSINATURA, de proposito: um link
+            // A EXPIRACAO É CONFERIDA ANTES DA ASSINATURA, de proposito: um link
             // vencido nem chega a gastar um HMAC. Nao ha risco de vazamento por
-            // tempo aqui, porque a data e publica - ela viaja na propria URL.
+            // tempo aqui, porque a data é publica - ela viaja na propria URL.
             if (ParaUnix(agoraUtc) > expira) return false;
 
             var esperada = Calcular(MontarCargaUtil(pasta, nomeDoArquivo, expira), chaveSecreta);

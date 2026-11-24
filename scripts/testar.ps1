@@ -48,7 +48,7 @@ if (-not $vstest) {
     throw 'vstest.console.exe nao encontrado. Instale o Visual Studio, ou use Teste > Executar Todos os Testes na IDE.'
 }
 
-# O adaptador do MSTest e o que permite ao vstest ENCONTRAR os testes.
+# O adaptador do MSTest é o que permite ao vstest ENCONTRAR os testes.
 # Sem ele, o comando roda e informa "0 testes" - sem erro nenhum.
 $adaptador = Get-ChildItem -Path (Join-Path $raiz 'packages') -Directory -Filter 'MSTest.TestAdapter.*' |
              Select-Object -First 1

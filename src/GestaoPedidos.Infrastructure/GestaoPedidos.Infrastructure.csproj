@@ -2,7 +2,7 @@
 <!--
   CAMADA DE INFRAESTRUTURA.
 
-  E aqui que a tecnologia entra: EntityFramework, ASP.NET Identity, Serilog,
+  É aqui que a tecnologia entra: EntityFramework, ASP.NET Identity, Serilog,
   SMTP, disco. Ela IMPLEMENTA os contratos declarados em Domain e Application.
 
   A seta de dependencia aponta para dentro:

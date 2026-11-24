@@ -9,8 +9,8 @@ namespace GestaoPedidos.Application.Clientes
     ///
     /// POR QUE NAO PASSAR A ENTIDADE Cliente DIRETO DO CONTROLLER?
     /// Porque a entidade nao tem construtor publico nem setters publicos - ela so
-    /// aceita valores validos. Quem vem da tela e texto cru, possivelmente invalido
-    /// ("abc" no CPF, e-mail sem arroba). Este DTO e o "formulario preenchido": ele
+    /// aceita valores validos. Quem vem da tela é texto cru, possivelmente invalido
+    /// ("abc" no CPF, e-mail sem arroba). Este DTO é o "formulario preenchido": ele
     /// atravessa a fronteira em bruto, e o Application Service transforma texto em
     /// Value Object, deixando as validacoes acontecerem no dominio.
     ///
@@ -40,10 +40,10 @@ namespace GestaoPedidos.Application.Clientes
     /// POR QUE DEVOLVER DTO E NAO A PROPRIA ENTIDADE?
     /// 1. A View receberia um objeto com metodos de negocio (cliente.Inativar()).
     ///    Mais cedo ou mais tarde alguem chamaria um deles dentro do Razor, e
-    ///    regra de negocio na View e exatamente o que queremos evitar.
+    ///    regra de negocio na View é exatamente o que queremos evitar.
     /// 2. Serializar a entidade na API exporia campos internos sem querer, e
     ///    qualquer refatoracao no dominio quebraria o contrato publico da API.
-    /// 3. Aqui o Documento ja vem formatado para exibicao - formatacao e problema
+    /// 3. Aqui o Documento ja vem formatado para exibicao - formatacao é problema
     ///    de apresentacao, e o dominio guarda so digitos.
     ///
     /// E QUANDO **NAO** CRIAR UM DTO?
@@ -117,7 +117,7 @@ namespace GestaoPedidos.Application.Clientes
 
         /// <summary>
         /// Cidade exata. Null ou vazio = todas.
-        /// O combo da tela e montado com IClienteAppServico.ListarCidades().
+        /// O combo da tela é montado com IClienteAppServico.ListarCidades().
         /// </summary>
         public string Cidade { get; set; }
 

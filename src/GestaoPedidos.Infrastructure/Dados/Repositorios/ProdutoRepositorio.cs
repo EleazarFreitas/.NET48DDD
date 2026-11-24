@@ -26,12 +26,12 @@ namespace GestaoPedidos.Infrastructure.Dados.Repositorios
 
             // A comparacao de texto no SQL Server usa o COLLATION do banco, que
             // por padrao NAO diferencia maiusculas de minusculas. Ou seja, isto
-            // encontra "Bebidas" mesmo recebendo "bebidas" - que e o comportamento
+            // encontra "Bebidas" mesmo recebendo "bebidas" - que é o comportamento
             // que queremos para impedir categorias quase-duplicadas.
             //
             // Nao use ToLower() dos dois lados para "garantir": alem de
             // desnecessario aqui, aplicar uma funcao na coluna impede o SQL Server
-            // de usar o indice (o termo tecnico e consulta "non-sargable").
+            // de usar o indice (o termo tecnico é consulta "non-sargable").
             return _contexto.Categorias.Any(c =>
                 c.Nome == normalizado &&
                 (idParaIgnorar == null || c.Id != idParaIgnorar.Value));
@@ -155,7 +155,7 @@ namespace GestaoPedidos.Infrastructure.Dados.Repositorios
         /// <summary>
         /// Produtos que podem ser oferecidos em um pedido novo.
         ///
-        /// O criterio - ativo E com estoque - e o mesmo de
+        /// O criterio - ativo E com estoque - é o mesmo de
         /// Produto.DisponivelParaVenda(). Aqui ele aparece de novo como
         /// expressao LINQ porque o EF6 nao sabe traduzir um metodo C# da
         /// entidade para SQL: escrever
@@ -166,13 +166,13 @@ namespace GestaoPedidos.Infrastructure.Dados.Repositorios
         /// reconhece o metodo"). A alternativa seria trazer a tabela inteira e
         /// filtrar em memoria - trocar um bug por um problema de performance.
         ///
-        /// Entao a duplicacao e consciente, e o modo de conviver com ela e:
-        /// o metodo do dominio continua sendo a REGRA (e o que os testes
-        /// exercitam), e este WHERE e a traducao dela para o banco. Se a regra
+        /// Entao a duplicacao é consciente, e o modo de conviver com ela é:
+        /// o metodo do dominio continua sendo a REGRA (é o que os testes
+        /// exercitam), e este WHERE é a traducao dela para o banco. Se a regra
         /// mudar, os dois pontos precisam mudar juntos - e NAO ha teste
         /// automatizado que avise se apenas um for atualizado (este metodo nao
         /// tem teste de integracao; veja a lista de buracos em docs/docs.md,
-        /// secao 23). A unica protecao hoje e este comentario e o de
+        /// secao 23). A unica protecao hoje é este comentario e o de
         /// Produto.DisponivelParaVenda apontando um para o outro.
         /// </summary>
         public IReadOnlyList<Produto> ListarDisponiveisParaVenda()

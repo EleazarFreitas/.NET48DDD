@@ -6,12 +6,12 @@ namespace GestaoPedidos.Application.Abstracoes
     /// Fornece a hora atual.
     ///
     /// "SERIO, UMA INTERFACE PARA DateTime.UtcNow?"
-    /// Sim, e este e um dos poucos casos em que a abstracao se paga sozinha.
+    /// Sim, e este é um dos poucos casos em que a abstracao se paga sozinha.
     ///
-    /// O problema: DateTime.UtcNow e uma dependencia ESCONDIDA e INCONTROLAVEL.
+    /// O problema: DateTime.UtcNow é uma dependencia ESCONDIDA e INCONTROLAVEL.
     /// Tente testar a regra "o codigo 2FA expira em 5 minutos" com ele: o teste
     /// teria que dormir 5 minutos de verdade. Ninguem faz isso, entao a regra
-    /// simplesmente nao seria testada - que e o que acontece na maioria dos
+    /// simplesmente nao seria testada - que é o que acontece na maioria dos
     /// projetos.
     ///
     /// Com esta interface, o teste avanca o relogio instantaneamente:

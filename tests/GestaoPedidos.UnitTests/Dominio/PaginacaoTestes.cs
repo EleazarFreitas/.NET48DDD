@@ -5,12 +5,12 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace GestaoPedidos.UnitTests.Dominio
 {
     /// <summary>
-    /// Paginacao e a classe que transforma numeros VINDOS DA URL em numeros
-    /// confiaveis. Ou seja: ela existe para tratar entrada hostil, e e por isso
+    /// Paginacao é a classe que transforma numeros VINDOS DA URL em numeros
+    /// confiaveis. Ou seja: ela existe para tratar entrada hostil, e é por isso
     /// que uma classe de 20 linhas merece testes.
     ///
     /// A tela de listagem deixa o usuario escolher quantos itens ver por pagina
-    /// (10, 25 ou 50). O risco de abrir esse parametro e obvio - "?tamanho=999999"
+    /// (10, 25 ou 50). O risco de abrir esse parametro é obvio - "?tamanho=999999"
     /// vira um SELECT de um milhao de linhas - e a defesa tem duas camadas, que
     /// estes testes cobrem separadamente:
     ///
@@ -18,7 +18,7 @@ namespace GestaoPedidos.UnitTests.Dominio
     ///   o construtor               -> protege o SISTEMA (limite absoluto)
     ///
     /// A segunda existe porque um dia alguem cria um caminho novo e esquece da
-    /// primeira. Testar as duas e testar que a redundancia continua redundante.
+    /// primeira. Testar as duas é testar que a redundancia continua redundante.
     /// </summary>
     [TestClass]
     public class PaginacaoTestes
@@ -35,7 +35,7 @@ namespace GestaoPedidos.UnitTests.Dominio
         }
 
         /// <summary>
-        /// ESTE E O TESTE QUE IMPORTA.
+        /// ESTE É O TESTE QUE IMPORTA.
         ///
         /// Valor absurdo na URL nao vira erro nem consulta gigante: vira o
         /// padrao. Recusar com 400 seria hostil com quem so digitou a URL
@@ -52,7 +52,7 @@ namespace GestaoPedidos.UnitTests.Dominio
 
         /// <summary>
         /// Parametro AUSENTE (o primeiro acesso, sem query string) tambem cai no
-        /// padrao. E o caso mais comum de todos, e o que quebraria com um
+        /// padrao. É o caso mais comum de todos, e o que quebraria com um
         /// InvalidOperationException se alguem trocasse o int? por int.
         /// </summary>
         [TestMethod]
@@ -66,7 +66,7 @@ namespace GestaoPedidos.UnitTests.Dominio
         ///
         /// Se nao estivesse, a tela mostraria "10 | 25 | 50" com NENHUM deles
         /// destacado no primeiro acesso, e clicar em 25 pareceria nao fazer
-        /// nada. E um bug de coerencia que passa despercebido em revisao de
+        /// nada. É um bug de coerencia que passa despercebido em revisao de
         /// codigo e salta aos olhos na tela - o tipo de coisa que um teste
         /// barato trava de vez.
         /// </summary>
@@ -78,7 +78,7 @@ namespace GestaoPedidos.UnitTests.Dominio
 
         /// <summary>
         /// Nenhuma opcao da tela pode passar do limite absoluto. Se alguem
-        /// acrescentar 500 a lista, este teste falha - e essa e a conversa que
+        /// acrescentar 500 a lista, este teste falha - e essa é a conversa que
         /// precisa acontecer antes, nao depois.
         /// </summary>
         [TestMethod]
@@ -96,7 +96,7 @@ namespace GestaoPedidos.UnitTests.Dominio
 
         /// <summary>
         /// Mesmo que alguem chame o construtor direto, sem passar pela lista
-        /// fechada, o sistema continua protegido. Esta e a defesa que vale para
+        /// fechada, o sistema continua protegido. Esta é a defesa que vale para
         /// TODO caminho - inclusive os que ainda nao existem.
         /// </summary>
         [TestMethod]

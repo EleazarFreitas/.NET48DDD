@@ -11,9 +11,9 @@ namespace GestaoPedidos.Web
     /// Ponto de entrada do OWIN. O metodo Configuration roda uma vez, na
     /// inicializacao da aplicacao, antes da primeira requisicao.
     ///
-    /// A classe e "partial": a parte de autenticacao esta em
+    /// A classe é "partial": a parte de autenticacao esta em
     /// App_Start/Startup.Auth.cs. Separamos porque a configuracao de
-    /// autenticacao e grande e merece um arquivo proprio - e e o arquivo que
+    /// autenticacao é grande e merece um arquivo proprio - e é o arquivo que
     /// voce vai abrir quando precisar mexer em login, cookie ou JWT.
     /// </summary>
     public partial class Startup

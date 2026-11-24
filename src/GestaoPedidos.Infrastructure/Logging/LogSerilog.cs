@@ -20,7 +20,7 @@ namespace GestaoPedidos.Infrastructure.Logging
     ///   RUIM:  _log.Informacao("Cliente " + id + " criado");
     ///   BOM:   _log.Informacao("Cliente criado. Id={ClienteId}", id);
     ///
-    /// Na forma ruim, cada mensagem e um texto unico e so da para procurar com
+    /// Na forma ruim, cada mensagem é um texto unico e so da para procurar com
     /// Ctrl+F. Na forma boa, "ClienteId" vira um CAMPO: em ferramentas como Seq
     /// ou Elasticsearch voce consulta "ClienteId = 42" e ve tudo que aconteceu
     /// com aquele cliente. Mesmo em arquivo texto, o padrao fica consistente.
@@ -60,8 +60,8 @@ namespace GestaoPedidos.Infrastructure.Logging
         public void Erro(Exception excecao, string mensagem, params object[] parametros)
         {
             // A excecao vai como PRIMEIRO parametro do Serilog, nao concatenada na
-            // mensagem. Assim o stack trace completo e preservado e as
-            // InnerExceptions aparecem - que e justamente onde costuma estar a
+            // mensagem. Assim o stack trace completo é preservado e as
+            // InnerExceptions aparecem - que é justamente onde costuma estar a
             // causa real ("SqlException: timeout" dentro de um erro generico).
             _logger.Error(excecao, mensagem, parametros);
         }
@@ -70,7 +70,7 @@ namespace GestaoPedidos.Infrastructure.Logging
         {
             // ForContext adiciona uma propriedade fixa. Em producao, isso permite
             // filtrar/rotear so a trilha de seguranca, que costuma ter retencao
-            // maior e e a primeira coisa consultada em um incidente.
+            // maior e é a primeira coisa consultada em um incidente.
             _logger.ForContext("Categoria", "Seguranca").Information(mensagem, parametros);
         }
     }

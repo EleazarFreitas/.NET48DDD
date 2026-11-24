@@ -7,21 +7,21 @@ namespace GestaoPedidos.Domain.Comum
     /// gravacao (concorrencia otimista detectada pela coluna RowVersion).
     ///
     /// POR QUE TRADUZIR A EXCECAO DO EF EM VEZ DE DEIXAR A ORIGINAL SUBIR?
-    /// Porque a excecao original e DbUpdateConcurrencyException, do
+    /// Porque a excecao original é DbUpdateConcurrencyException, do
     /// EntityFramework. Se a camada Application fizesse catch dela, passaria a
     /// depender do EF6 - e a arquitetura em camadas viraria enfeite.
     ///
     /// Entao a Infrastructure (unica que conhece o EF) captura a excecao dela e
-    /// relanca ESTA, que e um conceito do nosso dominio. Esse padrao chama-se
+    /// relanca ESTA, que é um conceito do nosso dominio. Esse padrao chama-se
     /// "traducao de excecao" e vale para qualquer fronteira: SqlException,
     /// SmtpException, HttpRequestException - nenhuma delas deveria vazar para
     /// fora da camada que conhece aquela tecnologia.
     ///
-    /// Repare que ela NAO herda de ExcecaoDeDominio: nao e o usuario que errou,
-    /// e uma condicao tecnica. Quem decide como apresentar isso e o caso de uso
+    /// Repare que ela NAO herda de ExcecaoDeDominio: nao é o usuario que errou,
+    /// é uma condicao tecnica. Quem decide como apresentar isso é o caso de uso
     /// (veja PedidoAppServico.Finalizar).
     ///
-    /// A InnerException original e SEMPRE preservada - sem ela, o log perderia a
+    /// A InnerException original é SEMPRE preservada - sem ela, o log perderia a
     /// pista do que realmente aconteceu no banco.
     /// </summary>
     [Serializable]

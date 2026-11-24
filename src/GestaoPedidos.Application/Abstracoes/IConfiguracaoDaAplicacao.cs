@@ -9,7 +9,7 @@ namespace GestaoPedidos.Application.Abstracoes
     /// Tres problemas praticos com a leitura espalhada:
     ///
     ///   1. ERRO DE DIGITACAO SILENCIOSO. AppSettings["Email:Rementente"] devolve
-    ///      null sem reclamar, e o bug so aparece em producao. Aqui a chave e
+    ///      null sem reclamar, e o bug so aparece em producao. Aqui a chave é
     ///      lida em UM lugar, e a implementacao FALHA NA INICIALIZACAO se uma
     ///      configuracao obrigatoria estiver faltando (fail fast).
     ///   2. TIPAGEM. AppSettings devolve string. Todo lugar que precisa de um
@@ -22,7 +22,7 @@ namespace GestaoPedidos.Application.Abstracoes
     /// === SOBRE SEGREDOS ===
     /// As chaves secretas (JWT, codigos 2FA, senha de SMTP) NAO devem ficar no
     /// Web.config versionado. Em desenvolvimento usamos valores de exemplo; em
-    /// producao, a secao appSettings e apontada para um arquivo externo, fora do
+    /// producao, a secao appSettings é apontada para um arquivo externo, fora do
     /// controle de versao. Veja o Web.config e a secao 29 de docs/docs.md.
     /// </summary>
     public interface IConfiguracaoDaAplicacao
@@ -44,7 +44,7 @@ namespace GestaoPedidos.Application.Abstracoes
 
         /// <summary>
         /// "pepper" usado no HMAC dos codigos de verificacao (2FA).
-        /// Nunca e gravada no banco - e o que impede que um vazamento do banco
+        /// Nunca é gravada no banco - é o que impede que um vazamento do banco
         /// exponha os codigos. Veja Domain/Seguranca/CodigoDeVerificacao.cs.
         /// </summary>
         byte[] ChaveSecretaDeCodigos { get; }
@@ -55,7 +55,7 @@ namespace GestaoPedidos.Application.Abstracoes
         /// <summary>
         /// Chave de assinatura dos links temporarios de arquivo.
         ///
-        /// E uma TERCEIRA chave, separada das duas acima de proposito: se ela
+        /// É uma TERCEIRA chave, separada das duas acima de proposito: se ela
         /// vazar, um atacante consegue forjar link de imagem - e nada alem
         /// disso. Com uma chave unica para tudo, o mesmo vazamento permitiria
         /// forjar token JWT e entrar como qualquer usuario.
@@ -76,8 +76,8 @@ namespace GestaoPedidos.Application.Abstracoes
         /// <summary>
         /// Por quanto tempo um link assinado de arquivo continua valido.
         ///
-        /// Curto de proposito (1 hora por padrao): assinatura NAO e revogavel,
-        /// entao a validade e a unica forma de limitar o estrago de um link que
+        /// Curto de proposito (1 hora por padrao): assinatura NAO é revogavel,
+        /// entao a validade é a unica forma de limitar o estrago de um link que
         /// vaze. Uma validade de 30 dias equivaleria a publicar o arquivo.
         /// </summary>
         TimeSpan ValidadeDeLinkDeArquivo { get; }

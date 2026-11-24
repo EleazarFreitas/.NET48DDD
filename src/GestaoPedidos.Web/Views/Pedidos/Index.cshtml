@@ -9,8 +9,8 @@
     // e o erro que aparece ("Unexpected { after @ character") aponta para uma
     // linha diferente da causa, o que torna o diagnostico penoso.
     //
-    // Preparar os dados no cabecalho e mais robusto e deixa o markup limpo:
-    // a View passa a so DESENHAR, que e o papel dela.
+    // Preparar os dados no cabecalho é mais robusto e deixa o markup limpo:
+    // a View passa a so DESENHAR, que é o papel dela.
     ViewBag.PaginaAtual = Model.PaginaAtual;
     ViewBag.TotalDePaginas = Model.TotalDePaginas;
     ViewBag.TotalDeItens = Model.TotalDeItens;
@@ -75,7 +75,7 @@
 @* O filtro por cliente nao tem campo proprio: ele chega pela URL, dos links
    "ver pedidos deste cliente" da tela de cliente. Quando esta ativo, a tela
    precisa DIZER isso - senao o usuario ve uma lista curta e conclui que o
-   sistema perdeu pedidos. Filtro invisivel e filtro que assusta. *@
+   sistema perdeu pedidos. Filtro invisivel é filtro que assusta. *@
 @if (Model.ClienteId.HasValue)
 {
     <div class="alert alert-secondary d-flex justify-content-between align-items-center">
@@ -110,7 +110,7 @@ else
                 <td>@pedido.NomeDoCliente</td>
                 <td>@pedido.DataDeCriacaoUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
                 <td>
-                    @* A cor do badge e decisao visual; o texto vem pronto do DTO. *@
+                    @* A cor do badge é decisao visual; o texto vem pronto do DTO. *@
                     <span class="badge text-bg-@GestaoPedidos.Web.Models.AuxiliarDeStatus.CorDoBadge(pedido.StatusCodigo)">
                         @pedido.Status
                     </span>

@@ -20,11 +20,11 @@ namespace GestaoPedidos.Infrastructure.Emails
     ///
     /// === COMO LER O E-MAIL ===
     ///   1. abra a pasta App_Data\Emails dentro do projeto Web;
-    ///   2. o arquivo mais recente e o ultimo e-mail enviado;
+    ///   2. o arquivo mais recente é o ultimo e-mail enviado;
     ///   3. abra com Outlook/Thunderbird, ou simplesmente com o Bloco de Notas
     ///      (o cabecalho fica legivel e o corpo esta em HTML).
     ///
-    /// O formato .eml e o formato padrao de mensagem (RFC 5322), o mesmo que o
+    /// O formato .eml é o formato padrao de mensagem (RFC 5322), o mesmo que o
     /// SMTP transporta. Usamos ele em vez de inventar um .txt proprio justamente
     /// para o arquivo abrir em qualquer cliente de e-mail.
     ///
@@ -34,7 +34,7 @@ namespace GestaoPedidos.Infrastructure.Emails
     /// O container passa a injetar EnviadorDeEmailSmtp no lugar desta classe.
     /// Veja Web/App_Start/ConfiguracaoDeDependencias.cs.
     ///
-    /// ISSO E DEPENDENCY INJECTION RESOLVENDO UM PROBLEMA REAL: duas
+    /// ISSO É DEPENDENCY INJECTION RESOLVENDO UM PROBLEMA REAL: duas
     /// implementacoes do mesmo contrato, escolhidas por configuracao, sem que
     /// nenhuma linha de ServicoDeCodigoDeVerificacao precise saber disso.
     /// </summary>
@@ -64,7 +64,7 @@ namespace GestaoPedidos.Infrastructure.Emails
             // alfabetica da pasta seja tambem a ordem cronologica - assim o e-mail
             // mais recente fica sempre no fim da lista.
             //
-            // LimparNomeDeArquivo e essencial: o destinatario vem de dado do
+            // LimparNomeDeArquivo é essencial: o destinatario vem de dado do
             // usuario e poderia conter ".." ou "/", o que gravaria o arquivo fora
             // da pasta prevista (path traversal). Nunca use texto vindo do usuario
             // em nome de arquivo sem limpar.
@@ -90,12 +90,12 @@ namespace GestaoPedidos.Infrastructure.Emails
             conteudo.AppendLine("Subject: " + mensagem.Assunto);
             // O formato "r" (RFC 1123) escreve sempre o sufixo "GMT", sem
             // converter nada: aplicado a um DateTime local, ele mentiria o fuso.
-            // Por isso convertemos para UTC antes - ai o "GMT" e verdadeiro.
+            // Por isso convertemos para UTC antes - ai o "GMT" é verdadeiro.
             conteudo.AppendLine("Date: " + agora.ToUniversalTime().ToString("r"));
             conteudo.AppendLine("MIME-Version: 1.0");
             conteudo.AppendLine("Content-Type: text/html; charset=utf-8");
 
-            // A linha em branco separa cabecalho de corpo - e isso que faz o
+            // A linha em branco separa cabecalho de corpo - é isso que faz o
             // arquivo ser um .eml valido e abrir corretamente no cliente de e-mail.
             conteudo.AppendLine();
             conteudo.AppendLine(mensagem.CorpoHtml);

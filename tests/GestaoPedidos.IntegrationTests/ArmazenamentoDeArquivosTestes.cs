@@ -12,7 +12,7 @@ namespace GestaoPedidos.IntegrationTests
     /// Testes do armazenamento de arquivos.
     ///
     /// === POR QUE ESTES TESTES SAO DE INTEGRACAO, E NAO DE UNIDADE? ===
-    /// Porque o que estamos testando E o disco. Um teste com sistema de arquivos
+    /// Porque o que estamos testando É o disco. Um teste com sistema de arquivos
     /// falso provaria que a nossa logica esta certa contra a NOSSA imitacao de
     /// disco - e justamente as diferencas entre a imitacao e o disco de verdade
     /// (como Path.GetFullPath resolve "..", o que acontece com um nome invalido)
@@ -79,7 +79,7 @@ namespace GestaoPedidos.IntegrationTests
         {
             var nomeGerado = SalvarPngValido("../../Web.config.png");
 
-            // O nome do usuario e DESCARTADO: sobra apenas GUID + extensao.
+            // O nome do usuario é DESCARTADO: sobra apenas GUID + extensao.
             StringAssert.EndsWith(nomeGerado, ".png");
             Assert.IsFalse(nomeGerado.Contains("Web.config"));
             Assert.IsFalse(nomeGerado.Contains(".."));
@@ -137,7 +137,7 @@ namespace GestaoPedidos.IntegrationTests
         {
             var nome = SalvarPngValido();
 
-            // A pasta tambem vem da URL - tambem e dado hostil.
+            // A pasta tambem vem da URL - tambem é dado hostil.
             Assert.IsNull(_armazenamento.Abrir(nome, "../produtos"));
             Assert.IsNull(_armazenamento.Abrir(nome, @"..\produtos"));
         }
@@ -150,7 +150,7 @@ namespace GestaoPedidos.IntegrationTests
         public void Nao_serve_arquivo_com_extensao_fora_da_lista()
         {
             // Simula um arquivo que chegou a pasta por qualquer outro caminho.
-            // Servir e tao sensivel quanto receber: um .config devolvido ao
+            // Servir é tao sensivel quanto receber: um .config devolvido ao
             // navegador vaza connection string e chaves.
             var pastaCompleta = Path.Combine(_pastaRaiz, Pasta);
             Directory.CreateDirectory(pastaCompleta);
@@ -209,7 +209,7 @@ namespace GestaoPedidos.IntegrationTests
         [TestMethod]
         public void Recusa_arquivo_maior_que_o_limite_configurado()
         {
-            // O conteudo e um PNG legitimo; a unica coisa errada e o tamanho
+            // O conteudo é um PNG legitimo; a unica coisa errada é o tamanho
             // declarado, um byte acima do limite do duble (2 MB). O limite de
             // verdade mora na configuracao - este teste prova que o Salvar o
             // consulta, e nao que "2 MB" esta certo.
@@ -237,7 +237,7 @@ namespace GestaoPedidos.IntegrationTests
         public void Recusa_extensao_fora_da_lista_na_gravacao()
         {
             // Lista de PERMISSAO: .exe nem chega a ter os magic bytes conferidos.
-            // Repare que o conteudo e um PNG valido - a recusa e pela extensao.
+            // Repare que o conteudo é um PNG valido - a recusa é pela extensao.
             var bytes = new byte[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x01 };
 
             try
@@ -308,7 +308,7 @@ namespace GestaoPedidos.IntegrationTests
 
         /// <summary>
         /// Cria um arquivo FORA da pasta de uploads e devolve o caminho completo.
-        /// E o "segredo" que as tentativas de path traversal tentam alcancar.
+        /// É o "segredo" que as tentativas de path traversal tentam alcancar.
         /// </summary>
         private string CriarArquivoSensivelForaDaPasta()
         {

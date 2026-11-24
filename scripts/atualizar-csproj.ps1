@@ -9,7 +9,7 @@
 
     Este script serve para quando os arquivos foram criados FORA do Visual
     Studio (por outro editor, por um gerador, ou clonando uma pasta). Sem ele,
-    o arquivo existe em disco mas nao e compilado - e voce recebe um erro
+    o arquivo existe em disco mas nao é compilado - e voce recebe um erro
     "o tipo X nao pode ser encontrado" apesar de estar olhando para o codigo.
 
 .EXAMPLE

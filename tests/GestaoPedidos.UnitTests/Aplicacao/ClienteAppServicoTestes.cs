@@ -16,14 +16,14 @@ namespace GestaoPedidos.UnitTests.Aplicacao
     ///   - ele chamou Salvar()?
     ///   - ele registrou auditoria?
     ///
-    /// A regra "nome tem no minimo 3 caracteres" ja e testada no dominio e NAO e
+    /// A regra "nome tem no minimo 3 caracteres" ja é testada no dominio e NAO é
     /// repetida aqui. Testar a mesma coisa em duas camadas nao aumenta a
     /// protecao - so aumenta o custo de mudar qualquer coisa.
     ///
     /// === REPARE QUE NAO HA BANCO DE DADOS ===
-    /// Usamos ClienteRepositorioEmMemoria. Isso so e possivel porque o servico
+    /// Usamos ClienteRepositorioEmMemoria. Isso so é possivel porque o servico
     /// depende de IClienteRepositorio (interface no Domain) e nao da
-    /// implementacao EF6. E o retorno pratico da inversao de dependencia:
+    /// implementacao EF6. É o retorno pratico da inversao de dependencia:
     /// estes testes rodam em milissegundos e nao precisam de SQL Server instalado.
     /// </summary>
     [TestClass]
@@ -107,7 +107,7 @@ namespace GestaoPedidos.UnitTests.Aplicacao
             //
             // ExcecaoDeRegistroDuplicado herda de ExcecaoDeDominio, entao o
             // teste passaria com o tipo base. Mas ele deixaria de provar a coisa
-            // que importa: e o TIPO que faz a API responder 409 Conflict, e nao
+            // que importa: é o TIPO que faz a API responder 409 Conflict, e nao
             // 400 (veja Web/Filtros/TratamentoDeErroApiFilter.cs).
             //
             // Testando o tipo base, alguem poderia trocar por um
@@ -184,8 +184,8 @@ namespace GestaoPedidos.UnitTests.Aplicacao
         [TestMethod]
         public void Obter_por_id_inexistente_devolve_nulo()
         {
-            // Null, e nao excecao: "nao encontrado" e um resultado normal de
-            // busca. Quem transforma isso em 404 e o Controller, porque essa e
+            // Null, e nao excecao: "nao encontrado" é um resultado normal de
+            // busca. Quem transforma isso em 404 é o Controller, porque essa é
             // uma decisao de apresentacao.
             Assert.IsNull(_servico.ObterPorId(999));
         }
@@ -206,9 +206,9 @@ namespace GestaoPedidos.UnitTests.Aplicacao
         [TestMethod]
         public void Inativar_e_reativar_cliente_inexistente_lanca_erro_de_dominio()
         {
-            // ExcecaoDeRegistroNaoEncontrado, e nao a generica: e este tipo que
-            // vira 404 na API. "Cliente 999 nao existe" nao e erro de quem
-            // preencheu o formulario - e um recurso que nao existe, e o HTTP
+            // ExcecaoDeRegistroNaoEncontrado, e nao a generica: é este tipo que
+            // vira 404 na API. "Cliente 999 nao existe" nao é erro de quem
+            // preencheu o formulario - é um recurso que nao existe, e o HTTP
             // tem um status proprio para dizer isso.
             Assert.ThrowsException<ExcecaoDeRegistroNaoEncontrado>(() => _servico.Inativar(999));
             Assert.ThrowsException<ExcecaoDeRegistroNaoEncontrado>(() => _servico.Reativar(999));

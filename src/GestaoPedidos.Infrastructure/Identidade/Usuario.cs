@@ -10,7 +10,7 @@ namespace GestaoPedidos.Infrastructure.Identidade
     /// Usuario do sistema (login). Estende o IdentityUser do ASP.NET Identity.
     ///
     /// === POR QUE O USUARIO NAO ESTA NO DOMAIN? ===
-    /// Porque ele NAO e uma entidade do nosso negocio - ele e um detalhe do
+    /// Porque ele NAO é uma entidade do nosso negocio - ele é um detalhe do
     /// mecanismo de autenticacao. IdentityUser ja vem com PasswordHash,
     /// SecurityStamp, LockoutEndDate, Roles, Claims... tudo infraestrutura.
     ///
@@ -26,14 +26,14 @@ namespace GestaoPedidos.Infrastructure.Identidade
     /// === O QUE O IdentityUser JA RESOLVE (e que voce nao deve reimplementar) ===
     ///   - PasswordHash        : senha com PBKDF2 + salt. NUNCA em texto puro.
     ///   - SecurityStamp       : muda quando a senha muda, invalidando as sessoes
-    ///                           antigas. E o que faz "trocar a senha desconecta
+    ///                           antigas. É o que faz "trocar a senha desconecta
     ///                           os outros dispositivos" funcionar.
     ///   - AccessFailedCount   : tentativas erradas, base do bloqueio por
     ///                           forca bruta (lockout).
     ///   - TwoFactorEnabled    : liga/desliga o 2FA por usuario.
     ///   - EmailConfirmed      : e-mail verificado.
     ///
-    /// Escrever isso a mao e um dos erros mais caros que um time pode cometer.
+    /// Escrever isso a mao é um dos erros mais caros que um time pode cometer.
     /// </summary>
     public class Usuario : IdentityUser
     {
@@ -53,19 +53,19 @@ namespace GestaoPedidos.Infrastructure.Identidade
         /// <summary>
         /// Gera a identidade (o conjunto de claims) que vai dentro do cookie.
         ///
-        /// CLAIM e uma afirmacao sobre o usuario: "o e-mail dele e X",
+        /// CLAIM é uma afirmacao sobre o usuario: "o e-mail dele é X",
         /// "ele pertence a role Administrador". Depois do login, a aplicacao le
         /// as claims do cookie em vez de ir ao banco a cada requisicao - por isso
         /// as telas sao rapidas.
         ///
         /// CUIDADO IMPORTANTE: como as claims ficam no cookie, elas sao um retrato
         /// do momento do login. Se um administrador remover a role de alguem que
-        /// esta logado, o cookie antigo continua dizendo que ele e Admin ate
+        /// esta logado, o cookie antigo continua dizendo que ele é Admin ate
         /// expirar. Por isso o OWIN esta configurado para revalidar a identidade
         /// periodicamente (validateInterval) - veja Web/App_Start/Startup.Auth.cs.
         ///
-        /// E NUNCA coloque dado sensivel em claim: o cookie e assinado (nao pode
-        /// ser adulterado), mas o conteudo e legivel por quem tiver o cookie.
+        /// E NUNCA coloque dado sensivel em claim: o cookie é assinado (nao pode
+        /// ser adulterado), mas o conteudo é legivel por quem tiver o cookie.
         /// </summary>
         public async Task<ClaimsIdentity> GerarIdentidadeAsync(UserManager<Usuario> gerenciadorDeUsuarios)
         {

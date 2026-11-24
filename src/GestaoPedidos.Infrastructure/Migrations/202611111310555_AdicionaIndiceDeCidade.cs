@@ -15,9 +15,9 @@
     /// nada avisou; so a tela ficaria lenta com volume.
     ///
     /// A correcao foi em dois lugares, e PRECISA ser em dois:
-    ///   1. ClienteMap.cs ganhou o HasColumnAnnotation("Index", ...) - e o que
+    ///   1. ClienteMap.cs ganhou o HasColumnAnnotation("Index", ...) - é o que
     ///      o modelo do EF conhece;
-    ///   2. esta migration leva o indice ao banco - e o que o SQL Server conhece.
+    ///   2. esta migration leva o indice ao banco - é o que o SQL Server conhece.
     /// Mexer so no map gera o aviso "o modelo mudou" no proximo Update-Database;
     /// mexer so no banco deixa o EF sem saber que o indice existe (e a proxima
     /// migration gerada o DERRUBARIA).
@@ -25,7 +25,7 @@
     /// Este arquivo foi GERADO (ef6.exe migrations add / Add-Migration) a partir
     /// da diferenca entre o modelo atual e o snapshot guardado no .resx da
     /// migration anterior. Repare que o Up() so cria o indice: o EF comparou os
-    /// dois modelos e achou exatamente uma diferenca. E assim que se confere se
+    /// dois modelos e achou exatamente uma diferenca. É assim que se confere se
     /// a migration diz o que voce queria dizer - leia o Up() antes de aplicar.
     ///
     /// FiltroPorCidadeTestes.Indice_de_cidade_existe_no_banco confere no

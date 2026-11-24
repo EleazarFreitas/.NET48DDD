@@ -10,7 +10,7 @@ namespace GestaoPedidos.Infrastructure.Dados.Repositorios
     /// Implementacao EF6 do IClienteRepositorio.
     ///
     /// ===================================================================
-    /// ESTE ARQUIVO E O MELHOR LUGAR DO PROJETO PARA ENTENDER O EF6.
+    /// ESTE ARQUIVO É O MELHOR LUGAR DO PROJETO PARA ENTENDER O EF6.
     /// Leia os comentarios do metodo Buscar() com atencao: quase todo problema
     /// de performance que voce vai encontrar na vida real esta explicado la.
     /// ===================================================================
@@ -20,7 +20,7 @@ namespace GestaoPedidos.Infrastructure.Dados.Repositorios
         private readonly BancoDeDados _contexto;
 
         /// <summary>
-        /// O DbContext e INJETADO, nunca criado aqui com "new".
+        /// O DbContext é INJETADO, nunca criado aqui com "new".
         ///
         /// Se cada repositorio criasse o seu, o caso de uso de Pedido teria um
         /// contexto para Pedido, outro para Produto e outro para Auditoria - ou
@@ -55,14 +55,14 @@ namespace GestaoPedidos.Infrastructure.Dados.Repositorios
         ///
         /// COMPARE COM ObterPorId LOGO ACIMA E REPARE NAS DUAS DIFERENCAS:
         ///
-        /// 1. Aqui HA AsNoTracking, la NAO ha. Nao e inconsistencia: ObterPorId
+        /// 1. Aqui HA AsNoTracking, la NAO ha. Nao é inconsistencia: ObterPorId
         ///    alimenta ESCRITA (o EF precisa rastrear para gerar o UPDATE), e este
         ///    metodo alimenta apenas a TELA de listagem. Rastrear 100 clientes que
         ///    ninguem vai alterar so gasta memoria.
         ///    Note que o gemeo IProdutoRepositorio.ObterPorIds faz o OPOSTO - la
         ///    os produtos SAO alterados (baixa de estoque), entao ele nao usa
         ///    AsNoTracking. Mesmo nome de metodo, decisao contraria, porque o uso
-        ///    e outro. E o uso que manda, nao o nome.
+        ///    é outro. É o uso que manda, nao o nome.
         ///
         /// 2. Este metodo NAO usa o cache do contexto como o Find() faz. Uma
         ///    consulta com Where sempre vai ao banco.
@@ -72,8 +72,8 @@ namespace GestaoPedidos.Infrastructure.Dados.Repositorios
         /// entao nunca chegamos perto. Se um dia usar esse padrao com uma lista
         /// sem limite de tamanho, saiba que ele quebra.
         ///
-        /// O "if (!lista.Any())" nao e frescura: sem ele, uma lista vazia geraria
-        /// "WHERE Id IN ()", que e SQL invalido em algumas versoes e uma ida
+        /// O "if (!lista.Any())" nao é frescura: sem ele, uma lista vazia geraria
+        /// "WHERE Id IN ()", que é SQL invalido em algumas versoes e uma ida
         /// inutil ao banco em todas.
         /// </summary>
         public IReadOnlyList<Cliente> ObterPorIds(IEnumerable<int> ids)
@@ -101,7 +101,7 @@ namespace GestaoPedidos.Infrastructure.Dados.Repositorios
             //
             // REGRA PRATICA: enquanto voce encadeia Where/Any/Count sobre um
             // IQueryable, tudo vira SQL. No momento em que voce chama ToList(),
-            // First() ou foreach, a consulta e EXECUTADA e o que vier depois roda
+            // First() ou foreach, a consulta é EXECUTADA e o que vier depois roda
             // em memoria, no servidor de aplicacao.
             return _contexto.Clientes.Any(c =>
                 c.Documento.Numero == numeroDoDocumento &&
@@ -128,11 +128,11 @@ namespace GestaoPedidos.Infrastructure.Dados.Repositorios
             // reduz bastante memoria e tempo. Use AsNoTracking em TODA consulta
             // de leitura; nunca use quando for alterar e salvar.
             //
-            // REPARE QUE O TIPO ESTA DECLARADO, sem "var". Nao e estilo, e
+            // REPARE QUE O TIPO ESTA DECLARADO, sem "var". Nao é estilo, é
             // necessidade: AsNoTracking() devolve DbQuery<Cliente>, entao com
             // "var" a variavel ficaria DbQuery e as reatribuicoes de Where()
             // abaixo (que devolvem IQueryable) nao compilariam. O erro que
-            // aparece e "nao e possivel converter IQueryable em DbQuery", e ele
+            // aparece e "nao é possivel converter IQueryable em DbQuery", e ele
             // confunde muita gente. Declarar IQueryable resolve.
             IQueryable<Cliente> consulta = _contexto.Clientes.AsNoTracking();
 
@@ -144,9 +144,9 @@ namespace GestaoPedidos.Infrastructure.Dados.Repositorios
             {
                 var termo = termoDeBusca.Trim();
 
-                // Contains() vira LIKE '%termo%'. Repare que o parametro NAO e
+                // Contains() vira LIKE '%termo%'. Repare que o parametro NAO é
                 // concatenado na string SQL: o EF sempre gera SQL parametrizado,
-                // o que elimina SQL Injection por construcao. E por isso que voce
+                // o que elimina SQL Injection por construcao. É por isso que voce
                 // nunca deve montar SQL com string em lugar nenhum do sistema.
                 //
                 // ATENCAO A PERFORMANCE: LIKE '%x%' (com % no inicio) NAO usa
@@ -161,7 +161,7 @@ namespace GestaoPedidos.Infrastructure.Dados.Repositorios
 
             // FILTRO POR CIDADE - comparacao EXATA, nao Contains.
             //
-            // A diferenca importa por dois motivos. O primeiro e correcao: com
+            // A diferenca importa por dois motivos. O primeiro é correcao: com
             // Contains, filtrar por "Sao Paulo" tambem traria "Sao Paulo do Sul".
             // O segundo e performance: "=" usa o indice IX_Clientes_Cidade (veja
             // ClienteMap.cs e a migration AdicionaIndiceDeCidade), enquanto
@@ -174,8 +174,8 @@ namespace GestaoPedidos.Infrastructure.Dados.Repositorios
             //
             // A cidade vem de um combo montado por ListarCidades(), entao o
             // usuario escolhe um valor que existe - digitacao livre nao entra
-            // aqui. Ainda assim o parametro e tratado como texto qualquer: se
-            // vier algo inexistente, o resultado e uma lista vazia, nao um erro.
+            // aqui. Ainda assim o parametro é tratado como texto qualquer: se
+            // vier algo inexistente, o resultado é uma lista vazia, nao um erro.
             if (!string.IsNullOrWhiteSpace(cidade))
             {
                 var cidadeFiltrada = cidade.Trim();
@@ -187,16 +187,16 @@ namespace GestaoPedidos.Infrastructure.Dados.Repositorios
 
             // PASSO 3 - contar o total (para montar a paginacao).
             //
-            // Esta e a PRIMEIRA ida ao banco: "SELECT COUNT(*) ... WHERE ...".
+            // Esta é a PRIMEIRA ida ao banco: "SELECT COUNT(*) ... WHERE ...".
             // Precisamos dela para saber quantas paginas existem. Sao duas
-            // consultas no total (COUNT + pagina), e isso e o correto: a
-            // alternativa - trazer tudo e contar em memoria - e justamente o que
+            // consultas no total (COUNT + pagina), e isso é o correto: a
+            // alternativa - trazer tudo e contar em memoria - é justamente o que
             // estamos evitando.
             var total = consulta.Count();
 
             // PASSO 4 - ordenar e paginar NO BANCO.
             //
-            // O OrderBy e OBRIGATORIO antes de Skip/Take: sem ordenacao definida,
+            // O OrderBy é OBRIGATORIO antes de Skip/Take: sem ordenacao definida,
             // o SQL Server nao garante a ordem das linhas, e o mesmo registro pode
             // aparecer na pagina 1 e na pagina 2. O EF6 ate lanca erro se voce
             // tentar Skip sem OrderBy.
@@ -238,7 +238,7 @@ namespace GestaoPedidos.Infrastructure.Dados.Repositorios
         {
             // Add() apenas MARCA a entidade como "a inserir" no contexto.
             // Nada vai para o banco aqui - o INSERT so acontece no
-            // IUnidadeDeTrabalho.Salvar(). Isso e o que permite ao caso de uso
+            // IUnidadeDeTrabalho.Salvar(). Isso é o que permite ao caso de uso
             // agrupar varias operacoes na mesma transacao.
             _contexto.Clientes.Add(cliente);
         }

@@ -12,7 +12,7 @@ namespace GestaoPedidos.UnitTests.Dominio
     /// ============================================================================
     ///
     /// === O QUE VALE A PENA TESTAR? ===
-    /// Estes testes cobrem REGRAS DE NEGOCIO, que e onde o teste automatizado se
+    /// Estes testes cobrem REGRAS DE NEGOCIO, que é onde o teste automatizado se
     /// paga. Nao testamos getters, construtores triviais nem mapeamentos:
     ///
     ///   [X] "pedido pago nao pode ter itens alterados"       -> regra. TESTE.
@@ -21,7 +21,7 @@ namespace GestaoPedidos.UnitTests.Dominio
     ///   [ ] "a propriedade Nome devolve o nome"              -> nao teste isso.
     ///
     /// Teste escrito so para subir a cobertura nao protege nada e ainda aumenta o
-    /// custo de toda refatoracao. Cobertura e consequencia, nao objetivo.
+    /// custo de toda refatoracao. Cobertura é consequencia, nao objetivo.
     ///
     /// === POR QUE ESTES TESTES SAO RAPIDOS? ===
     /// Nenhum deles toca em banco, arquivo ou rede - sao objetos puros em memoria.
@@ -60,7 +60,7 @@ namespace GestaoPedidos.UnitTests.Dominio
             var cliente = Construtor.Cliente().ComId(1);
             cliente.Inativar();
 
-            // A regra e verificada ja na CRIACAO, e nao so ao finalizar: nao
+            // A regra é verificada ja na CRIACAO, e nao so ao finalizar: nao
             // adianta deixar o usuario montar o carrinho inteiro para avisar no fim.
             var excecao = Assert.ThrowsException<ExcecaoDeDominio>(() =>
                 Pedido.Criar("PED-1", cliente, Construtor.Endereco(), Construtor.DataPadrao));
@@ -78,7 +78,7 @@ namespace GestaoPedidos.UnitTests.Dominio
             pedido.AdicionarItem(produto, 3);
 
             // Uma linha so, com quantidade somada. Se virassem duas linhas, a
-            // tela mostraria o produto repetido e o usuario acharia que e bug.
+            // tela mostraria o produto repetido e o usuario acharia que é bug.
             Assert.AreEqual(1, pedido.Itens.Count);
             Assert.AreEqual(5, pedido.Itens[0].Quantidade);
             Assert.AreEqual(250m, pedido.Subtotal.Valor);
@@ -116,7 +116,7 @@ namespace GestaoPedidos.UnitTests.Dominio
         }
 
         /// <summary>
-        /// ESTE E O TESTE MAIS IMPORTANTE DA CLASSE.
+        /// ESTE É O TESTE MAIS IMPORTANTE DA CLASSE.
         ///
         /// Ele protege a invariante central do agregado: depois de finalizado, o
         /// pedido congela. Sem essa garantia, alguem poderia alterar os itens de
@@ -143,12 +143,12 @@ namespace GestaoPedidos.UnitTests.Dominio
 
         // ====================================================================
         // DESCONTO POR VOLUME: 5% A PARTIR DE R$ 500, 10% A PARTIR DE R$ 1.000.
-        // ("a partir de", e nao "acima de": a comparacao em Pedido.Desconto e
+        // ("a partir de", e nao "acima de": a comparacao em Pedido.Desconto é
         // >=, e exatamente R$ 500,00 ja ganha os 5%.)
         //
         // Repare nos valores escolhidos: testamos EXATAMENTE NA FRONTEIRA
         // (499,96 / 500,00 / 999,99 / 1.000,00) - logo abaixo e em cima de
-        // cada faixa. E ali que moram os erros de "maior" vs "maior ou igual",
+        // cada faixa. É ali que moram os erros de "maior" vs "maior ou igual",
         // o classico erro de um a mais/um a menos. Testar so com 300 e 2.000
         // passaria mesmo com a comparacao errada.
         // ====================================================================
@@ -293,9 +293,9 @@ namespace GestaoPedidos.UnitTests.Dominio
             var pedido = CriarPedidoEmRascunho();
             pedido.AdicionarItem(Construtor.Produto().ComId(10), 1);
 
-            // Itens e IReadOnlyList: nao existe .Add() disponivel em tempo de
+            // Itens é IReadOnlyList: nao existe .Add() disponivel em tempo de
             // compilacao. Este teste documenta a intencao do encapsulamento -
-            // a garantia real e o proprio compilador.
+            // a garantia real é o proprio compilador.
             Assert.IsInstanceOfType(pedido.Itens, typeof(System.Collections.Generic.IReadOnlyList<ItemDoPedido>));
             Assert.AreEqual(1, pedido.Itens.Count);
         }

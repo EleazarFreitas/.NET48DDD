@@ -11,18 +11,18 @@
 
     NAO escrevemos <script> solto dentro das Views. Motivos praticos:
       - o script de uma tela nao pode ser reaproveitado por outra;
-      - nao entra no bundle, entao nao e minificado nem cacheado;
+      - nao entra no bundle, entao nao é minificado nem cacheado;
       - nao da para depurar direito (o navegador mostra "pagina", nao "arquivo");
       - a tela vira uma mistura de HTML, C# e JavaScript, dificil de ler.
 
     === REGRA MAIS IMPORTANTE: NADA DE REGRA DE NEGOCIO AQUI ===
 
-    JavaScript roda no computador do usuario, e portanto e TOTALMENTE
+    JavaScript roda no computador do usuario, e portanto é TOTALMENTE
     controlavel por ele: qualquer pessoa abre o console do navegador e muda o
     que quiser. Calcular desconto, decidir se um pedido pode ser finalizado ou
-    conferir permissao no JavaScript e o mesmo que nao conferir nada.
+    conferir permissao no JavaScript é o mesmo que nao conferir nada.
 
-    O que o JavaScript faz aqui e apenas melhorar a EXPERIENCIA: confirmar uma
+    O que o JavaScript faz aqui é apenas melhorar a EXPERIENCIA: confirmar uma
     acao, aplicar uma mascara, mostrar um "carregando". Toda decisao que importa
     acontece no servidor.
 
@@ -43,9 +43,9 @@
         //
         // Qualquer botao com data-confirmar="mensagem" pede confirmacao.
         //
-        // ISTO NAO E SEGURANCA: e apenas protecao contra clique acidental.
+        // ISTO NAO É SEGURANCA: é apenas protecao contra clique acidental.
         // Quem quiser ignorar a confirmacao envia a requisicao direto. Quem
-        // protege de verdade e o [Authorize] e as regras do dominio.
+        // protege de verdade é o [Authorize] e as regras do dominio.
         // ----------------------------------------------------------------
         $(document).on('click', '[data-confirmar]', function (evento) {
             var mensagem = $(this).data('confirmar');
@@ -82,8 +82,8 @@
         //
         // Usado no campo do link temporario da imagem do produto: o usuario
         // clica e o link inteiro fica selecionado, pronto para Ctrl+C.
-        // E o tipo de coisa que tenta virar um onclick="this.select()" na
-        // View - e e exatamente o que o padrao data-* existe para evitar.
+        // É o tipo de coisa que tenta virar um onclick="this.select()" na
+        // View - e é exatamente o que o padrao data-* existe para evitar.
         // ----------------------------------------------------------------
         $(document).on('click', '[data-selecionar-ao-clicar]', function () {
             this.select();
@@ -93,7 +93,7 @@
         // EVITAR DUPLO ENVIO DE FORMULARIO
         //
         // Sem isto, um clique duplo impaciente em "Salvar" envia DOIS POSTs e
-        // cria dois registros iguais. E um problema real e frequente.
+        // cria dois registros iguais. É um problema real e frequente.
         //
         // Note que isto NAO substitui idempotencia no servidor: se a rede
         // estiver lenta e o usuario apertar F5, o navegador reenvia o POST e o
@@ -128,7 +128,7 @@
     // AJAX. Como o jQuery nao sabe disso, adicionamos o token no cabecalho
     // de toda requisicao que altera dados.
     //
-    // O token e lido do campo oculto que o Razor gera com
+    // O token é lido do campo oculto que o Razor gera com
     // @Html.AntiForgeryToken() e reenviado no cabecalho.
     //
     // === POR QUE CABECALHO, E NAO O CAMPO DO FORMULARIO? ===
@@ -137,13 +137,13 @@
     //
     // O SERVIDOR ENTENDE OS DOIS: Filtros/ValidarAntiForgeryEmPostAttribute.cs
     // usa o cabecalho quando ele esta presente e o campo do formulario quando
-    // nao esta. E o mesmo token e a mesma validacao - muda so o transporte.
+    // nao esta. É o mesmo token e a mesma validacao - muda so o transporte.
     //
     // ATENCAO: o nome do cabecalho aqui precisa bater com a constante
     // ValidarAntiForgeryEmPostAttribute.NomeDoCabecalho no servidor.
     //
     // >>> PRE-REQUISITO: a pagina precisa ter um @Html.AntiForgeryToken(). <<<
-    // Sem ele nao ha de onde ler o token, o cabecalho vai vazio e o POST e
+    // Sem ele nao ha de onde ler o token, o cabecalho vai vazio e o POST é
     // recusado com 500. Se uma tela so faz AJAX e nao tem formulario nenhum,
     // inclua um @Html.AntiForgeryToken() solto no Layout ou na View.
     // ----------------------------------------------------------------

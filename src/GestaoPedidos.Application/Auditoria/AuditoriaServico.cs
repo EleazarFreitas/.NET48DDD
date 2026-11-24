@@ -11,7 +11,7 @@ namespace GestaoPedidos.Application.Auditoria
         /// <summary>
         /// Registra a acao na trilha. NAO chama Salvar() de proposito: o registro
         /// precisa ser gravado na MESMA transacao do fato auditado. Quem decide a
-        /// hora de gravar e o caso de uso.
+        /// hora de gravar é o caso de uso.
         ///
         /// >>> SE VOCE NAO TEM UM Salvar() LOGO ADIANTE, USE RegistrarEGravar. <<<
         /// </summary>
@@ -25,11 +25,11 @@ namespace GestaoPedidos.Application.Auditoria
         /// ====================================================================
         ///
         /// UsuariosController (a tela de permissoes, o ponto mais sensivel do
-        /// sistema) chamava Registrar(...) e nunca chamava Salvar(). O motivo e
+        /// sistema) chamava Registrar(...) e nunca chamava Salvar(). O motivo é
         /// instrutivo: em um caso de uso normal, o Salvar() ja existe no fim do
         /// metodo para persistir a mudanca de negocio, e a auditoria pega carona
         /// nele. Aquele controller NAO tem caso de uso - quem grava a permissao
-        /// e o UserManager do Identity, por outro caminho. Entao nao havia
+        /// é o UserManager do Identity, por outro caminho. Entao nao havia
         /// ninguem chamando Salvar, e o registro era descartado no fim da
         /// requisicao.
         ///
@@ -51,7 +51,7 @@ namespace GestaoPedidos.Application.Auditoria
         ///
         /// Dentro de um caso de uso que ja grava a mudanca de negocio. La, o
         /// Salvar() proprio garante que o fato e a trilha entram na MESMA
-        /// transacao - e e isso que impede existir "cliente inativado sem
+        /// transacao - e é isso que impede existir "cliente inativado sem
         /// registro de quem inativou". Este metodo abre a propria gravacao, e
         /// portanto nao da essa garantia.
         /// </summary>
@@ -111,12 +111,12 @@ namespace GestaoPedidos.Application.Auditoria
     /// pegar o IP, pegar a hora, montar a entidade" em quinze lugares diferentes.
     ///
     /// POR QUE NAO AUDITAR AUTOMATICAMENTE NO SaveChanges DO DbContext?
-    /// E tentador: bastaria um override e tudo ficaria auditado "de graca". Mas
-    /// isso e exatamente o tipo de magia que este projeto evita, e por motivos
+    /// É tentador: bastaria um override e tudo ficaria auditado "de graca". Mas
+    /// isso é exatamente o tipo de magia que este projeto evita, e por motivos
     /// praticos, nao esteticos:
     ///
     ///   - o interceptador ve "UPDATE na tabela Clientes, coluna Ativo de 1 para
-    ///     0". Isso nao e informacao de negocio. A trilha util diz "Fulano
+    ///     0". Isso nao é informacao de negocio. A trilha util diz "Fulano
     ///     INATIVOU o cliente Padaria do Joao" - e esse significado so quem chama
     ///     conhece;
     ///   - auditaria tudo, inclusive o que nao interessa, enchendo a tabela;

@@ -59,13 +59,13 @@ namespace GestaoPedidos.Web.Controllers.Api
 
         /// <summary>
         /// GET /api/clientes?termoDeBusca=padaria&amp;cidade=Curitiba&amp;pagina=1
-        /// 200 OK sempre - lista vazia ainda e uma resposta valida.
+        /// 200 OK sempre - lista vazia ainda é uma resposta valida.
         ///
-        /// Nao existe endpoint "traga todos os clientes" sem paginacao, e isso e
-        /// proposital: um GET que devolve a tabela inteira e uma bomba-relogio
+        /// Nao existe endpoint "traga todos os clientes" sem paginacao, e isso é
+        /// proposital: um GET que devolve a tabela inteira é uma bomba-relogio
         /// que explode quando a base cresce.
         ///
-        /// O envelope (itens + pagina + totais) e o mesmo de /api/produtos. Um
+        /// O envelope (itens + pagina + totais) é o mesmo de /api/produtos. Um
         /// cliente de API que aprendeu a ler uma listagem sabe ler todas -
         /// consistencia de contrato vale mais que criatividade por endpoint.
         /// </summary>
@@ -136,7 +136,7 @@ namespace GestaoPedidos.Web.Controllers.Api
             var id = _clientes.Criar(modelo.ParaDados());
 
             // 201 Created + header Location com a URL do recurso recem-criado.
-            // E o que diferencia uma API bem feita de uma que devolve 200 para
+            // É o que diferencia uma API bem feita de uma que devolve 200 para
             // tudo: o cliente recebe o endereco do que acabou de criar, sem
             // precisar adivinhar como montar a URL.
             return Created(Url.Link("ObterCliente", new { id }), _clientes.ObterPorId(id));
@@ -152,8 +152,8 @@ namespace GestaoPedidos.Web.Controllers.Api
         /// distinguir "campo ausente" de "campo enviado como null", e em JSON
         /// isso da trabalho de verdade (JSON Patch, JSON Merge Patch).
         ///
-        /// Nao implementar e uma decisao legitima. Implementar pela metade - um
-        /// PATCH que ignora nulos e nao deixa limpar campo nenhum - nao e.
+        /// Nao implementar é uma decisao legitima. Implementar pela metade - um
+        /// PATCH que ignora nulos e nao deixa limpar campo nenhum - nao é.
         /// </summary>
         [HttpPut]
         [Route("{id:int}")]
@@ -161,10 +161,10 @@ namespace GestaoPedidos.Web.Controllers.Api
         {
             if (!ModelState.IsValid) return BadRequest(ModelState);
 
-            // O 404 e conferido AQUI, antes de chamar Atualizar, para a resposta
+            // O 404 é conferido AQUI, antes de chamar Atualizar, para a resposta
             // ser 404 e nao 400. O caso de uso lanca
             // ExcecaoDeRegistroNaoEncontrado, que o filtro tambem traduziria em
-            // 404 - entao esta linha e redundante? E, e fica de proposito:
+            // 404 - entao esta linha é redundante? É, e fica de proposito:
             // depender do tipo da excecao para distinguir "nao existe" de
             // "dados invalidos" funciona, mas a leitura do codigo fica mais
             // clara com a verificacao explicita no lugar onde o leitor procura.
@@ -182,11 +182,11 @@ namespace GestaoPedidos.Web.Controllers.Api
         /// Aqui DELETE faz INATIVACAO, e nao exclusao fisica - o cliente aparece
         /// em pedidos historicos e nao pode sumir do banco (a FK nem deixaria).
         ///
-        /// Isso e aceitavel e comum: para quem consome a API, o recurso deixou
-        /// de estar disponivel, que e a semantica esperada. O que nao pode
-        /// faltar e o comportamento estar DOCUMENTADO, como esta aqui.
+        /// Isso é aceitavel e comum: para quem consome a API, o recurso deixou
+        /// de estar disponivel, que é a semantica esperada. O que nao pode
+        /// faltar é o comportamento estar DOCUMENTADO, como esta aqui.
         ///
-        /// Para desfazer, use PUT /api/clientes/5/reativacao - DELETE e
+        /// Para desfazer, use PUT /api/clientes/5/reativacao - DELETE é
         /// idempotente, mas nao tem um "anti-DELETE" no vocabulario do HTTP.
         /// </summary>
         [HttpDelete]
@@ -208,15 +208,15 @@ namespace GestaoPedidos.Web.Controllers.Api
         ///
         /// === POR QUE UM SUB-RECURSO, E NAO POST /api/clientes/5/reativar? ===
         ///
-        /// Porque "reativar" e um VERBO, e URL de REST nomeia COISAS. Modelando
+        /// Porque "reativar" é um VERBO, e URL de REST nomeia COISAS. Modelando
         /// a reativacao como um sub-recurso ("a reativacao deste cliente"), o
         /// verbo volta para onde ele mora: o metodo HTTP.
         ///
-        /// PUT e o verbo certo aqui por ser IDEMPOTENTE - reativar duas vezes
+        /// PUT é o verbo certo aqui por ser IDEMPOTENTE - reativar duas vezes
         /// deixa igualmente reativado. Com POST, um cliente que reenvia por
         /// timeout nao sabe se a segunda chamada teve efeito.
         ///
-        /// E vale dizer: "/clientes/5/reativar" com POST nao e um erro grave, e
+        /// E vale dizer: "/clientes/5/reativar" com POST nao é um erro grave, e
         /// muitas APIs boas fazem assim. O que importa e escolher um padrao e
         /// segui-lo no sistema inteiro.
         /// </summary>
@@ -248,13 +248,13 @@ namespace GestaoPedidos.Web.Controllers.Api
     ///
     /// === E POR QUE NAO RECEBER O DadosDoCliente DIRETO? ===
     ///
-    /// Porque DadosDoCliente e um DTO interno: ele existe para atravessar a
+    /// Porque DadosDoCliente é um DTO interno: ele existe para atravessar a
     /// fronteira Web -> Application. Expo-lo como contrato publico amarraria uma
     /// decisao de arquitetura interna ao que clientes externos consomem, e uma
     /// refatoracao interna viraria mudanca quebrante para eles.
     ///
     /// Uma classe a mais, uma conversao explicita, e as duas coisas podem
-    /// evoluir separadamente. E o mesmo motivo pelo qual existe ViewModel.
+    /// evoluir separadamente. É o mesmo motivo pelo qual existe ViewModel.
     /// </summary>
     public class ClienteApiModel
     {
@@ -270,7 +270,7 @@ namespace GestaoPedidos.Web.Controllers.Api
         /// <summary>
         /// CPF ou CNPJ, com ou sem mascara.
         ///
-        /// A unica validacao aqui e [Required]. O digito verificador NAO e
+        /// A unica validacao aqui é [Required]. O digito verificador NAO é
         /// conferido nesta classe de proposito: essa regra vive no Value Object
         /// Documento, no dominio, e vale para TODA porta de entrada - tela, API,
         /// importacao, seed. Repetir a validacao aqui criaria uma segunda

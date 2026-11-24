@@ -45,7 +45,7 @@ namespace GestaoPedidos.Web.Infraestrutura
             //
             // Se terceiros precisassem VALIDAR nossos tokens sem poder EMITI-LOS,
             // o correto seria assinatura assimetrica (RS256): eles receberiam
-            // apenas a chave publica. Com HMAC, entregar a chave para validar e
+            // apenas a chave publica. Com HMAC, entregar a chave para validar é
             // entregar o poder de forjar tokens.
             var credenciais = new SigningCredentials(chave, SecurityAlgorithms.HmacSha256);
 
@@ -54,7 +54,7 @@ namespace GestaoPedidos.Web.Infraestrutura
 
             var claims = new List<Claim>
             {
-                // "sub" (subject): quem e o dono do token.
+                // "sub" (subject): quem é o dono do token.
                 new Claim(JwtRegisteredClaimNames.Sub, usuarioId),
                 new Claim(ClaimTypes.NameIdentifier, usuarioId),
                 new Claim(ClaimTypes.Name, email),
@@ -64,7 +64,7 @@ namespace GestaoPedidos.Web.Infraestrutura
                 new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString("N"))
             };
 
-            // As roles viram claims. E assim que [Authorize(Roles = "Administrador")]
+            // As roles viram claims. É assim que [Authorize(Roles = "Administrador")]
             // funciona nos controllers de API sem consultar o banco.
             foreach (var role in roles)
                 claims.Add(new Claim(ClaimTypes.Role, role));
@@ -89,21 +89,21 @@ namespace GestaoPedidos.Web.Infraestrutura
         // NOTA IMPORTANTE SOBRE REVOGACAO (leia antes de usar JWT em producao)
         // ====================================================================
         //
-        // Um JWT e AUTOCONTIDO: a API valida a assinatura e confia, sem consultar
-        // banco nenhum. Isso e o que o torna rapido e escalavel.
+        // Um JWT é AUTOCONTIDO: a API valida a assinatura e confia, sem consultar
+        // banco nenhum. Isso é o que o torna rapido e escalavel.
         //
-        // E tambem o seu maior defeito: NAO DA PARA "DESLIGAR" UM TOKEN EMITIDO.
+        // É tambem o seu maior defeito: NAO DA PARA "DESLIGAR" UM TOKEN EMITIDO.
         // Se o token vazar, ele continua valido ate expirar - nem trocar a senha
         // do usuario o invalida.
         //
         // Compare com o cookie de sessao que as telas usam: ali trocar o
         // SecurityStamp derruba as outras sessoes na proxima revalidacao - em
-        // ate 30 minutos (validateInterval em Startup.Auth.cs). Nao e
-        // instantaneo, mas e revogavel; o JWT nao e nem isso.
+        // ate 30 minutos (validateInterval em Startup.Auth.cs). Nao é
+        // instantaneo, mas é revogavel; o JWT nao é nem isso.
         //
         // Estrategias reais para lidar com isso:
-        //   1. TOKENS CURTOS (aqui: 30 minutos). E por isso que a duracao e curta:
-        //      a janela de estrago fica pequena. E a defesa mais simples e a que
+        //   1. TOKENS CURTOS (aqui: 30 minutos). É por isso que a duracao é curta:
+        //      a janela de estrago fica pequena. É a defesa mais simples e a que
         //      usamos.
         //   2. REFRESH TOKEN: o token de acesso dura minutos; um refresh token de
         //      longa duracao fica GUARDADO NO BANCO e pode ser revogado. O cliente

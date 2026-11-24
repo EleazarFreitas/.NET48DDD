@@ -17,7 +17,7 @@
 
     Trocando pelo autocomplete, tres coisas melhoraram de uma vez:
 
-      1. qualquer cliente e alcancavel, com qualquer tamanho de base;
+      1. qualquer cliente é alcancavel, com qualquer tamanho de base;
       2. a tela carrega mais rapido - nao ha 100 <option> no HTML inicial;
       3. o PedidosController perdeu a dependencia de IClienteAppServico, que
          existia SO para preencher esse combo.
@@ -45,8 +45,8 @@
 
                 @*
                     O campo visivel envia o NOME (so para o usuario se orientar).
-                    Quem vale e o campo escondido com o Id, preenchido quando uma
-                    sugestao e clicada - veja Scripts/app/pedidos.js.
+                    Quem vale é o campo escondido com o Id, preenchido quando uma
+                    sugestao é clicada - veja Scripts/app/pedidos.js.
 
                     data-url aponta para o endpoint: a View nao sabe montar URL
                     de action, e o JavaScript nao deve ter "/Clientes/Buscar"
@@ -68,8 +68,8 @@
                 })
 
                 @* A mensagem de erro do ClienteId aparece embaixo do campo de
-                   NOME de proposito: e nele que o usuario esta olhando. Erro
-                   exibido longe do campo que o causou nao e lido. *@
+                   NOME de proposito: é nele que o usuario esta olhando. Erro
+                   exibido longe do campo que o causou nao é lido. *@
                 @Html.ValidationMessageFor(m => m.ClienteId, "", new { @class = "text-danger d-block" })
 
                 <div class="form-text">
@@ -78,8 +78,8 @@
             </div>
 
             <div class="form-check">
-                @* Quando marcado, o endereco do cliente e COPIADO para o pedido.
-                   A copia e proposital: se o cliente mudar de endereco amanha, o
+                @* Quando marcado, o endereco do cliente é COPIADO para o pedido.
+                   A copia é proposital: se o cliente mudar de endereco amanha, o
                    pedido de hoje continua registrando para onde foi enviado.
                    Veja Domain/Pedidos/Pedido.cs. *@
                 @Html.CheckBoxFor(m => m.UsarEnderecoDoCliente, new
@@ -95,12 +95,12 @@
         </div>
     </div>
 
-    @* A classe d-none sai por JavaScript quando o checkbox e desmarcado
+    @* A classe d-none sai por JavaScript quando o checkbox é desmarcado
        (Scripts/app/comum.js, atributo data-alterna).
 
        REPARE: se o usuario desmarcar, preencher, e a validacao falhar por outro
        motivo, o bloco precisa voltar ABERTO - senao os campos com erro ficariam
-       escondidos e o formulario pareceria travado. Por isso o d-none e
+       escondidos e o formulario pareceria travado. Por isso o d-none é
        condicional ao valor do modelo, e nao fixo no HTML. *@
     <div class="card mb-3 @(Model.UsarEnderecoDoCliente ? "d-none" : "")" id="enderecoDeEntrega">
         <div class="card-header">Endereco de entrega alternativo</div>
@@ -158,7 +158,7 @@
 @section Scripts {
     @Html.Partial("_ScriptsDeValidacao")
 
-    @* Este e o unico lugar do sistema que carrega pedidos.js. Scripts de tela
+    @* Este é o unico lugar do sistema que carrega pedidos.js. Scripts de tela
        ficam fora do bundle comum de proposito: quem abre a tela de clientes nao
        precisa baixar o autocomplete de pedidos. Veja App_Start/BundleConfig.cs. *@
     @Scripts.Render("~/bundles/pedidos")

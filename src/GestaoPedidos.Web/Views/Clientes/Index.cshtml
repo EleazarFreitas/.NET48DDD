@@ -8,8 +8,8 @@
     // e o erro que aparece ("Unexpected { after @ character") aponta para uma
     // linha diferente da causa, o que torna o diagnostico penoso.
     //
-    // Preparar os dados no cabecalho e mais robusto e deixa o markup limpo:
-    // a View passa a so DESENHAR, que e o papel dela.
+    // Preparar os dados no cabecalho é mais robusto e deixa o markup limpo:
+    // a View passa a so DESENHAR, que é o papel dela.
     ViewBag.PaginaAtual = Model.PaginaAtual;
     ViewBag.TotalDePaginas = Model.TotalDePaginas;
     ViewBag.TotalDeItens = Model.TotalDeItens;
@@ -32,8 +32,8 @@
     entregou. Voce nao vai encontrar calculo de total, decisao de quem pode o
     que, nem acesso a banco.
 
-    O unico "if" permitido e de APRESENTACAO ("mostrar o botao Reativar ou o
-    botao Inativar?"), que e uma decisao visual, nao de negocio.
+    O unico "if" permitido é de APRESENTACAO ("mostrar o botao Reativar ou o
+    botao Inativar?"), que é uma decisao visual, nao de negocio.
 *@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -42,7 +42,7 @@
 </div>
 
 @* FILTRO - formulario GET.
-   GET e o verbo certo aqui: filtrar apenas LE dados, nao altera nada. Como
+   GET é o verbo certo aqui: filtrar apenas LE dados, nao altera nada. Como
    bonus, a URL resultante (?termoDeBusca=padaria) pode ser salva nos favoritos
    e compartilhada. Formulario GET nao precisa de token anti-forgery. *@
 <form method="get" class="card card-body mb-3">
@@ -57,7 +57,7 @@
            entao o usuario so escolhe cidades que existem: nao ha como filtrar
            por "Sao Paolo" e concluir que o sistema perdeu os clientes.
 
-           O servidor ainda trata o valor como texto qualquer - combo e
+           O servidor ainda trata o valor como texto qualquer - combo é
            conveniencia de tela, e tela nao valida nada de verdade. *@
         <div class="col-md-3">
             @Html.LabelFor(m => m.Cidade, new { @class = "form-label" })
@@ -156,7 +156,7 @@ else
                             um rastreador - poderia inativar clientes ao "visitar"
                             os links. Ja aconteceu em sistemas reais.
 
-                            O @Html.AntiForgeryToken() dentro do form e o que
+                            O @Html.AntiForgeryToken() dentro do form é o que
                             satisfaz o filtro global anti-CSRF.
                         *@
                         @using (Html.BeginForm(cliente.Ativo ? "Inativar" : "Reativar", "Clientes",

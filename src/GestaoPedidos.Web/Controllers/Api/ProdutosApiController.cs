@@ -14,9 +14,9 @@ namespace GestaoPedidos.Web.Controllers.Api
     ///
     /// === VERBOS E O QUE CADA UM SIGNIFICA ===
     ///   GET    - le. Nao altera nada. Pode ser repetido a vontade.
-    ///   POST   - cria. Repetir cria DE NOVO (nao e idempotente).
+    ///   POST   - cria. Repetir cria DE NOVO (nao é idempotente).
     ///   PUT    - substitui por completo. Repetir com o mesmo corpo da o mesmo
-    ///            resultado (e idempotente).
+    ///            resultado (é idempotente).
     ///   DELETE - remove. Idempotente: apagar duas vezes deixa igualmente apagado.
     ///
     /// === OS CODIGOS DE STATUS QUE VOCE PRECISA CONHECER ===
@@ -27,10 +27,10 @@ namespace GestaoPedidos.Web.Controllers.Api
     ///   204 No Content- deu certo e nao ha nada para devolver (DELETE).
     ///
     ///   400 Bad Request - VOCE errou a requisicao (campo faltando, tipo errado).
-    ///   401 Unauthorized- nao sei quem voce e. Faca login / mande o token.
-    ///   403 Forbidden   - sei quem voce e, mas voce nao tem permissao.
+    ///   401 Unauthorized- nao sei quem voce é. Faca login / mande o token.
+    ///   403 Forbidden   - sei quem voce é, mas voce nao tem permissao.
     ///                     >>> 401 e 403 sao trocados o tempo todo. Decore:
-    ///                     >>> 401 = quem e voce?   403 = voce nao pode.
+    ///                     >>> 401 = quem é voce?   403 = voce nao pode.
     ///   404 Not Found   - o recurso nao existe.
     ///   409 Conflict    - conflito com o estado atual (SKU ja cadastrado).
     ///   422             - existe, mas nao vamos usar; 400 cobre bem o caso.
@@ -49,7 +49,7 @@ namespace GestaoPedidos.Web.Controllers.Api
 
         // Mesmo Application Service usado pelo ProdutosController do MVC.
         //
-        // >>> Este e um dos pontos mais importantes da arquitetura em camadas. <<<
+        // >>> Este é um dos pontos mais importantes da arquitetura em camadas. <<<
         // A regra de negocio foi escrita UMA vez e serve as duas interfaces. Se a
         // logica estivesse dentro do Controller MVC, seria preciso copiar tudo
         // para ca - e as duas copias divergiriam na primeira manutencao.
@@ -60,10 +60,10 @@ namespace GestaoPedidos.Web.Controllers.Api
 
         /// <summary>
         /// GET /api/produtos?termoDeBusca=note&pagina=1
-        /// 200 OK sempre - lista vazia ainda e uma resposta valida.
+        /// 200 OK sempre - lista vazia ainda é uma resposta valida.
         ///
         /// ATENCAO: nao existe endpoint "traga todos os produtos" sem paginacao.
-        /// Isso e proposital: um GET que devolve a tabela inteira e uma bomba-
+        /// Isso é proposital: um GET que devolve a tabela inteira é uma bomba-
         /// relogio que explode quando a base cresce.
         /// </summary>
         [HttpGet]
@@ -109,7 +109,7 @@ namespace GestaoPedidos.Web.Controllers.Api
         /// POST /api/produtos
         /// 201 Created | 400 Bad Request | 401 | 403 | 409 Conflict
         ///
-        /// Restrito a Administrador: alterar o catalogo e operacao sensivel.
+        /// Restrito a Administrador: alterar o catalogo é operacao sensivel.
         /// Um Vendedor com token valido recebe 403 aqui - autenticado, porem
         /// nao autorizado.
         /// </summary>
@@ -125,7 +125,7 @@ namespace GestaoPedidos.Web.Controllers.Api
             var produto = _produtos.ObterPorId(id);
 
             // 201 Created + header Location com a URL do recurso recem-criado.
-            // E o que diferencia uma API bem feita de uma que so devolve 200 para
+            // É o que diferencia uma API bem feita de uma que so devolve 200 para
             // tudo: o cliente recebe o endereco do que acabou de criar, sem
             // precisar adivinhar como montar a URL.
             //
@@ -159,8 +159,8 @@ namespace GestaoPedidos.Web.Controllers.Api
         /// Aqui DELETE faz INATIVACAO, e nao exclusao fisica - produto vendido
         /// aparece em pedidos historicos e nao pode sumir do banco.
         ///
-        /// Isso e aceitavel e comum: para o cliente da API, o recurso deixou de
-        /// estar disponivel, que e a semantica esperada. O importante e que o
+        /// Isso é aceitavel e comum: para o cliente da API, o recurso deixou de
+        /// estar disponivel, que é a semantica esperada. O importante é que o
         /// comportamento esteja DOCUMENTADO, como esta aqui.
         /// </summary>
         [HttpDelete]

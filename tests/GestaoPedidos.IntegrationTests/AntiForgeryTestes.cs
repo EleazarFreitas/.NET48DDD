@@ -20,17 +20,17 @@ namespace GestaoPedidos.IntegrationTests
     /// servidor validava apenas o CAMPO do formulario. A protecao PARECIA estar
     /// completa - o codigo dos dois lados existia - e nao estava.
     ///
-    /// "Esta configurado" nao e o mesmo que "esta funcionando". Estes testes sao
+    /// "Esta configurado" nao é o mesmo que "esta funcionando". Estes testes sao
     /// a diferenca entre as duas frases.
     ///
     /// === POR QUE SAO TESTES DE INTEGRACAO? ===
-    /// Porque o token anti-forgery e ASSINADO com a machine key do ASP.NET e
+    /// Porque o token anti-forgery é ASSINADO com a machine key do ASP.NET e
     /// carrega a identidade do usuario. Gerar e validar de verdade exige um
     /// HttpContext. Um teste de unidade com tudo falso provaria apenas que os
     /// nossos ifs funcionam - e o bug que motivou estes testes estava
     /// exatamente FORA dos nossos ifs.
     ///
-    /// === O QUE E VERIFICADO ===
+    /// === O QUE É VERIFICADO ===
     ///   token valido no cabecalho        -> PERMITIDO
     ///   token valido no campo do form    -> PERMITIDO
     ///   token ausente                    -> REJEITADO
@@ -51,8 +51,8 @@ namespace GestaoPedidos.IntegrationTests
             _filtro = new ValidarAntiForgeryEmPostAttribute();
 
             // O AntiForgery precisa de um HttpContext.Current para trabalhar:
-            // e de la que ele tira a identidade que vai embutida no token.
-            // Aqui o usuario e anonimo, o que basta - o mecanismo e o mesmo.
+            // é de la que ele tira a identidade que vai embutida no token.
+            // Aqui o usuario é anonimo, o que basta - o mecanismo é o mesmo.
             HttpContext.Current = new HttpContext(
                 new HttpRequest("", "http://localhost/teste", ""),
                 new HttpResponse(new StringWriter()));
@@ -79,7 +79,7 @@ namespace GestaoPedidos.IntegrationTests
             string cookie, token;
             AntiForgery.GetTokens(null, out cookie, out token);
 
-            // Este e O TESTE que o bug original teria reprovado.
+            // Este é O TESTE que o bug original teria reprovado.
             ExecutarFiltro(Post(cookieToken: cookie, cabecalho: token));
         }
 
@@ -99,7 +99,7 @@ namespace GestaoPedidos.IntegrationTests
         [TestMethod]
         public void Post_sem_token_nenhum_e_rejeitado()
         {
-            // E o cenario do ataque: o site malicioso consegue disparar o POST
+            // É o cenario do ataque: o site malicioso consegue disparar o POST
             // com o cookie de sessao da vitima, mas nao tem como incluir o
             // token - porque nao consegue LER o nosso cookie.
             AssertRejeita(Post());
@@ -141,7 +141,7 @@ namespace GestaoPedidos.IntegrationTests
             string cookie, token;
             AntiForgery.GetTokens(null, out cookie, out token);
 
-            // Só o cookie tambem nao basta - e justamente o cookie que o
+            // Só o cookie tambem nao basta - é justamente o cookie que o
             // navegador envia sozinho num ataque CSRF.
             AssertRejeita(Post(cookieToken: cookie));
         }
@@ -160,14 +160,14 @@ namespace GestaoPedidos.IntegrationTests
         }
 
         // ====================================================================
-        // QUANDO O TOKEN NAO E EXIGIDO
+        // QUANDO O TOKEN NAO É EXIGIDO
         // ====================================================================
 
         [TestMethod]
         public void Get_nao_exige_token()
         {
             // GET deve ser seguro (apenas ler). Se um GET do sistema altera
-            // dados, o problema nao e a falta de token - e o verbo errado.
+            // dados, o problema nao é a falta de token - é o verbo errado.
             ExecutarFiltro(Requisicao("GET"));
         }
 
@@ -257,10 +257,10 @@ namespace GestaoPedidos.IntegrationTests
         /// <summary>
         /// Preenche Request.Form do HttpContext.Current.
         ///
-        /// A colecao e somente-leitura por padrao; o ASP.NET a torna gravavel
-        /// atraves de um campo interno. E feio, e e o preco de testar um
+        /// A colecao é somente-leitura por padrao; o ASP.NET a torna gravavel
+        /// atraves de um campo interno. É feio, e é o preco de testar um
         /// componente que foi escrito para viver dentro do IIS. A alternativa
-        /// seria nao testar este caminho - o que e pior.
+        /// seria nao testar este caminho - o que é pior.
         /// </summary>
         private static void DefinirFormularioDoContextoAtual(string token)
         {

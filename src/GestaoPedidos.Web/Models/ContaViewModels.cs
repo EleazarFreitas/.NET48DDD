@@ -31,9 +31,9 @@ namespace GestaoPedidos.Web.Models
         public string Email { get; set; }
 
         [Required(ErrorMessage = "Informe a senha.")]
-        // O tamanho minimo tambem e validado pelo Identity
+        // O tamanho minimo tambem é validado pelo Identity
         // (GerenciadoresDeIdentidade.cs). Repetimos aqui para o usuario ver o
-        // erro ANTES de enviar o formulario - e conveniencia, nao a garantia.
+        // erro ANTES de enviar o formulario - é conveniencia, nao a garantia.
         [StringLength(100, MinimumLength = 8, ErrorMessage = "A senha deve ter ao menos 8 caracteres.")]
         [DataType(DataType.Password)]
         [Display(Name = "Senha")]

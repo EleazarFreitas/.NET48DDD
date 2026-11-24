@@ -98,11 +98,11 @@ namespace GestaoPedidos.Infrastructure.Dados.Repositorios
             // DateTime.UtcNow aparece aqui - e so aqui - de proposito.
             //
             // Nas camadas Domain e Application usamos IRelogio para poder controlar
-            // o tempo nos testes. Este metodo, porem, e uma CONSULTA: o valor
+            // o tempo nos testes. Este metodo, porem, é uma CONSULTA: o valor
             // precisa ser traduzido para o SQL, e so um teste de integracao (com
             // banco real) o exercitaria - e hoje esse teste NAO existe (veja a
             // lista de buracos em docs/docs.md, secao 23). A regra de limite que
-            // depende deste numero e testada na Application, contra o duble.
+            // depende deste numero é testada na Application, contra o duble.
             // Injetar o relogio aqui nao traria ganho de testabilidade.
             var limite = DateTime.UtcNow.AddMinutes(-minutos);
 

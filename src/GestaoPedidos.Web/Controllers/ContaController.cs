@@ -48,7 +48,7 @@ namespace GestaoPedidos.Web.Controllers
     /// invalidos", nunca "este e-mail nao existe"). O motivo esta explicado no
     /// metodo Login.
     /// </summary>
-    [Authorize]  // protege o controller inteiro; o que e publico recebe [AllowAnonymous]
+    [Authorize]  // protege o controller inteiro; o que é publico recebe [AllowAnonymous]
     public class ContaController : Controller
     {
         private readonly IServicoDeCodigoDeVerificacao _codigos;
@@ -69,7 +69,7 @@ namespace GestaoPedidos.Web.Controllers
 
         // O UserManager e o SignInManager sao criados pelo OWIN (um por
         // requisicao), e nao pelo Autofac. Por isso sao acessados pelo
-        // HttpContext em vez de virem no construtor. E a forma padrao do
+        // HttpContext em vez de virem no construtor. É a forma padrao do
         // ASP.NET Identity e evita ter o mesmo objeto sendo criado por dois
         // containers diferentes - o que causaria dois DbContext por requisicao.
         private GerenciadorDeUsuarios Usuarios
@@ -120,7 +120,7 @@ namespace GestaoPedidos.Web.Controllers
             // shouldLockout: true -> cada senha errada incrementa o contador.
             // Deixar false (o padrao de muitos exemplos na internet) desliga na
             // pratica a protecao contra forca bruta, mesmo com o lockout
-            // configurado no UserManager. E um detalhe que passa despercebido.
+            // configurado no UserManager. É um detalhe que passa despercebido.
             var resultado = await Logins.PasswordSignInAsync(
                 modelo.Email, modelo.Senha, modelo.LembrarDeMim, shouldLockout: true);
 
@@ -143,7 +143,7 @@ namespace GestaoPedidos.Web.Controllers
                     // O redirecionamento faz o navegador enviar o cookie de volta,
                     // e ai a proxima action consegue identificar o usuario.
                     //
-                    // Esse detalhe de tempo (resposta x requisicao) e uma das
+                    // Esse detalhe de tempo (resposta x requisicao) é uma das
                     // causas mais comuns de "meu 2FA volta para o login sozinho".
                     return RedirectToAction("EnviarCodigo",
                         new { lembrarDeMim = modelo.LembrarDeMim, urlDeRetorno });
@@ -161,7 +161,7 @@ namespace GestaoPedidos.Web.Controllers
                     // ================================================================
                     // Se dissessemos "este e-mail nao esta cadastrado", um atacante
                     // testaria uma lista de e-mails e descobriria QUAIS existem no
-                    // sistema. Isso ja e um vazamento (revela que a pessoa e cliente)
+                    // sistema. Isso ja é um vazamento (revela que a pessoa é cliente)
                     // e ainda direciona o ataque de forca bruta apenas para contas
                     // que existem.
                     //
@@ -171,7 +171,7 @@ namespace GestaoPedidos.Web.Controllers
                     // O MESMO CUIDADO vale na recuperacao de senha (veja EsqueciSenha).
                     ModelState.AddModelError("", "E-mail ou senha invalidos.");
 
-                    // No log interno PODEMOS registrar o e-mail: e a nossa trilha de
+                    // No log interno PODEMOS registrar o e-mail: é a nossa trilha de
                     // investigacao, nao a resposta ao usuario. Mas jamais a SENHA.
                     _log.Seguranca("Falha de login. Email={Email}", modelo.Email);
                     break;
@@ -183,7 +183,7 @@ namespace GestaoPedidos.Web.Controllers
 
         /// <summary>
         /// Gera o codigo, envia por e-mail e leva o usuario para a tela de
-        /// verificacao. So chega aqui quem ja provou a senha - o que e garantido
+        /// verificacao. So chega aqui quem ja provou a senha - o que é garantido
         /// pelo cookie temporario de 2FA, nao por um parametro na URL.
         /// </summary>
         [AllowAnonymous]
@@ -256,7 +256,7 @@ namespace GestaoPedidos.Web.Controllers
 
             var usuario = await Usuarios.FindByIdAsync(usuarioId);
 
-            // SO AGORA o usuario e realmente autenticado: o cookie de sessao e
+            // SO AGORA o usuario é realmente autenticado: o cookie de sessao é
             // criado aqui. Ate esta linha, ele tinha apenas o cookie temporario,
             // que nao da acesso a nada.
             await Logins.SignInAsync(usuario, modelo.LembrarDeMim, rememberBrowser: false);
@@ -333,7 +333,7 @@ namespace GestaoPedidos.Web.Controllers
 
             // CreateAsync aplica a politica de senha e grava o HASH (PBKDF2 com
             // salt). A senha em texto puro nunca chega ao banco e nao pode ser
-            // recuperada nem por nos - por isso "recuperar senha" e, na verdade,
+            // recuperada nem por nos - por isso "recuperar senha" é, na verdade,
             // "definir uma nova".
             var resultado = await Usuarios.CreateAsync(usuario, modelo.Senha);
 
@@ -348,7 +348,7 @@ namespace GestaoPedidos.Web.Controllers
             }
 
             // Todo cadastro novo entra como Vendedor. Ninguem vira Administrador
-            // sozinho: essa promocao e feita por outro Administrador, na area
+            // sozinho: essa promocao é feita por outro Administrador, na area
             // /Admin. Se o cadastro publico pudesse escolher a role, qualquer um
             // se tornaria administrador do sistema.
             await Usuarios.AddToRoleAsync(usuario.Id, "Vendedor");
@@ -421,7 +421,7 @@ namespace GestaoPedidos.Web.Controllers
             var usuario = await Usuarios.FindByNameAsync(modelo.Email);
 
             // ================================================================
-            // REPARE: a resposta e A MESMA existindo ou nao o usuario.
+            // REPARE: a resposta é A MESMA existindo ou nao o usuario.
             //
             // Se mostrassemos "e-mail nao encontrado", esta tela viraria um
             // verificador publico de quem tem conta no sistema - e ela nem exige
@@ -435,7 +435,7 @@ namespace GestaoPedidos.Web.Controllers
                 var link = Url.Action("RedefinirSenha", "Conta",
                     new { token, email = usuario.Email }, protocol: Request.Url.Scheme);
 
-                // O token vai em um LINK, e nao um codigo de 6 digitos: ele e
+                // O token vai em um LINK, e nao um codigo de 6 digitos: ele é
                 // longo e assinado, entao nao precisa de limite de tentativas.
                 // (O 2FA usa codigo curto porque a pessoa precisa DIGITAR.)
                 _log.Seguranca("Solicitacao de redefinicao de senha. UsuarioId={UsuarioId}", usuario.Id);
@@ -483,7 +483,7 @@ namespace GestaoPedidos.Web.Controllers
             }
 
             // Trocar a senha muda o SecurityStamp, o que INVALIDA todas as
-            // sessoes abertas em outros dispositivos. E o comportamento correto:
+            // sessoes abertas em outros dispositivos. É o comportamento correto:
             // se a conta foi comprometida, trocar a senha expulsa o invasor.
             _log.Seguranca("Senha redefinida. UsuarioId={UsuarioId}", usuario.Id);
 
@@ -497,11 +497,11 @@ namespace GestaoPedidos.Web.Controllers
         // ====================================================================
 
         /// <summary>
-        /// Logout e POST, nao GET.
+        /// Logout é POST, nao GET.
         ///
         /// Por que? Porque com GET qualquer site poderia colocar
         /// <img src="https://nosso-sistema/Conta/Sair"> e deslogar o usuario
-        /// sem ele pedir. E um incomodo, nao um roubo - mas e evitavel de graca.
+        /// sem ele pedir. É um incomodo, nao um roubo - mas é evitavel de graca.
         /// </summary>
         [HttpPost]
         public ActionResult Sair()
@@ -541,8 +541,8 @@ namespace GestaoPedidos.Web.Controllers
         ///
         ///     https://nosso-sistema/Conta/Login?urlDeRetorno=https://site-falso.com
         ///
-        /// O link parece legitimo (o dominio E o nosso), a vitima faz login de
-        /// verdade e, logo depois, e jogada em uma copia identica da nossa tela,
+        /// O link parece legitimo (o dominio É o nosso), a vitima faz login de
+        /// verdade e, logo depois, é jogada em uma copia identica da nossa tela,
         /// que pede a senha "de novo". Como ela acabou de vir do site verdadeiro,
         /// nao desconfia.
         ///

@@ -7,7 +7,7 @@ namespace GestaoPedidos.Infrastructure.Dados.Mapeamentos
     /// <summary>
     /// Mapeamento do agregado Cliente para a tabela Clientes.
     ///
-    /// Este arquivo e o melhor lugar do projeto para entender a ponte entre
+    /// Este arquivo é o melhor lugar do projeto para entender a ponte entre
     /// OBJETO e TABELA. Leia os comentarios linha a linha: cada decisao aqui
     /// aparece depois na migration e no banco.
     ///
@@ -24,9 +24,9 @@ namespace GestaoPedidos.Infrastructure.Dados.Mapeamentos
 
             HasKey(c => c.Id);
 
-            // IDENTITY: o SQL Server gera o Id. E o padrao do EF para int, mas
+            // IDENTITY: o SQL Server gera o Id. É o padrao do EF para int, mas
             // deixamos explicito para quem le saber que o Id so existe DEPOIS do
-            // INSERT - e por isso que a auditoria precisa de um segundo SaveChanges.
+            // INSERT - é por isso que a auditoria precisa de um segundo SaveChanges.
             Property(c => c.Id).HasDatabaseGeneratedOption(DatabaseGeneratedOption.Identity);
 
             Property(c => c.Nome)
@@ -35,13 +35,13 @@ namespace GestaoPedidos.Infrastructure.Dados.Mapeamentos
                 .HasColumnAnnotation("Index", IndiceDeBanco.Criar("IX_Clientes_Nome"));
 
             // === VALUE OBJECTS ===
-            // Email e ComplexType: a propriedade "Valor" dele vira a coluna Email.
+            // Email é ComplexType: a propriedade "Valor" dele vira a coluna Email.
             // Sem o HasColumnName, o EF criaria a coluna como "Email_Valor".
             Property(c => c.Email.Valor)
                 .HasColumnName("Email")
                 .IsRequired()
                 .HasMaxLength(Email.TamanhoMaximo)
-                // INDICE UNICO: esta e a GARANTIA REAL de que nao havera e-mail
+                // INDICE UNICO: esta é a GARANTIA REAL de que nao havera e-mail
                 // duplicado. A verificacao em ClienteAppServico produz a mensagem
                 // amigavel, mas existe uma janela entre "verificar" e "gravar" na
                 // qual outra requisicao pode inserir o mesmo e-mail. So o banco
@@ -65,10 +65,10 @@ namespace GestaoPedidos.Infrastructure.Dados.Mapeamentos
             Property(c => c.Endereco.Bairro).HasColumnName("Bairro").IsRequired().HasMaxLength(100);
             // Cidade tem indice porque a listagem FILTRA por ela com igualdade
             // (ClienteRepositorio.Buscar). Este indice nasceu em uma migration
-            // separada (AdicionaIndiceDeCidade), depois da Inicial - e o
+            // separada (AdicionaIndiceDeCidade), depois da Inicial - é o
             // exemplo vivo do roteiro "campo novo = map + migration" da secao 25
             // de docs/docs.md. Um ComplexType pode ser indexado como qualquer
-            // coluna: para o banco, Endereco.Cidade e so a coluna "Cidade".
+            // coluna: para o banco, Endereco.Cidade é so a coluna "Cidade".
             Property(c => c.Endereco.Cidade).HasColumnName("Cidade").IsRequired().HasMaxLength(100)
                 .HasColumnAnnotation("Index", IndiceDeBanco.Criar("IX_Clientes_Cidade"));
             Property(c => c.Endereco.Uf).HasColumnName("Uf").IsRequired().HasMaxLength(2).IsFixedLength();

@@ -26,19 +26,19 @@ namespace GestaoPedidos.Web.Areas.Admin.Controllers
     /// ============================================================================
     ///
     ///   [Authorize]                          -> "esta logado?"        (AUTENTICACAO)
-    ///   [Authorize(Roles = "Administrador")] -> "logado E e admin?"   (AUTORIZACAO)
+    ///   [Authorize(Roles = "Administrador")] -> "logado E é admin?"   (AUTORIZACAO)
     ///
     /// Um Vendedor autenticado tem um cookie perfeitamente valido e acessa
     /// clientes, produtos e pedidos normalmente. Ao tentar /Admin/Usuarios, ele
-    /// recebe 403 - o sistema SABE quem ele e, e justamente por isso nega.
+    /// recebe 403 - o sistema SABE quem ele é, e justamente por isso nega.
     ///
     /// === POR QUE UMA CLASSE BASE, EM VEZ DO ATRIBUTO EM CADA CONTROLLER? ===
     /// Porque repetir o atributo depende de alguem LEMBRAR. Um controller
     /// administrativo novo criado sem o atributo fica publico para qualquer
     /// usuario logado - e nada quebra, nada avisa, ninguem percebe.
     ///
-    /// Herdando da base, o comportamento seguro e o PADRAO: a unica forma de um
-    /// controller administrativo ficar desprotegido e alguem mudar esta classe
+    /// Herdando da base, o comportamento seguro é o PADRAO: a unica forma de um
+    /// controller administrativo ficar desprotegido é alguem mudar esta classe
     /// de proposito, o que aparece na revisao de codigo.
     ///
     /// Regra geral de seguranca: prefira sempre o padrao seguro por construcao
@@ -75,7 +75,7 @@ namespace GestaoPedidos.Web.Areas.Admin.Controllers
     /// Consulta da trilha de AUDITORIA.
     ///
     /// Repare que so existe LEITURA aqui: nao ha action para editar nem excluir
-    /// registros de auditoria - e isso e proposital. Uma trilha que pode ser
+    /// registros de auditoria - e isso é proposital. Uma trilha que pode ser
     /// alterada nao serve como trilha. Se o proprio administrador pudesse apagar
     /// o registro do que fez, a auditoria nao provaria nada.
     /// </summary>
@@ -169,8 +169,8 @@ namespace GestaoPedidos.Web.Areas.Admin.Controllers
     /// <summary>
     /// Gestao de usuarios e permissoes.
     ///
-    /// Este e o controller mais sensivel do sistema: quem tem acesso aqui pode
-    /// se dar qualquer permissao. Por isso toda acao e AUDITADA.
+    /// Este é o controller mais sensivel do sistema: quem tem acesso aqui pode
+    /// se dar qualquer permissao. Por isso toda acao é AUDITADA.
     /// </summary>
     public class UsuariosController : ControllerAdministrativoBase
     {
@@ -179,17 +179,17 @@ namespace GestaoPedidos.Web.Areas.Admin.Controllers
         private readonly ILogAplicacao _log;
 
         /// <summary>
-        /// Este controller recebe o BancoDeDados diretamente, e e a UNICA excecao
+        /// Este controller recebe o BancoDeDados diretamente, e é a UNICA excecao
         /// do sistema. Por que aceitamos aqui?
         ///
-        /// Porque "usuario" nao e uma entidade do nosso dominio - e do ASP.NET
+        /// Porque "usuario" nao é uma entidade do nosso dominio - é do ASP.NET
         /// Identity (veja Infrastructure/Identidade/Usuario.cs). Criar
         /// IUsuarioRepositorio + UsuarioAppServico + UsuarioDto para envolver o
         /// UserManager seria uma camada inteira sem regra de negocio nenhuma
         /// dentro: apenas repasse.
         ///
-        /// A excecao esta documentada e limitada a UM controller. Isso e diferente
-        /// de "o padrao e usar DbContext no Controller" - se voce copiar este
+        /// A excecao esta documentada e limitada a UM controller. Isso é diferente
+        /// de "o padrao é usar DbContext no Controller" - se voce copiar este
         /// modelo para Clientes ou Pedidos, esta cometendo o erro que a
         /// arquitetura inteira existe para evitar.
         /// </summary>
@@ -207,15 +207,15 @@ namespace GestaoPedidos.Web.Areas.Admin.Controllers
         /// ====================================================================
         ///
         /// IAuditoriaServico.Registrar apenas ADICIONA o registro ao contexto;
-        /// quem grava e a Unidade de Trabalho. Nos casos de uso do dominio isso
-        /// e natural: o proprio caso de uso ja chama Salvar() no fim para
+        /// quem grava é a Unidade de Trabalho. Nos casos de uso do dominio isso
+        /// é natural: o proprio caso de uso ja chama Salvar() no fim para
         /// persistir a mudanca de negocio, e a auditoria vai junto, na MESMA
-        /// transacao. E essa transacao compartilhada que impede existir "cliente
+        /// transacao. É essa transacao compartilhada que impede existir "cliente
         /// inativado sem registro de quem inativou".
         ///
         /// >>> AQUI NAO HA CASO DE USO. <<<
         ///
-        /// Quem grava a permissao e o UserManager do Identity, por um caminho
+        /// Quem grava a permissao é o UserManager do Identity, por um caminho
         /// proprio. Nao existe um Salvar() no fim deste metodo para a auditoria
         /// pegar carona - e foi exatamente assim que este controller passou um
         /// tempo com a trilha VAZIA: Registrar era chamado, ninguem gravava, e
@@ -238,10 +238,10 @@ namespace GestaoPedidos.Web.Areas.Admin.Controllers
         /// Pedido...), onde tudo passa por um unico contexto e um unico
         /// SaveChanges.
         ///
-        /// E o preco de "usuario" ser entidade do ASP.NET Identity, e nao do
+        /// É o preco de "usuario" ser entidade do ASP.NET Identity, e nao do
         /// nosso dominio. Unificar exigiria fazer o OWIN resolver o contexto do
         /// Autofac - mudanca maior do que o problema justifica neste projeto.
-        /// O que NAO se pode e fingir que a garantia existe: por isso esta
+        /// O que NAO se pode é fingir que a garantia existe: por isso esta
         /// escrito aqui.
         /// ====================================================================
 
@@ -262,7 +262,7 @@ namespace GestaoPedidos.Web.Areas.Admin.Controllers
 
             // Esta tela nao pagina: limita a exibicao e avisa quando o limite
             // corta a lista (veja UsuariosListaViewModel.LimiteAtingido). Com
-            // mais usuarios do que isso, o caminho certo e paginar como as
+            // mais usuarios do que isso, o caminho certo é paginar como as
             // outras listagens - e a tela diz isso em vez de esconder gente.
             var usuariosDoBanco = consulta
                 .OrderBy(u => u.Email)
@@ -277,16 +277,16 @@ namespace GestaoPedidos.Web.Areas.Admin.Controllers
             //
             //     Roles = string.Join(", ", Usuarios.GetRoles(u.Id))
             //
-            // dentro do Select sobre os 200 usuarios. Cada GetRoles e uma ida ao
+            // dentro do Select sobre os 200 usuarios. Cada GetRoles é uma ida ao
             // banco: 1 consulta para a lista + 200 para as permissoes.
             //
             // O detalhe que torna esse caso instrutivo: nao havia LINQ suspeito,
             // nao havia lazy loading, nao havia nada com cara de consulta. Havia
             // uma chamada a um metodo do UserManager - que por dentro vai ao
-            // banco. N+1 nao e um problema "do Entity Framework": e o padrao de
+            // banco. N+1 nao é um problema "do Entity Framework": é o padrao de
             // consultar dentro de um laco, com qualquer ferramenta.
             //
-            // A correcao e a de sempre: UMA consulta para todos os ids, e um
+            // A correcao é a de sempre: UMA consulta para todos os ids, e um
             // dicionario em memoria.
             var ids = usuariosDoBanco.Select(u => u.Id).ToList();
             var rolesPorUsuario = ObterRolesPorUsuario(ids);
@@ -325,8 +325,8 @@ namespace GestaoPedidos.Web.Areas.Admin.Controllers
         /// AspNetRoles - e nada impede consulta-las diretamente quando o
         /// UserManager so oferece a versao "um de cada vez".
         ///
-        /// Aqui o join e feito em memoria (duas consultas pequenas e um
-        /// dicionario) em vez de um join no banco. E de proposito: a tabela de
+        /// Aqui o join é feito em memoria (duas consultas pequenas e um
+        /// dicionario) em vez de um join no banco. É de proposito: a tabela de
         /// roles tem poucas linhas, e a alternativa - um join sobre a colecao de
         /// navegacao u.Roles - obrigaria a carregar o Usuario inteiro, com
         /// PasswordHash e tudo, so para descobrir nomes de permissao.
@@ -335,7 +335,7 @@ namespace GestaoPedidos.Web.Areas.Admin.Controllers
         {
             var vazio = new Dictionary<string, List<string>>();
 
-            // WHERE Id IN () e SQL invalido, alem de uma ida inutil ao banco.
+            // WHERE Id IN () é SQL invalido, alem de uma ida inutil ao banco.
             if (!idsDeUsuarios.Any()) return vazio;
 
             var nomesDeRole = _contexto.Roles.ToDictionary(r => r.Id, r => r.Name);
@@ -372,7 +372,7 @@ namespace GestaoPedidos.Web.Areas.Admin.Controllers
             // sistema - a recuperacao exigiria mexer direto no banco.
             //
             // Este tipo de regra ("nao permita chegar a zero administradores")
-            // e facil de esquecer e caro de descobrir.
+            // é facil de esquecer e caro de descobrir.
             // ================================================================
             if (!conceder && role == "Administrador")
             {
@@ -392,7 +392,7 @@ namespace GestaoPedidos.Web.Areas.Admin.Controllers
             else
                 await Usuarios.RemoveFromRoleAsync(usuarioId, role);
 
-            // Alteracao de permissao SEMPRE vira auditoria. E das primeiras coisas
+            // Alteracao de permissao SEMPRE vira auditoria. É das primeiras coisas
             // que se investiga quando algo suspeito acontece.
             _auditoria.RegistrarEGravar(AcaoAuditada.AlteracaoDePermissao, "Usuario", usuarioId,
                 string.Format("Permissao '{0}' {1} para o usuario {2}.",
@@ -414,14 +414,14 @@ namespace GestaoPedidos.Web.Areas.Admin.Controllers
             if (usuario == null) return HttpNotFound();
 
             // Zera o contador de falhas E remove o bloqueio. Fazer so um dos dois
-            // e um erro comum: o usuario entra e e bloqueado de novo no proximo
+            // é um erro comum: o usuario entra e é bloqueado de novo no proximo
             // erro de digitacao, porque o contador continuava em 5.
             await Usuarios.ResetAccessFailedCountAsync(usuarioId);
 
             var resultado = await Usuarios.SetLockoutEndDateAsync(usuarioId, DateTimeOffset.UtcNow.AddDays(-1));
 
             // ================================================================
-            // CONFERIR O IdentityResult NAO E FORMALIDADE
+            // CONFERIR O IdentityResult NAO É FORMALIDADE
             // ================================================================
             //
             // SetLockoutEndDateAsync NAO lanca excecao quando falha: ele devolve
@@ -431,7 +431,7 @@ namespace GestaoPedidos.Web.Areas.Admin.Controllers
             //
             // Ignorando o retorno, a tela dizia "Usuario desbloqueado" e nada
             // acontecia - o administrador acreditava ter resolvido, e o problema
-            // continuava. Erro silencioso e sempre mais caro que erro visivel.
+            // continuava. Erro silencioso é sempre mais caro que erro visivel.
             if (!resultado.Succeeded)
             {
                 _log.Erro(null, "Falha ao desbloquear usuario. UsuarioId={UsuarioId} Erros={Erros}",

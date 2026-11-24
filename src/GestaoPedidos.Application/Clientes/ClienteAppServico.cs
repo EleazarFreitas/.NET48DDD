@@ -12,7 +12,7 @@ namespace GestaoPedidos.Application.Clientes
     /// APPLICATION SERVICE (servico de aplicacao) de Cliente.
     ///
     /// ================== O QUE ESTA CAMADA FAZ ==================
-    /// Ela ORQUESTRA um caso de uso. O roteiro e sempre o mesmo:
+    /// Ela ORQUESTRA um caso de uso. O roteiro é sempre o mesmo:
     ///
     ///     1. buscar o que precisa (repositorio);
     ///     2. verificar regras que dependem do BANCO (ex.: CPF duplicado);
@@ -24,18 +24,18 @@ namespace GestaoPedidos.Application.Clientes
     ///
     /// ================== O QUE ELA NAO FAZ ==================
     /// - Nao contem regra de negocio. Repare que nao existe nenhum "if" de negocio
-    ///   aqui: quem diz que nome tem no minimo 3 letras e a entidade; quem diz que
-    ///   CPF precisa de digito verificador valido e o Value Object.
-    /// - Nao sabe o que e HTTP, View, ModelState ou redirecionamento.
-    /// - Nao sabe o que e EntityFramework (so conhece as interfaces do dominio).
+    ///   aqui: quem diz que nome tem no minimo 3 letras é a entidade; quem diz que
+    ///   CPF precisa de digito verificador valido é o Value Object.
+    /// - Nao sabe o que é HTTP, View, ModelState ou redirecionamento.
+    /// - Nao sabe o que é EntityFramework (so conhece as interfaces do dominio).
     ///
     /// ================== POR QUE VALIDAR DUPLICIDADE AQUI, E NAO NA ENTIDADE? ==================
-    /// "Nao existem dois clientes com o mesmo CPF" e uma regra sobre a COLECAO
+    /// "Nao existem dois clientes com o mesmo CPF" é uma regra sobre a COLECAO
     /// inteira de clientes, nao sobre um cliente. Uma entidade so enxerga a si
-    /// mesma - ela nao tem como saber o que existe no banco. Este e o lugar certo.
+    /// mesma - ela nao tem como saber o que existe no banco. Este é o lugar certo.
     ///
     /// E SIM, TAMBEM EXISTE UM INDICE UNIQUE NO BANCO (veja ClienteMap.cs). A
-    /// verificacao aqui produz uma mensagem amigavel; o indice e a garantia real,
+    /// verificacao aqui produz uma mensagem amigavel; o indice é a garantia real,
     /// porque entre o "verificar" e o "gravar" existe uma janela em que outra
     /// requisicao pode inserir o mesmo CPF. Verificacao em codigo da boa mensagem;
     /// constraint no banco da a garantia. Voce precisa das duas.
@@ -58,8 +58,8 @@ namespace GestaoPedidos.Application.Clientes
         ///   - a decisao de QUAL implementacao usar ficaria espalhada por dezenas
         ///     de arquivos em vez de estar em um unico ponto de composicao.
         ///
-        /// Outra vantagem menos obvia: a lista de parametros do construtor e um
-        /// TERMOMETRO. Se um dia ela chegar a 8 dependencias, isso e o codigo
+        /// Outra vantagem menos obvia: a lista de parametros do construtor é um
+        /// TERMOMETRO. Se um dia ela chegar a 8 dependencias, isso é o codigo
         /// gritando que a classe virou uma God Class e precisa ser dividida.
         /// Com "new" espalhado, esse sinal nunca aparece.
         ///
@@ -97,12 +97,12 @@ namespace GestaoPedidos.Application.Clientes
         /// <summary>
         /// Cidades ja cadastradas, para o combo do filtro.
         ///
-        /// Isto e uma CONSULTA, nao um caso de uso - nao altera nada, nao audita
+        /// Isto é uma CONSULTA, nao um caso de uso - nao altera nada, nao audita
         /// e nao tem regra. Ainda assim passa por aqui, e nao direto do
         /// Controller para o repositorio: se o Controller conhecesse
         /// IClienteRepositorio, a camada Web passaria a depender do Domain para
         /// leitura e a fronteira teria duas portas. Uma porta so, mesmo quando o
-        /// metodo e trivial.
+        /// metodo é trivial.
         /// </summary>
         public IReadOnlyList<string> ListarCidades()
         {
@@ -113,10 +113,10 @@ namespace GestaoPedidos.Application.Clientes
         {
             var cliente = _clientes.ObterPorId(id);
 
-            // Retornar null em vez de lancar excecao: "nao encontrado" e um
+            // Retornar null em vez de lancar excecao: "nao encontrado" é um
             // resultado normal de uma busca, nao um erro do sistema. Quem decide
-            // o que fazer (404, mensagem na tela) e o Controller, porque essa
-            // decisao e de apresentacao.
+            // o que fazer (404, mensagem na tela) é o Controller, porque essa
+            // decisao é de apresentacao.
             return cliente == null ? null : ClienteDto.De(cliente);
         }
 
@@ -133,7 +133,7 @@ namespace GestaoPedidos.Application.Clientes
             GarantirQueDocumentoEhUnico(documento.Numero, null);
             GarantirQueEmailEhUnico(email.Valor, null);
 
-            // PASSO 3 - a ENTIDADE se constroi e valida o que e regra dela.
+            // PASSO 3 - a ENTIDADE se constroi e valida o que é regra dela.
             var cliente = Cliente.Criar(dados.Nome, email, documento, dados.Telefone,
                                         endereco, _relogio.AgoraUtc);
 
@@ -141,7 +141,7 @@ namespace GestaoPedidos.Application.Clientes
 
             // PASSO 4 - auditoria e gravacao.
             //
-            // ExecutarEmTransacao e necessario aqui por um motivo concreto: o
+            // ExecutarEmTransacao é necessario aqui por um motivo concreto: o
             // registro de auditoria precisa do Id do cliente, e o Id so existe
             // DEPOIS do INSERT. Sao dois SaveChanges, e eles tem que ser atomicos:
             // nao pode existir cliente gravado sem a trilha de auditoria.
@@ -178,14 +178,14 @@ namespace GestaoPedidos.Application.Clientes
             cliente.AlterarDadosCadastrais(dados.Nome, email, dados.Telefone);
             cliente.AlterarEndereco(MontarEndereco(dados));
 
-            // NAO existe _clientes.Atualizar(cliente) aqui, e isso nao e esquecimento:
+            // NAO existe _clientes.Atualizar(cliente) aqui, e isso nao é esquecimento:
             // o EF6 esta RASTREANDO este objeto desde o ObterPorId. Ele compara o
             // estado atual com o original e gera o UPDATE sozinho no Salvar().
             _auditoria.Registrar(AcaoAuditada.Alteracao, "Cliente", cliente.Id.ToString(),
                 string.Format("Cliente '{0}' alterado.", nomeAnterior));
 
             // Aqui basta UM Salvar(): o cliente ja tem Id, entao nao ha dependencia
-            // entre as duas gravacoes. Um unico SaveChanges ja e atomico.
+            // entre as duas gravacoes. Um unico SaveChanges ja é atomico.
             _unidadeDeTrabalho.Salvar();
 
             _log.Informacao("Cliente atualizado. Id={ClienteId}", cliente.Id);
@@ -226,7 +226,7 @@ namespace GestaoPedidos.Application.Clientes
         // Metodos privados de apoio.
         //
         // Eles existem para manter cada caso de uso curto e legivel. Um metodo
-        // publico aqui deve caber na tela sem rolagem: se nao couber, e sinal de
+        // publico aqui deve caber na tela sem rolagem: se nao couber, é sinal de
         // que ele esta fazendo coisas demais.
         // -----------------------------------------------------------------
 

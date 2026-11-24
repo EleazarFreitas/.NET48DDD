@@ -22,7 +22,7 @@ namespace GestaoPedidos.Web.Controllers
     /// cookie assinado, nao ha o que adulterar.
     ///
     /// Administracao de OUTROS usuarios fica em /Admin/Usuarios, protegida por
-    /// role - que e um problema diferente e mora em outro lugar.
+    /// role - que é um problema diferente e mora em outro lugar.
     /// </summary>
     [Authorize]
     public class PerfilController : Controller
@@ -123,11 +123,11 @@ namespace GestaoPedidos.Web.Controllers
         {
             if (!ModelState.IsValid) return View(modelo);
 
-            // ChangePasswordAsync EXIGE a senha atual - e isso e essencial.
+            // ChangePasswordAsync EXIGE a senha atual - e isso é essencial.
             //
             // Sem essa exigencia, alguem que encontrasse um computador com a
             // sessao aberta trocaria a senha e tomaria a conta definitivamente.
-            // Pedir a senha atual prova que quem esta ali e o dono, e nao apenas
+            // Pedir a senha atual prova que quem esta ali é o dono, e nao apenas
             // alguem que pegou a maquina destravada.
             var resultado = await Usuarios.ChangePasswordAsync(
                 User.Identity.GetUserId(), modelo.SenhaAtual, modelo.NovaSenha);
@@ -144,8 +144,8 @@ namespace GestaoPedidos.Web.Controllers
 
             _log.Seguranca("Senha alterada. UsuarioId={UsuarioId}", User.Identity.GetUserId());
 
-            // A troca de senha muda o SecurityStamp, e e isso que derruba as
-            // outras sessoes. Mas o efeito NAO e instantaneo: a verificacao
+            // A troca de senha muda o SecurityStamp, e é isso que derruba as
+            // outras sessoes. Mas o efeito NAO é instantaneo: a verificacao
             // acontece no OnValidateIdentity, configurado com
             // validateInterval de 30 minutos em App_Start/Startup.Auth.cs.
             // Por isso a mensagem fala no futuro - prometer "ja foram

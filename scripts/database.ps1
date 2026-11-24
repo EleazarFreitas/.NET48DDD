@@ -12,7 +12,7 @@
 
 .PARAMETER Script
     Em vez de aplicar, gera o SQL em um arquivo para revisao.
-    E ASSIM QUE SE APLICA MIGRATION EM PRODUCAO: gere, revise, execute.
+    É ASSIM QUE SE APLICA MIGRATION EM PRODUCAO: gere, revise, execute.
 
 .PARAMETER Recriar
     Apaga e recria o banco. Pede confirmacao explicita.
@@ -58,7 +58,7 @@ if (-not $ef6) {
 # ---------------------------------------------------------------------------
 # Arquivo de configuracao
 #
-# O ef6.exe precisa da connection string. Usamos a do projeto Web, que e a
+# O ef6.exe precisa da connection string. Usamos a do projeto Web, que é a
 # mesma que a aplicacao usa - assim nao existe risco de o script criar um banco
 # diferente do que a aplicacao abre.
 # ---------------------------------------------------------------------------

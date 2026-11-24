@@ -30,12 +30,12 @@ namespace GestaoPedidos.IntegrationTests
     ///      So o banco de verdade responde como o banco de verdade compara.
     ///
     ///   2. TRADUCAO PARA SQL. O filtro navega por um ComplexType
-    ///      (c.Endereco.Cidade). Em memoria isso e so uma propriedade; no EF6 e
+    ///      (c.Endereco.Cidade). Em memoria isso é so uma propriedade; no EF6 é
     ///      uma coluna de outro nome, e um erro de mapeamento so aparece quando
     ///      o LINQ vira SQL de verdade.
     ///
     /// >>> SAIBA ONDE O SEU DUBLE MENTE. <<<
-    /// E a razao pela qual as duas suites existem: a de unidade prova a
+    /// É a razao pela qual as duas suites existem: a de unidade prova a
     /// orquestracao, a de integracao prova o que so o banco sabe.
     /// </summary>
     [TestClass]
@@ -81,7 +81,7 @@ namespace GestaoPedidos.IntegrationTests
         /// pode virar "WHERE Cidade = NULL", que no SQL nao casa com nada e
         /// devolveria uma lista vazia.
         ///
-        /// Esse e o erro classico de filtro opcional, e o sintoma e sempre o
+        /// Esse é o erro classico de filtro opcional, e o sintoma é sempre o
         /// mesmo: "a listagem some quando eu limpo o filtro".
         /// </summary>
         [TestMethod]
@@ -146,7 +146,7 @@ namespace GestaoPedidos.IntegrationTests
         }
 
         /// <summary>
-        /// A comparacao ignora MAIUSCULAS - e quem decide isso e o COLLATION do
+        /// A comparacao ignora MAIUSCULAS - e quem decide isso é o COLLATION do
         /// banco (SQL_Latin1_General_CP1_CI_AS: o CI), nao o codigo C#.
         ///
         /// Vale registrar isso em um teste justamente por NAO estar no codigo:
@@ -174,9 +174,9 @@ namespace GestaoPedidos.IntegrationTests
         /// esta em nenhuma linha de C# que o repositorio enxergue: esta no
         /// ClienteMap e na migration AdicionaIndiceDeCidade. Se alguem apagar
         /// um dos dois, o filtro continua CORRETO e passa a varrer a tabela -
-        /// nada quebra, nada avisa. Este teste e o aviso.
+        /// nada quebra, nada avisa. Este teste é o aviso.
         ///
-        /// E a mesma ideia do teste de indice UNIQUE em ClienteRepositorioTestes:
+        /// É a mesma ideia do teste de indice UNIQUE em ClienteRepositorioTestes:
         /// o que so o banco sabe, so o banco prova.
         /// </summary>
         [TestMethod]

@@ -6,8 +6,8 @@ namespace GestaoPedidos.Infrastructure.Migrations
     /// <summary>
     /// Configuracao das MIGRATIONS do Entity Framework.
     ///
-    /// === O QUE E UMA MIGRATION? ===
-    /// E um arquivo C# que descreve uma MUDANCA no banco (criar tabela, adicionar
+    /// === O QUE É UMA MIGRATION? ===
+    /// É um arquivo C# que descreve uma MUDANCA no banco (criar tabela, adicionar
     /// coluna, criar indice). O EF guarda na tabela __MigrationHistory quais ja
     /// foram aplicadas, entao ele sabe exatamente o que falta rodar em cada banco.
     ///
@@ -36,7 +36,7 @@ namespace GestaoPedidos.Infrastructure.Migrations
             // === MIGRATIONS AUTOMATICAS: DESLIGADAS, DE PROPOSITO ===
             //
             // Com AutomaticMigrationsEnabled = true, o EF altera o banco sozinho
-            // comparando o modelo com o schema atual. Parece comodo e e uma das
+            // comparando o modelo com o schema atual. Parece comodo e é uma das
             // piores ideias em um projeto serio:
             //
             //   - voce nao ve o que vai ser executado antes de acontecer;
@@ -45,13 +45,13 @@ namespace GestaoPedidos.Infrastructure.Migrations
             //     PERDA DE DADOS silenciosa em producao;
             //   - nao da para voltar atras.
             //
-            // Com migrations explicitas, cada mudanca e um arquivo revisavel,
+            // Com migrations explicitas, cada mudanca é um arquivo revisavel,
             // versionado e reversivel. Sempre LEIA a migration gerada antes de
             // aplicar - especialmente procurando por DropColumn e DropTable.
             AutomaticMigrationsEnabled = false;
 
             // Impede que uma migration automatica apague dados sem avisar.
-            // Redundante com a linha acima, mas e uma rede de seguranca barata.
+            // Redundante com a linha acima, mas é uma rede de seguranca barata.
             AutomaticMigrationDataLossAllowed = false;
 
             MigrationsDirectory = "Migrations";
@@ -63,12 +63,12 @@ namespace GestaoPedidos.Infrastructure.Migrations
         /// Dados iniciais (seed).
         ///
         /// Roda a cada Update-Database, entao PRECISA ser idempotente: rodar duas
-        /// vezes nao pode duplicar nada. E por isso que usamos AddOrUpdate e
+        /// vezes nao pode duplicar nada. É por isso que usamos AddOrUpdate e
         /// verificacoes de existencia em vez de Add direto.
         ///
         /// A carga real esta em CargaInicial.cs, separada por um motivo pratico:
-        /// este arquivo e "encanamento" do EF (configuracao de migrations), e a
-        /// carga e logica de negocio da instalacao (roles, administrador,
+        /// este arquivo é "encanamento" do EF (configuracao de migrations), e a
+        /// carga é logica de negocio da instalacao (roles, administrador,
         /// categorias de exemplo). Misturar os dois faria quem procura "o que o
         /// seed grava" ler configuracao de migration no caminho. O script de
         /// setup e os testes de integracao chegam a CargaInicial por este Seed.

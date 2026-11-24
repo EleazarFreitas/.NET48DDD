@@ -13,8 +13,8 @@
 !scripts/ferramentas/*.exe
 
 # --- Pacotes NuGet -----------------------------------------------------------
-# A pasta packages/ e RECONSTRUIDA pelo restore a partir do packages.config.
-# O que voce versiona e o packages.config (a lista), nunca o conteudo baixado.
+# A pasta packages/ é RECONSTRUIDA pelo restore a partir do packages.config.
+# O que voce versiona é o packages.config (a lista), nunca o conteudo baixado.
 packages/
 *.nupkg
 
@@ -31,7 +31,7 @@ packages/
 # Segredo que entra em um repositorio esta comprometido para sempre: mesmo
 # apagando depois, ele continua no historico do Git e em todos os clones.
 #
-# Se acontecer, nao basta remover o arquivo: e preciso ROTACIONAR a chave.
+# Se acontecer, nao basta remover o arquivo: é preciso ROTACIONAR a chave.
 segredos.config
 conexoes.config
 *.secrets.config
@@ -66,7 +66,7 @@ src/GestaoPedidos.Web/App_Data/Uploads/*
 !src/GestaoPedidos.Web/App_Data/Uploads/.gitkeep
 
 # --- Ferramentas de IA locais ------------------------------------------------
-# Configuracao e cache por maquina do Claude Code. Nao e do projeto.
+# Configuracao e cache por maquina do Claude Code. Nao é do projeto.
 .claude/
 
 # --- Banco de dados local ----------------------------------------------------

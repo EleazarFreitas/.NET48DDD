@@ -14,18 +14,18 @@ namespace GestaoPedidos.Domain.Pedidos
     /// Pagamento ficticio do pedido. Faz parte do agregado Pedido.
     ///
     /// === POR QUE ESTA CLASSE NAO HERDA DE Entidade? ===
-    /// Porque ela nao tem identidade propria. A identidade dela E o pedido: nao
+    /// Porque ela nao tem identidade propria. A identidade dela É o pedido: nao
     /// existe "pagamento numero 42" solto no sistema, existe "o pagamento do
-    /// pedido 42". Por isso o PedidoId e a propria chave primaria (no banco isso
+    /// pedido 42". Por isso o PedidoId é a propria chave primaria (no banco isso
     /// se chama 1-para-1 por chave compartilhada), e nao ha coluna Id extra.
     ///
-    /// O ganho nao e economia de uma coluna: e o BANCO passar a garantir que nao
+    /// O ganho nao é economia de uma coluna: é o BANCO passar a garantir que nao
     /// existam dois pagamentos para o mesmo pedido. Com um Id proprio, essa regra
     /// dependeria de o codigo sempre lembrar de verificar.
     ///
     /// ATENCAO - ESCOPO DIDATICO:
     /// aqui NAO ha integracao real com adquirente/gateway. Confirmar o pagamento
-    /// e apenas marcar um estado. Em um sistema real este ponto viraria uma
+    /// é apenas marcar um estado. Em um sistema real este ponto viraria uma
     /// integracao externa (com retry, idempotencia, webhook de confirmacao e
     /// conciliacao), e ai sim Pagamento provavelmente viraria um agregado
     /// proprio, porque passaria a ter ciclo de vida independente do pedido.
@@ -33,7 +33,7 @@ namespace GestaoPedidos.Domain.Pedidos
     ///
     /// Note que NAO existe numero de cartao nesta classe. Guardar dado de cartao
     /// exige conformidade PCI-DSS; sistemas serios nunca tocam nesse dado - o
-    /// gateway devolve um token e e o token que se guarda.
+    /// gateway devolve um token e é o token que se guarda.
     /// </summary>
     public class Pagamento
     {
@@ -44,7 +44,7 @@ namespace GestaoPedidos.Domain.Pedidos
 
         /// <summary>
         /// Identificador devolvido pelo "gateway". Serve para conciliacao e para
-        /// tornar a confirmacao rastreavel. Aqui e apenas um valor simulado.
+        /// tornar a confirmacao rastreavel. Aqui é apenas um valor simulado.
         /// </summary>
         public string IdentificadorDaTransacao { get; private set; }
 

@@ -6,13 +6,13 @@
   Assim como no Domain, NAO ha packages.config: nenhum pacote NuGet, nenhum
   EntityFramework, nenhum System.Web.
 
-  Consequencia pratica: e impossivel escrever "new DbContext()" ou usar
+  Consequencia pratica: é impossivel escrever "new DbContext()" ou usar
   HttpContext dentro de um caso de uso - o projeto nao compilaria. As regras de
   arquitetura ficam verificadas pelo compilador, e nao dependendo de revisao
   humana.
 
   Se voce precisar de algo de infraestrutura em um caso de uso (e-mail, arquivo,
-  hora atual), o caminho e: criar uma INTERFACE em Abstracoes\ e implementa-la
+  hora atual), o caminho é: criar uma INTERFACE em Abstracoes\ e implementa-la
   na Infrastructure.
 -->
 <Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">

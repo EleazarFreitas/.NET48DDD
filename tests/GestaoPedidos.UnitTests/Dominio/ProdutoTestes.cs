@@ -18,7 +18,7 @@ namespace GestaoPedidos.UnitTests.Dominio
     ///     produtos zerados, levando o usuario a um beco sem saida.
     ///
     /// Repare que nenhum teste aqui precisa de banco, de mock ou de qualquer
-    /// preparacao: sao regras de uma entidade, e entidade bem modelada e
+    /// preparacao: sao regras de uma entidade, e entidade bem modelada é
     /// testavel com tres linhas.
     /// </summary>
     [TestClass]
@@ -41,11 +41,11 @@ namespace GestaoPedidos.UnitTests.Dominio
         /// <summary>
         /// Ajustar para ZERO precisa funcionar.
         ///
-        /// Parece obvio, mas e exatamente o caso que uma validacao apressada
-        /// quebraria: "quantidade tem que ser maior que zero" e a regra de
-        /// BaixarEstoque e de ReporEstoque (porque la o numero e um movimento),
-        /// e nao desta, onde o numero e um SALDO. Zerar o estoque de um produto
-        /// descontinuado e uma operacao legitima e comum.
+        /// Parece obvio, mas é exatamente o caso que uma validacao apressada
+        /// quebraria: "quantidade tem que ser maior que zero" é a regra de
+        /// BaixarEstoque e de ReporEstoque (porque la o numero é um movimento),
+        /// e nao desta, onde o numero é um SALDO. Zerar o estoque de um produto
+        /// descontinuado é uma operacao legitima e comum.
         /// </summary>
         [TestMethod]
         public void Ajustar_estoque_para_zero_e_permitido()
@@ -83,10 +83,10 @@ namespace GestaoPedidos.UnitTests.Dominio
         }
 
         /// <summary>
-        /// ESTE E O TESTE DE REGRESSAO DO BUG DO COMBO.
+        /// ESTE É O TESTE DE REGRESSAO DO BUG DO COMBO.
         ///
         /// Antes da correcao, a tela de detalhe do pedido listava produtos
-        /// ATIVOS - e um produto ativo com estoque 0 e ativo. O usuario
+        /// ATIVOS - e um produto ativo com estoque 0 é ativo. O usuario
         /// adicionava, montava o pedido e so descobria o problema ao finalizar.
         ///
         /// Se alguem trocar DisponivelParaVenda por um simples "return Ativo",
@@ -119,7 +119,7 @@ namespace GestaoPedidos.UnitTests.Dominio
         ///                                   (nao sabe de quantidade nenhuma)
         ///   TemEstoqueDisponivel(qtd)    -> "cabem N unidades no que tenho?"
         ///
-        /// Este teste fixa a diferenca: com 3 em estoque o produto E oferecivel,
+        /// Este teste fixa a diferenca: com 3 em estoque o produto É oferecivel,
         /// mas NAO atende a um pedido de 10.
         /// </summary>
         [TestMethod]

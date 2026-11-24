@@ -12,7 +12,7 @@ namespace GestaoPedidos.Infrastructure.Arquivos
     /// Armazenamento de uploads em disco.
     ///
     /// ===================================================================
-    /// UPLOAD E UM DOS PONTOS MAIS PERIGOSOS DE QUALQUER APLICACAO WEB.
+    /// UPLOAD É UM DOS PONTOS MAIS PERIGOSOS DE QUALQUER APLICACAO WEB.
     /// Leia esta classe inteira antes de mexer em qualquer coisa de upload.
     ///
     /// O que um atacante tenta fazer com um formulario de upload:
@@ -32,8 +32,8 @@ namespace GestaoPedidos.Infrastructure.Arquivos
         /// <summary>
         /// DEFESA 1 - LISTA DE PERMISSAO (allow list), nunca lista de bloqueio.
         ///
-        /// O instinto de iniciante e bloquear o que e perigoso (.exe, .aspx...).
-        /// Isso NAO funciona: e impossivel listar tudo que e perigoso, e basta
+        /// O instinto de iniciante é bloquear o que é perigoso (.exe, .aspx...).
+        /// Isso NAO funciona: é impossivel listar tudo que é perigoso, e basta
         /// esquecer uma extensao (.ashx, .config, .cshtml, .svc) para abrir a
         /// porta. Aqui invertemos: so entra o que esta nesta lista.
         /// </summary>
@@ -42,12 +42,12 @@ namespace GestaoPedidos.Infrastructure.Arquivos
         /// <summary>
         /// DEFESA 4 - ASSINATURA DO ARQUIVO ("magic bytes").
         ///
-        /// A extensao e apenas parte do nome: qualquer um renomeia "virus.exe"
+        /// A extensao é apenas parte do nome: qualquer um renomeia "virus.exe"
         /// para "foto.jpg". Os primeiros bytes, porem, identificam o formato de
-        /// verdade. Aqui conferimos se o conteudo REALMENTE e uma imagem.
+        /// verdade. Aqui conferimos se o conteudo REALMENTE é uma imagem.
         ///
-        /// Cada assinatura e uma lista de (posicao, bytes esperados). Quase todas
-        /// comecam no byte 0; o WebP e a excecao que justifica o formato: ele e
+        /// Cada assinatura é uma lista de (posicao, bytes esperados). Quase todas
+        /// comecam no byte 0; o WebP é a excecao que justifica o formato: ele é
         /// um container RIFF ("RIFF" + 4 bytes de tamanho + "WEBP"), e "RIFF"
         /// sozinho tambem abre .wav e .avi. Conferir so os 4 primeiros bytes
         /// deixaria um .wav renomeado passar como imagem - este codigo ja teve
@@ -139,7 +139,7 @@ namespace GestaoPedidos.Infrastructure.Arquivos
 
             // DEFESA 2 - IGNORAR COMPLETAMENTE O NOME ENVIADO PELO NAVEGADOR.
             //
-            // O nome do arquivo e dado do usuario, e dado do usuario nunca vira
+            // O nome do arquivo é dado do usuario, e dado do usuario nunca vira
             // caminho no servidor. Gerando um GUID resolvemos de uma vez:
             //   - path traversal ("..\..\Web.config") - nao ha nome do usuario;
             //   - colisao de nomes (dois usuarios enviam "foto.jpg");
@@ -154,7 +154,7 @@ namespace GestaoPedidos.Infrastructure.Arquivos
             var caminhoFinal = Path.Combine(pastaCompleta, nomeGerado);
 
             // Conferencia final: mesmo com o GUID, validamos que o caminho
-            // resolvido continua DENTRO da pasta prevista. E barato e protege
+            // resolvido continua DENTRO da pasta prevista. É barato e protege
             // contra qualquer engano futuro em que "pasta" venha de outro lugar.
             GarantirQueCaminhoEstaDentroDaRaiz(caminhoFinal);
 
@@ -191,10 +191,10 @@ namespace GestaoPedidos.Infrastructure.Arquivos
             catch (IOException excecao)
             {
                 // Arquivo em uso ou permissao negada. Aqui NAO relancamos, e este
-                // e um dos poucos casos em que engolir e correto - mas repare que
+                // é um dos poucos casos em que engolir é correto - mas repare que
                 // registramos em log, entao nada some em silencio.
                 //
-                // O motivo: esta remocao e sempre secundaria (apagar a imagem
+                // O motivo: esta remocao é sempre secundaria (apagar a imagem
                 // ANTIGA depois de trocar por uma nova). Derrubar a operacao de
                 // negocio por causa de um arquivo orfao seria pior para o usuario
                 // que deixar um arquivo sobrando no disco.
@@ -207,7 +207,7 @@ namespace GestaoPedidos.Infrastructure.Arquivos
         /// construtor (hoje "/arquivos", definida em
         /// Web/App_Start/ConfiguracaoDeDependencias.cs).
         ///
-        /// Quem atende essa URL e o ArquivosController do projeto Web, pela rota
+        /// Quem atende essa URL é o ArquivosController do projeto Web, pela rota
         /// "arquivos/{pasta}/{nome}" registrada em App_Start/RouteConfig.cs.
         /// Os arquivos NAO sao servidos direto do disco: eles ficam em App_Data,
         /// que o ASP.NET bloqueia de proposito. Veja o metodo Abrir abaixo.
@@ -228,7 +228,7 @@ namespace GestaoPedidos.Infrastructure.Arquivos
         ///
         /// === QUANDO USAR ESTA, E NAO ObterUrlPublica? ===
         ///
-        /// ObterUrlPublica devolve a URL normal, que passa por [Authorize]: e a
+        /// ObterUrlPublica devolve a URL normal, que passa por [Authorize]: é a
         /// que as TELAS usam, porque quem esta na tela tem cookie de sessao.
         ///
         /// Esta aqui serve para quando NAO existe sessao do outro lado:
@@ -236,7 +236,7 @@ namespace GestaoPedidos.Infrastructure.Arquivos
         ///   - link enviado a um sistema externo;
         ///   - qualquer consumidor que nao seja o navegador do usuario logado.
         ///
-        /// A validade curta e proposital. Assinatura nao e revogavel: enquanto o
+        /// A validade curta é proposital. Assinatura nao é revogavel: enquanto o
         /// prazo nao vencer, quem tiver o link entra. Emitir com 30 dias de
         /// validade seria, na pratica, publicar o arquivo.
         ///
@@ -253,18 +253,18 @@ namespace GestaoPedidos.Infrastructure.Arquivos
             var assinatura = AssinaturaDeLinkTemporario.Gerar(
                 pasta, nome, expiraEmUtc, _configuracao.ChaveSecretaDeLinks);
 
-            // === A URL ASSINADA E ABSOLUTA; A PUBLICA E RELATIVA ===
+            // === A URL ASSINADA É ABSOLUTA; A PUBLICA É RELATIVA ===
             //
             // ObterUrlPublica devolve "/arquivos/produtos/x.jpg" porque ela vai
             // para um <img> dentro do proprio site - o navegador completa o
             // resto sozinho, e uma URL relativa continua correta se a aplicacao
             // mudar de dominio.
             //
-            // Esta aqui e o contrario: ela sera aberta FORA do site (um cliente
+            // Esta aqui é o contrario: ela sera aberta FORA do site (um cliente
             // de e-mail, uma conversa, outro sistema), onde "/arquivos/..." nao
             // significa nada. Por isso prefixamos Aplicacao:UrlBase.
             //
-            // E o tipo de detalhe que so aparece quando o link e realmente
+            // É o tipo de detalhe que so aparece quando o link é realmente
             // enviado para fora - e ai a imagem chega quebrada sem nenhum erro
             // no log do servidor, porque a requisicao nunca chegou nele.
             return string.Format("{0}{1}/{2}/{3}?expira={4}&assinatura={5}",
@@ -279,7 +279,7 @@ namespace GestaoPedidos.Infrastructure.Arquivos
         /// Fica AQUI, e nao no Controller, pelo mesmo motivo que a validacao de
         /// nome de arquivo fica aqui: quem serve o arquivo e quem valida o acesso
         /// a ele precisam concordar, e duas copias da mesma regra divergem.
-        /// O Controller so pergunta "posso?" e responde 404 quando a resposta e
+        /// O Controller so pergunta "posso?" e responde 404 quando a resposta é
         /// nao - sem distinguir o motivo.
         /// </summary>
         public bool AssinaturaEhValida(string nomeDoArquivo, string pasta,
@@ -300,7 +300,7 @@ namespace GestaoPedidos.Infrastructure.Arquivos
         /// ESTE METODO RECEBE NOME DE ARQUIVO VINDO DA URL.
         /// Trate cada linha como se um atacante estivesse do outro lado - porque
         /// pode estar. As defesas sao as MESMAS da gravacao, e de proposito:
-        /// quem escreve e quem le precisam concordar sobre o que e aceitavel.
+        /// quem escreve e quem le precisam concordar sobre o que é aceitavel.
         /// ===================================================================
         /// </summary>
         public ArquivoArmazenado Abrir(string nomeDoArquivo, string pasta)
@@ -317,14 +317,14 @@ namespace GestaoPedidos.Infrastructure.Arquivos
 
             if (nomeSeguro != nomeDoArquivo) return null;
 
-            // DEFESA B - A PASTA TAMBEM VEM DA URL, entao tambem e validada.
+            // DEFESA B - A PASTA TAMBEM VEM DA URL, entao tambem é validada.
             // Sem isto, "/arquivos/../../App_Data/" seria uma tentativa valida.
             if (Path.GetFileName(pasta) != pasta) return null;
 
             // DEFESA C - LISTA DE PERMISSAO DE EXTENSAO, a mesma da gravacao.
             //
             // Mesmo que alguem consiga colocar um arquivo estranho na pasta por
-            // outro caminho, ele nao sai por aqui. Servir e tao sensivel quanto
+            // outro caminho, ele nao sai por aqui. Servir é tao sensivel quanto
             // receber: um .config ou .cs devolvido ao navegador vaza o sistema.
             var extensao = (Path.GetExtension(nomeSeguro) ?? string.Empty).ToLowerInvariant();
 
@@ -335,11 +335,11 @@ namespace GestaoPedidos.Infrastructure.Arquivos
             // DEFESA D - CONFERENCIA FINAL DO CAMINHO RESOLVIDO.
             //
             // As defesas acima ja deveriam bastar. Esta existe porque em
-            // seguranca de arquivo o custo de uma verificacao a mais e uma
-            // linha, e o custo de uma brecha e o servidor inteiro.
+            // seguranca de arquivo o custo de uma verificacao a mais é uma
+            // linha, e o custo de uma brecha é o servidor inteiro.
             GarantirQueCaminhoEstaDentroDaRaiz(caminho);
 
-            // "Nao existe" nao e erro: e 404. Note que respondemos igual para
+            // "Nao existe" nao é erro: é 404. Note que respondemos igual para
             // arquivo inexistente e para nome recusado pelas defesas acima -
             // assim ninguem descobre, pela diferenca de resposta, o que existe
             // no disco do servidor.
@@ -389,7 +389,7 @@ namespace GestaoPedidos.Infrastructure.Arquivos
             conteudo.Position = 0;
 
             // Todas as assinaturas da extensao precisam bater, cada uma na sua
-            // posicao. Um arquivo menor que a assinatura nao e a imagem que diz ser.
+            // posicao. Um arquivo menor que a assinatura nao é a imagem que diz ser.
             return assinaturas.All(assinatura =>
                 assinatura.Posicao + assinatura.Bytes.Length <= lidos &&
                 !assinatura.Bytes.Where((b, i) => cabecalho[assinatura.Posicao + i] != b).Any());
@@ -401,9 +401,9 @@ namespace GestaoPedidos.Infrastructure.Arquivos
             // repetidas e caminho relativo, revelando para onde a string aponta.
             // Comparar strings sem normalizar antes e inutil.
             //
-            // O que ele NAO faz: seguir links simbolicos ou junctions. Isso e
+            // O que ele NAO faz: seguir links simbolicos ou junctions. Isso é
             // resolvido pelo sistema de arquivos ao abrir, nao pela string - e
-            // nao e um problema aqui porque a pasta de uploads e nossa e nao
+            // nao é um problema aqui porque a pasta de uploads é nossa e nao
             // contem links criados por usuario (os nomes sao GUIDs gerados por
             // este proprio codigo).
             //

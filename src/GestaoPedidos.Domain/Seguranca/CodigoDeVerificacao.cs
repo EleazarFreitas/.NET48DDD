@@ -30,12 +30,12 @@ namespace GestaoPedidos.Domain.Seguranca
     /// nao ha como um caminho novo (uma API, uma tela futura) esquecer de aplicar
     /// uma delas. As regras sao:
     ///
-    ///   1. O codigo em texto puro NUNCA e gravado. Guardamos apenas um hash.
-    ///   2. O hash e HMAC-SHA256 com uma chave secreta do servidor ("pepper").
+    ///   1. O codigo em texto puro NUNCA é gravado. Guardamos apenas um hash.
+    ///   2. O hash é HMAC-SHA256 com uma chave secreta do servidor ("pepper").
     ///   3. O codigo EXPIRA (5 minutos por padrao).
     ///   4. Ha limite de tentativas (5). Estourou, o codigo morre.
     ///   5. Uso unico: depois de validado, nao serve mais.
-    ///   6. A comparacao e feita em TEMPO CONSTANTE.
+    ///   6. A comparacao é feita em TEMPO CONSTANTE.
     ///
     /// POR QUE HMAC E NAO SHA256 PURO?
     /// O codigo tem so 6 digitos, ou seja, 1 milhao de possibilidades. Um SHA256
@@ -45,9 +45,9 @@ namespace GestaoPedidos.Domain.Seguranca
     /// do servidor). Isso se chama "pepper".
     ///
     /// E POR QUE NAO BCRYPT/PBKDF2, COMO EM SENHA?
-    /// Porque as ameacas sao diferentes. Senha vive por anos e e reutilizada pelo
+    /// Porque as ameacas sao diferentes. Senha vive por anos e é reutilizada pelo
     /// usuario em outros sites, entao precisa de hash lento. Este codigo vive 5
-    /// minutos, permite 5 tentativas e e descartado. HMAC-SHA256 + expiracao +
+    /// minutos, permite 5 tentativas e é descartado. HMAC-SHA256 + expiracao +
     /// limite de tentativas cobre o risco real. Usar PBKDF2 aqui so deixaria cada
     /// login lento sem ganho pratico.
     ///
@@ -77,7 +77,7 @@ namespace GestaoPedidos.Domain.Seguranca
         ///
         /// Repare que o codigo entra, vira hash e sai do escopo: a entidade nao
         /// guarda o texto puro nem em um campo privado. Quem precisa envia-lo por
-        /// e-mail e o chamador, que ainda tem a variavel local.
+        /// e-mail é o chamador, que ainda tem a variavel local.
         /// </summary>
         public static CodigoDeVerificacao Criar(string usuarioId, PropositoDoCodigo proposito,
                                                 string codigoEmTextoPuro, byte[] chaveSecreta,
@@ -101,15 +101,15 @@ namespace GestaoPedidos.Domain.Seguranca
         /// Valida o codigo informado pelo usuario.
         ///
         /// A ORDEM DAS VERIFICACOES IMPORTA: checamos "ja usado", "expirado" e
-        /// "limite de tentativas" ANTES de comparar o hash. Nao e por tempo de
-        /// resposta (a comparacao e em tempo constante, entao ela nao vaza se
-        /// o codigo bateu): e por SEMANTICA. Um codigo morto nao deve consumir
+        /// "limite de tentativas" ANTES de comparar o hash. Nao é por tempo de
+        /// resposta (a comparacao é em tempo constante, entao ela nao vaza se
+        /// o codigo bateu): é por SEMANTICA. Um codigo morto nao deve consumir
         /// tentativa, nem ser marcado como usado, nem devolver "correto" por
         /// engano para um fluxo que depois ignore o estado. Primeiro se decide
         /// se o codigo ainda esta em jogo; so entao vale a pena olhar o valor.
         ///
-        /// E note: a tentativa e contabilizada SEMPRE que o codigo esta ativo,
-        /// mesmo quando o usuario erra. E justamente isso que impede forca bruta -
+        /// E note: a tentativa é contabilizada SEMPRE que o codigo esta ativo,
+        /// mesmo quando o usuario erra. É justamente isso que impede forca bruta -
         /// sem o contador, um script testaria os 1.000.000 de codigos.
         /// </summary>
         public ResultadoDaValidacao Validar(string codigoInformado, byte[] chaveSecreta, DateTime agoraUtc)
@@ -167,7 +167,7 @@ namespace GestaoPedidos.Domain.Seguranca
         ///
         /// O "==" de string para assim que encontra a primeira diferenca. Medindo
         /// o tempo de resposta com muitas requisicoes, da para descobrir o valor
-        /// caractere por caractere (timing attack). E um ataque dificil pela rede,
+        /// caractere por caractere (timing attack). É um ataque dificil pela rede,
         /// mas a defesa custa tres linhas - entao nao ha motivo para nao faze-la.
         /// </summary>
         private static bool ComparacaoEmTempoConstante(string a, string b)

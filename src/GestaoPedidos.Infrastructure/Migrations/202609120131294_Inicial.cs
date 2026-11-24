@@ -19,7 +19,7 @@ namespace GestaoPedidos.Infrastructure.Migrations
     /// Sempre leia a migration gerada ANTES de aplicar, especialmente procurando:
     ///   - DropColumn / DropTable  -> PERDA DE DADOS. Renomear uma propriedade faz
     ///                                o EF gerar Drop + Add, e os dados da coluna
-    ///                                somem. O correto nesse caso e trocar por
+    ///                                somem. O correto nesse caso é trocar por
     ///                                RenameColumn a mao.
     ///   - AlterColumn reduzindo tamanho -> pode truncar ou falhar em producao.
     ///   - indices faltando em tabela grande -> a migration pode demorar horas.
@@ -256,14 +256,14 @@ namespace GestaoPedidos.Infrastructure.Migrations
 
             // ================= FKs ACRESCENTADAS MANUALMENTE =================
             //
-            // As duas restricoes abaixo NAO foram geradas pelo EF, e isso e
+            // As duas restricoes abaixo NAO foram geradas pelo EF, e isso é
             // esperado: Produto referencia Categoria e Pedido referencia Cliente
             // apenas por Id, sem propriedade de navegacao - e a Fluent API do EF6
             // so consegue configurar relacionamento quando existe navegacao em
             // alguma das pontas.
             //
-            // Manter a navegacao fora do modelo e uma decisao de DOMINIO (veja
-            // Domain/Produtos/Produto.cs); declarar a FK aqui e a forma de nao
+            // Manter a navegacao fora do modelo é uma decisao de DOMINIO (veja
+            // Domain/Produtos/Produto.cs); declarar a FK aqui é a forma de nao
             // abrir mao da integridade no banco por causa de uma limitacao do ORM.
             //
             // cascadeDelete: false -> apagar uma categoria NAO apaga seus produtos;

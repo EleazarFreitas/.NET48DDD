@@ -9,11 +9,11 @@ namespace GestaoPedidos.Infrastructure.Servicos
     /// Le as configuracoes do Web.config e as entrega tipadas.
     ///
     /// === FAIL FAST: FALHAR CEDO E DE PROPOSITO ===
-    /// Este objeto e criado UMA vez, na inicializacao da aplicacao. Se faltar uma
+    /// Este objeto é criado UMA vez, na inicializacao da aplicacao. Se faltar uma
     /// configuracao obrigatoria, a aplicacao NAO SOBE e a mensagem diz exatamente
     /// qual chave falta.
     ///
-    /// Isso e muito melhor que a alternativa: subir normalmente e quebrar so
+    /// Isso é muito melhor que a alternativa: subir normalmente e quebrar so
     /// quando o primeiro usuario tentar fazer login as 15h, com um
     /// NullReferenceException que nao diz nada sobre configuracao. Errar cedo,
     /// alto e claro poupa horas de investigacao.
@@ -114,19 +114,19 @@ namespace GestaoPedidos.Infrastructure.Servicos
         ///
         /// === POR QUE EXIGIR 32 CARACTERES? ===
         /// Porque essas chaves protegem o 2FA e assinam os tokens da API. Uma
-        /// chave curta como "segredo123" e quebravel por forca bruta em pouco
+        /// chave curta como "segredo123" é quebravel por forca bruta em pouco
         /// tempo, e a partir dai um atacante consegue forjar tokens JWT validos -
         /// ou seja, entrar como qualquer usuario.
         ///
         /// A validacao esta aqui, e nao em um comentario dizendo "use uma chave
         /// forte", porque comentario ninguem obedece. Aqui a aplicacao se recusa
-        /// a subir - e isso e intencional.
+        /// a subir - e isso é intencional.
         ///
         /// === COMO GERAR UMA CHAVE BOA ===
         /// Use o script scripts/gerar-chaves.ps1 deste projeto. Ele usa
-        /// RandomNumberGenerator, que e criptograficamente seguro. NAO use
-        /// Get-Random (System.Random) para isto: e um gerador pseudo-aleatorio
-        /// semeado pelo relogio, e a sequencia e previsivel - o proprio script
+        /// RandomNumberGenerator, que é criptograficamente seguro. NAO use
+        /// Get-Random (System.Random) para isto: é um gerador pseudo-aleatorio
+        /// semeado pelo relogio, e a sequencia é previsivel - o proprio script
         /// explica a diferenca.
         ///
         /// === ONDE GUARDAR EM PRODUCAO ===
@@ -139,10 +139,10 @@ namespace GestaoPedidos.Infrastructure.Servicos
             var valor = LerTextoObrigatorio(chave);
 
             // Esta checagem conta CARACTERES, nao entropia: "aaaa...a" com 32
-            // letras passa, e a chave de desenvolvimento do Web.config (que e
+            // letras passa, e a chave de desenvolvimento do Web.config (que é
             // publica) tambem. Ela existe para barrar o esquecimento grosseiro
-            // - chave vazia ou "123" -, nao para atestar que a chave e boa.
-            // Quem garante aleatoriedade e o scripts/gerar-chaves.ps1.
+            // - chave vazia ou "123" -, nao para atestar que a chave é boa.
+            // Quem garante aleatoriedade é o scripts/gerar-chaves.ps1.
             if (valor.Length < TamanhoMinimoDeChaveSecreta)
                 throw new ConfigurationErrorsException(string.Format(
                     "A chave '{0}' precisa ter ao menos {1} caracteres. " +
@@ -157,7 +157,7 @@ namespace GestaoPedidos.Infrastructure.Servicos
     /// Implementacao real de IRelogio.
     ///
     /// Uma classe de tres linhas que existe para que TODO o resto do sistema
-    /// possa ser testado com o tempo sob controle. E o exemplo mais barato de
+    /// possa ser testado com o tempo sob controle. É o exemplo mais barato de
     /// "isolar o que voce nao controla".
     /// </summary>
     public class RelogioDoSistema : IRelogio

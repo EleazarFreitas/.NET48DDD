@@ -8,9 +8,9 @@ namespace GestaoPedidos.Application.Clientes
     ///
     /// Repare nos nomes dos metodos: eles descrevem o que o USUARIO faz, nao o que
     /// o banco faz. "Inativar" em vez de "UpdateStatus", "Criar" em vez de "Insert".
-    /// Isso e linguagem ubiqua: o nome no codigo e o mesmo nome usado na reuniao
+    /// Isso é linguagem ubiqua: o nome no codigo é o mesmo nome usado na reuniao
     /// com quem entende do negocio. Quando os dois vocabularios divergem, tradutores
-    /// mentais aparecem - e e neles que os mal-entendidos viram bug.
+    /// mentais aparecem - e é neles que os mal-entendidos viram bug.
     ///
     /// A interface existe para o Controller depender do CONTRATO e nao da classe.
     /// Beneficio pratico: no teste do Controller injetamos um dublê e verificamos

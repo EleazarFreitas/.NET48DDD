@@ -20,10 +20,10 @@ namespace GestaoPedidos.UnitTests.Dominio
     ///   hash              -> um vazamento do banco nao revela os codigos
     ///
     /// Se alguem "simplificar" qualquer uma dessas regras, um teste daqui quebra.
-    /// E esse e exatamente o objetivo: proteger uma decisao de seguranca de uma
+    /// E esse é exatamente o objetivo: proteger uma decisao de seguranca de uma
     /// refatoracao bem-intencionada.
     ///
-    /// Repare que o TEMPO e controlado (passamos a data por parametro). E por isso
+    /// Repare que o TEMPO é controlado (passamos a data por parametro). É por isso
     /// que testar expiracao aqui leva milissegundos, e nao 5 minutos.
     /// </summary>
     [TestClass]
@@ -117,8 +117,8 @@ namespace GestaoPedidos.UnitTests.Dominio
                     "Tentativa " + tentativa);
             }
 
-            // A partir daqui, NEM MESMO o codigo correto e aceito.
-            // Esse detalhe e essencial: se o codigo certo ainda funcionasse, o
+            // A partir daqui, NEM MESMO o codigo correto é aceito.
+            // Esse detalhe é essencial: se o codigo certo ainda funcionasse, o
             // atacante so precisaria continuar tentando.
             Assert.AreEqual(ResultadoDaValidacao.LimiteDeTentativasExcedido,
                 codigo.Validar("123456", Chave, Agora));
@@ -133,7 +133,7 @@ namespace GestaoPedidos.UnitTests.Dominio
 
             // Isto demonstra o papel do "pepper": mesmo conhecendo o codigo, sem a
             // chave do servidor a validacao falha. Por isso um vazamento apenas do
-            // BANCO nao e suficiente para burlar o segundo fator.
+            // BANCO nao é suficiente para burlar o segundo fator.
             Assert.AreEqual(ResultadoDaValidacao.CodigoIncorreto,
                 codigo.Validar("123456", outraChave, Agora));
         }
@@ -181,7 +181,7 @@ namespace GestaoPedidos.UnitTests.Dominio
             // Teste simples de sanidade: se o gerador estivesse quebrado (sempre
             // o mesmo valor, ou semeado igual), isto pegaria.
             //
-            // Nao e um teste de qualidade criptografica - isso nao se testa com
+            // Nao é um teste de qualidade criptografica - isso nao se testa com
             // unit test. A garantia vem de USAR RandomNumberGenerator em vez de
             // System.Random. Veja o comentario em GeradorDeCodigoNumerico.
             var codigos = Enumerable.Range(0, 100)

@@ -13,7 +13,7 @@ namespace GestaoPedidos.Application.Abstracoes
     ///   2. nos testes de unidade nao queremos escrever em arquivo. Injetamos um
     ///      log que nao faz nada e o teste fica limpo e rapido.
     ///
-    /// A interface e minima (4 metodos) de proposito. Nao replicamos toda a API do
+    /// A interface é minima (4 metodos) de proposito. Nao replicamos toda a API do
     /// Serilog: se ficasse igual a ela, seria mais simples usar o Serilog direto e
     /// esta interface perderia a razao de existir.
     ///
@@ -34,7 +34,7 @@ namespace GestaoPedidos.Application.Abstracoes
         /// <summary>
         /// Eventos de seguranca (login, logout, falha de autenticacao, bloqueio).
         /// Separado do Informacao porque em producao esta trilha costuma ir para
-        /// outro destino, com retencao maior, e e a primeira coisa que se olha ao
+        /// outro destino, com retencao maior, e é a primeira coisa que se olha ao
         /// investigar um incidente.
         /// </summary>
         void Seguranca(string mensagem, params object[] parametros);

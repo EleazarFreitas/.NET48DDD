@@ -12,7 +12,7 @@
                 {
                     @Html.AntiForgeryToken()
 
-                    @* O token vem do link enviado por e-mail. Ele e assinado e vale
+                    @* O token vem do link enviado por e-mail. Ele é assinado e vale
                        6 horas - por isso nao precisa de limite de tentativas como o
                        codigo numerico do 2FA. *@
                     @Html.HiddenFor(m => m.Token)

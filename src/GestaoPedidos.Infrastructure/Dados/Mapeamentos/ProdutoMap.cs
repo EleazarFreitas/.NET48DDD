@@ -39,8 +39,8 @@ namespace GestaoPedidos.Infrastructure.Dados.Mapeamentos
             Property(p => p.Descricao).HasMaxLength(1000);
 
             // === DECIMAL PRECISA DE PRECISAO EXPLICITA ===
-            // O padrao do EF6 e decimal(18,2), que por acaso e o que queremos.
-            // Ainda assim declaramos: em dinheiro, "por acaso" nao e aceitavel, e
+            // O padrao do EF6 é decimal(18,2), que por acaso é o que queremos.
+            // Ainda assim declaramos: em dinheiro, "por acaso" nao é aceitavel, e
             // quem ler o mapeamento nao deveria precisar decorar o padrao.
             //
             // O (18,2) significa: ate 18 digitos no total, 2 deles depois da
@@ -60,7 +60,7 @@ namespace GestaoPedidos.Infrastructure.Dados.Mapeamentos
             // === CHAVE ESTRANGEIRA SEM PROPRIEDADE DE NAVEGACAO ===
             //
             // O Produto so tem "CategoriaId" (int), sem uma propriedade
-            // "Categoria". Isso e intencional: agregados diferentes se referenciam
+            // "Categoria". Isso é intencional: agregados diferentes se referenciam
             // por Id (veja o comentario em Domain/Produtos/Produto.cs).
             //
             // LIMITACAO REAL DO EF6: a Fluent API dele so consegue configurar um
@@ -77,7 +77,7 @@ namespace GestaoPedidos.Infrastructure.Dados.Mapeamentos
             // modelo continua correto. Procure por "AddForeignKey" no arquivo
             // Migrations/..._Inicial.cs para ver a declaracao.
             //
-            // A FK e criada SEM cascade: apagar uma categoria nao pode levar junto
+            // A FK é criada SEM cascade: apagar uma categoria nao pode levar junto
             // o catalogo de produtos. O banco RECUSA o delete e o sistema mostra
             // "existem produtos vinculados" (veja CategoriaAppServico.Excluir).
 
@@ -92,7 +92,7 @@ namespace GestaoPedidos.Infrastructure.Dados.Mapeamentos
             // afetadas e o EF lanca DbUpdateConcurrencyException - em vez de
             // sobrescrever silenciosamente o trabalho do outro usuario.
             //
-            // Colocamos isto em Produto porque estoque e o dado mais disputado do
+            // Colocamos isto em Produto porque estoque é o dado mais disputado do
             // sistema: dois pedidos simultaneos podem brigar pelo ultimo item.
             Property(p => p.RowVersion).IsRowVersion();
         }

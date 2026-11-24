@@ -11,7 +11,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyFileVersion("1.0.0.0")]
 
 // Permite que o projeto de testes de unidade enxergue membros "internal".
-// Usamos isso com parcimonia: o objetivo NAO e testar detalhe interno, e sim
+// Usamos isso com parcimonia: o objetivo NAO é testar detalhe interno, e sim
 // permitir que os testes montem cenarios usando construtores internal do
 // dominio (ex.: ItemDoPedido) sem precisar afrouxar a visibilidade para todo
 // o sistema. Repare que ItemDoPedido continua fechado para Web e Application.

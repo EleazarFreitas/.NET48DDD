@@ -8,14 +8,14 @@ namespace GestaoPedidos.Web.Models
     /// <summary>
     /// ViewModel da LISTAGEM de categorias.
     ///
-    /// Categoria e o CRUD mais simples do sistema, e o formulario usa o proprio
+    /// Categoria é o CRUD mais simples do sistema, e o formulario usa o proprio
     /// DTO da Application como model (veja Views/Categorias/Formulario.cshtml).
     /// A listagem, porem, ganha um ViewModel - e vale entender por que a
     /// excecao do formulario nao se estende a ela:
     ///
     ///   - o formulario tem UM campo e nenhum estado alem dele;
     ///   - a listagem tem resultados + filtro + paginacao, e os links de
-    ///     paginacao precisam repetir o filtro. Esse "repetir" e o ValoresDeRota,
+    ///     paginacao precisam repetir o filtro. Esse "repetir" é o ValoresDeRota,
     ///     que precisa de um lugar para morar. Antes morava na View, lendo o
     ///     termo por ViewBag - e era a unica listagem do sistema fora do padrao.
     ///

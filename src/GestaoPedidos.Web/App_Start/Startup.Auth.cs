@@ -18,9 +18,9 @@ namespace GestaoPedidos.Web
     /// <summary>
     /// Configuracao de AUTENTICACAO via OWIN.
     ///
-    /// === O QUE E OWIN? ===
-    /// E uma camada de "middlewares" que processam a requisicao ANTES do MVC.
-    /// Cada app.UseXxx() abaixo e um middleware na fila:
+    /// === O QUE É OWIN? ===
+    /// É uma camada de "middlewares" que processam a requisicao ANTES do MVC.
+    /// Cada app.UseXxx() abaixo é um middleware na fila:
     ///
     ///     Requisicao HTTP
     ///        v
@@ -30,8 +30,8 @@ namespace GestaoPedidos.Web
     ///        v
     ///     MVC / Web API -> Controller
     ///
-    /// Quando o [Authorize] do Controller e avaliado, o usuario JA foi
-    /// identificado por um destes middlewares. E por isso que ASP.NET Identity
+    /// Quando o [Authorize] do Controller é avaliado, o usuario JA foi
+    /// identificado por um destes middlewares. É por isso que ASP.NET Identity
     /// funciona sem que voce escreva codigo de leitura de cookie.
     ///
     /// === DOIS MECANISMOS DE AUTENTICACAO CONVIVENDO ===
@@ -42,13 +42,13 @@ namespace GestaoPedidos.Web
     {
         public void ConfigurarAutenticacao(IAppBuilder app)
         {
-            // Um DbContext e um UserManager por requisicao OWIN. E o equivalente
+            // Um DbContext e um UserManager por requisicao OWIN. É o equivalente
             // ao InstancePerRequest do Autofac, para o mundo do Identity.
             app.CreatePerOwinContext(BancoDeDados.Criar);
             app.CreatePerOwinContext<GerenciadorDeUsuarios>(GerenciadorDeUsuarios.Criar);
             app.CreatePerOwinContext<GerenciadorDeLogin>(GerenciadorDeLogin.Criar);
 
-            // A configuracao e lida UMA vez e passada para os dois middlewares.
+            // A configuracao é lida UMA vez e passada para os dois middlewares.
             // Ler o Web.config duas vezes funcionaria, mas abriria espaco para
             // os dois discordarem no dia em que alguem mudasse so um lado.
             var configuracao = new ConfiguracaoDoWebConfig();
@@ -70,7 +70,7 @@ namespace GestaoPedidos.Web
                 ExpireTimeSpan = TimeSpan.FromHours(8),
 
                 // SlidingExpiration: o prazo reinicia a cada requisicao, entao
-                // quem esta usando o sistema nao e deslogado no meio do trabalho.
+                // quem esta usando o sistema nao é deslogado no meio do trabalho.
                 SlidingExpiration = true,
 
                 CookieHttpOnly = true,   // JavaScript NAO le o cookie -> mitiga XSS
@@ -83,11 +83,11 @@ namespace GestaoPedidos.Web
                 // redirecionamento mal feito) para o cookie de sessao trafegar
                 // em texto puro e poder ser capturado na rede.
                 //
-                // >>> POR QUE ISTO DEPENDE DO AMBIENTE, E NAO E SEMPRE Always? <<<
+                // >>> POR QUE ISTO DEPENDE DO AMBIENTE, E NAO É SEMPRE Always? <<<
                 //
                 // Em desenvolvimento muita gente roda em http://localhost. Com
                 // Always, o navegador simplesmente nao devolveria o cookie e o
-                // login "nao funcionaria" - sem nenhuma mensagem de erro, que e
+                // login "nao funcionaria" - sem nenhuma mensagem de erro, que é
                 // o pior tipo de problema para diagnosticar.
                 //
                 // Entao: desenvolvimento usa SameAsRequest, producao usa Always.
@@ -96,7 +96,7 @@ namespace GestaoPedidos.Web
                 //
                 // Porque a chave <httpCookies requireSSL="true"> de la governa os
                 // cookies emitidos pelo System.Web (sessao) e NAO tem efeito
-                // algum sobre este cookie, que e emitido pelo middleware do OWIN
+                // algum sobre este cookie, que é emitido pelo middleware do OWIN
                 // e obedece somente a propriedade abaixo.
                 //
                 // Confiar no Web.Release.config para isto era um erro real deste
@@ -114,19 +114,19 @@ namespace GestaoPedidos.Web
                     //
                     // Por padrao, quando algo devolve 401, o middleware de cookie
                     // "ajuda" transformando a resposta em um 302 para a tela de
-                    // login. Isso e o certo para o NAVEGADOR e o errado para a API.
+                    // login. Isso é o certo para o NAVEGADOR e o errado para a API.
                     //
                     // O cliente de API (app, integracao, script) pede JSON e recebe
                     // 302 + o HTML da tela de login. O resultado sao bugs bizarros:
                     //   - a biblioteca cliente tenta desserializar HTML como JSON;
-                    //   - o codigo "if (status == 401)" nunca e acionado;
+                    //   - o codigo "if (status == 401)" nunca é acionado;
                     //   - o log mostra 200 no fim, porque o redirect foi seguido.
                     //
                     // A correcao: em /api, nao redirecione - apenas devolva 401 e
                     // deixe o cliente decidir o que fazer (renovar o token, avisar
                     // o usuario, tentar de novo).
                     //
-                    // Este e um dos ajustes mais esquecidos ao adicionar uma API a
+                    // Este é um dos ajustes mais esquecidos ao adicionar uma API a
                     // um projeto MVC que ja existe.
                     OnApplyRedirect = contexto =>
                     {
@@ -141,17 +141,17 @@ namespace GestaoPedidos.Web
 
                     // === REVALIDACAO PERIODICA DA IDENTIDADE ===
                     //
-                    // O cookie e um retrato do momento do login. Se um
+                    // O cookie é um retrato do momento do login. Se um
                     // administrador remover a role de alguem que esta logado, o
                     // cookie antigo continuaria dizendo "sou Admin" ate expirar.
                     //
                     // Esta configuracao faz o Identity reconferir o usuario no
-                    // banco a cada 30 minutos e reemitir as claims. Ela tambem e
+                    // banco a cada 30 minutos e reemitir as claims. Ela tambem é
                     // o que faz "trocar a senha derruba as outras sessoes"
                     // funcionar, atraves do SecurityStamp.
                     //
                     // Por que 30 minutos e nao a cada requisicao? Porque a cada
-                    // requisicao seria uma consulta a mais em TODA pagina. E um
+                    // requisicao seria uma consulta a mais em TODA pagina. É um
                     // equilibrio entre seguranca e custo - e voce deve saber que
                     // existe essa janela.
                     OnValidateIdentity = SecurityStampValidator
@@ -171,7 +171,7 @@ namespace GestaoPedidos.Web
             // Este cookie separado guarda esse estado intermediario. Ele:
             //   - dura apenas 10 minutos;
             //   - NAO da acesso a nada do sistema;
-            //   - serve so para a tela de 2FA saber de quem e o codigo.
+            //   - serve so para a tela de 2FA saber de quem é o codigo.
             //
             // Sem isso, a alternativa seria passar o Id do usuario pela URL ou
             // por um campo escondido - e ai qualquer um trocaria o valor e
@@ -188,7 +188,7 @@ namespace GestaoPedidos.Web
         /// Porque as telas usam cookie. Aceitar JWT nas telas nao traria beneficio
         /// e aumentaria a superficie de ataque. Cada mecanismo no seu lugar.
         ///
-        /// O app.Map abaixo e o que limita o middleware a esse ramo de URLs.
+        /// O app.Map abaixo é o que limita o middleware a esse ramo de URLs.
         /// </summary>
         private static void ConfigurarJwtParaApi(IAppBuilder app, IConfiguracaoDaAplicacao configuracao)
         {
@@ -208,11 +208,11 @@ namespace GestaoPedidos.Web
                     TokenValidationParameters = new TokenValidationParameters
                     {
                         // Todas as validacoes LIGADAS. Desligar qualquer uma
-                        // destas e um erro de seguranca grave:
+                        // destas é um erro de seguranca grave:
                         ValidateIssuer = true,           // quem emitiu fomos nos?
                         ValidIssuer = configuracao.EmissorDeJwt,
 
-                        ValidateAudience = true,         // o token e para esta API?
+                        ValidateAudience = true,         // o token é para esta API?
                         ValidAudience = configuracao.AudienciaDeJwt,
 
                         ValidateIssuerSigningKey = true, // a assinatura confere?

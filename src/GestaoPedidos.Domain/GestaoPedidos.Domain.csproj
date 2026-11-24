@@ -6,13 +6,13 @@
   NAO HA EntityFramework, NAO HA System.Web, NAO HA MVC, NAO HA pacote NuGet
   nenhum - nem existe packages.config neste projeto.
 
-  Isso nao e detalhe de configuracao, e a garantia da arquitetura: se alguem
+  Isso nao é detalhe de configuracao, é a garantia da arquitetura: se alguem
   tentar usar o DbContext dentro de uma entidade, o projeto simplesmente NAO
   COMPILA. A regra deixa de depender de disciplina e passa a ser verificada
   pelo compilador.
 
   Se um dia voce precisar adicionar uma referencia aqui, pare e pergunte:
-  "isso e mesmo regra de negocio, ou e infraestrutura disfarcada?"
+  "isso é mesmo regra de negocio, ou é infraestrutura disfarcada?"
 -->
 <Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />

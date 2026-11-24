@@ -6,18 +6,18 @@ namespace GestaoPedidos.Domain.Clientes
     /// <summary>
     /// AGGREGATE ROOT de Cliente.
     ///
-    /// "Aggregate Root" quer dizer: e por aqui que se entra. Ninguem altera o
+    /// "Aggregate Root" quer dizer: é por aqui que se entra. Ninguem altera o
     /// endereco de um cliente por fora - chama-se cliente.AlterarEndereco(...).
-    /// O agregado e a fronteira onde as regras (invariantes) sao garantidas.
+    /// O agregado é a fronteira onde as regras (invariantes) sao garantidas.
     ///
     /// Repare no desenho da classe:
     ///   - todos os set sao private;
     ///   - nao existe construtor publico para uso do sistema;
-    ///   - a unica forma de criar e Cliente.Criar(...);
-    ///   - a unica forma de mudar e chamando um metodo com nome de negocio.
+    ///   - a unica forma de criar é Cliente.Criar(...);
+    ///   - a unica forma de mudar é chamando um metodo com nome de negocio.
     ///
     /// Por que isso importa? Porque impede o "modelo anemico": aquela entidade que
-    /// e so um saco de propriedades publicas, onde a regra acaba vazando para o
+    /// é so um saco de propriedades publicas, onde a regra acaba vazando para o
     /// Controller. Se as propriedades fossem publicas, alguem escreveria
     /// cliente.Ativo = false; dentro do Controller, e a regra de inativacao (que
     /// pode crescer: avisar por e-mail, bloquear novos pedidos...) ficaria
@@ -27,7 +27,7 @@ namespace GestaoPedidos.Domain.Clientes
     /// Poderiamos ter cliente.Pedidos, mas seria um erro de modelagem: um cliente
     /// com 10 anos de historico carregaria milhares de pedidos na memoria so para
     /// responder "este cliente esta ativo?". Agregados devem ser pequenos.
-    /// Pedido e o seu proprio agregado e referencia o cliente por Id.
+    /// Pedido é o seu proprio agregado e referencia o cliente por Id.
     /// </summary>
     public class Cliente : Entidade
     {
@@ -36,9 +36,9 @@ namespace GestaoPedidos.Domain.Clientes
         public Documento Documento { get; private set; }
 
         /// <summary>
-        /// Telefone e string simples de proposito: nao ha nenhuma regra de negocio
+        /// Telefone é string simples de proposito: nao ha nenhuma regra de negocio
         /// sobre telefone neste sistema. Criar um Value Object aqui custaria uma
-        /// classe + mapeamento + testes e nao protegeria nada. Simplicidade e um
+        /// classe + mapeamento + testes e nao protegeria nada. Simplicidade é um
         /// requisito: so abstraia quando existir um ganho concreto.
         /// </summary>
         public string Telefone { get; private set; }
@@ -54,20 +54,20 @@ namespace GestaoPedidos.Domain.Clientes
         // protected, e nao public, para que ninguem no codigo da aplicacao
         // consiga criar um Cliente vazio pulando a fabrica Criar(). O EF6
         // enxerga construtores nao-publicos; private tambem funcionaria, mas
-        // protected e a convencao que continua valendo se um dia os proxies de
+        // protected é a convencao que continua valendo se um dia os proxies de
         // lazy loading forem ligados (eles herdam da entidade). Neste projeto
         // eles estao DESLIGADOS - veja BancoDeDados.cs.
         protected Cliente() { }
 
         /// <summary>
-        /// Fabrica do agregado. Recebe os Value Objects ja construidos - isto e,
-        /// ja validados. A entidade cuida do que e regra DELA (nome obrigatorio,
+        /// Fabrica do agregado. Recebe os Value Objects ja construidos - isto é,
+        /// ja validados. A entidade cuida do que é regra DELA (nome obrigatorio,
         /// nasce ativo, registra a data de cadastro).
         ///
         /// Por que agoraUtc vem por parametro em vez de DateTime.UtcNow aqui dentro?
         /// Para o dominio nao depender do relogio do sistema operacional, o que
-        /// torna a entidade 100% testavel ("dado que hoje e 01/01/2030..."). Quem
-        /// fornece a hora e a camada de aplicacao, atraves de IRelogio.
+        /// torna a entidade 100% testavel ("dado que hoje é 01/01/2030..."). Quem
+        /// fornece a hora é a camada de aplicacao, atraves de IRelogio.
         /// </summary>
         public static Cliente Criar(string nome, Email email, Documento documento,
                                     string telefone, Endereco endereco, DateTime agoraUtc)
@@ -92,8 +92,8 @@ namespace GestaoPedidos.Domain.Clientes
 
         /// <summary>
         /// Note que o Documento NAO entra aqui: CPF/CNPJ nao se "corrige" em
-        /// producao sem um processo proprio (e a identidade fiscal do cliente e ja
-        /// aparece em pedidos emitidos). Deixar de fora e uma decisao de negocio
+        /// producao sem um processo proprio (é a identidade fiscal do cliente e ja
+        /// aparece em pedidos emitidos). Deixar de fora é uma decisao de negocio
         /// explicita, nao esquecimento.
         /// </summary>
         public void AlterarDadosCadastrais(string nome, Email email, string telefone)
@@ -110,15 +110,15 @@ namespace GestaoPedidos.Domain.Clientes
         {
             if (novoEndereco == null) throw new ExcecaoDeDominio("Endereco e obrigatorio.");
 
-            // Substituicao, nao edicao: e exatamente assim que se trabalha com
-            // Value Object, porque ele e imutavel.
+            // Substituicao, nao edicao: é exatamente assim que se trabalha com
+            // Value Object, porque ele é imutavel.
             Endereco = novoEndereco;
         }
 
         public void Inativar()
         {
-            // Idempotente de proposito: inativar duas vezes nao e erro do usuario,
-            // e so um clique duplo. Lancar excecao aqui geraria uma tela de erro
+            // Idempotente de proposito: inativar duas vezes nao é erro do usuario,
+            // é so um clique duplo. Lancar excecao aqui geraria uma tela de erro
             // para um caso que ja esta no estado desejado.
             Ativo = false;
         }
@@ -129,10 +129,10 @@ namespace GestaoPedidos.Domain.Clientes
         }
 
         /// <summary>
-        /// Regra consultada quando um pedido e finalizado: "cliente inativo nao compra".
+        /// Regra consultada quando um pedido é finalizado: "cliente inativo nao compra".
         ///
         /// Por que este metodo vive AQUI e nao no PedidoService?
-        /// Porque a pergunta e sobre o cliente. Se amanha a regra virar
+        /// Porque a pergunta é sobre o cliente. Se amanha a regra virar
         /// "inativo OU inadimplente nao compra", so este arquivo muda.
         /// </summary>
         public bool PodeComprar()

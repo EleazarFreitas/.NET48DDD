@@ -6,18 +6,18 @@
     Aplicadas automaticamente em qualquer input com data-mascara="...".
     Veja o uso em Views/Clientes/Formulario.cshtml.
 
-    === A MASCARA E APENAS VISUAL. NADA MAIS. ===
+    === A MASCARA É APENAS VISUAL. NADA MAIS. ===
 
     Ela ajuda a digitar, e so. O valor enviado pode chegar com ou sem pontuacao,
-    e isso nao e problema: o Value Object Documento remove tudo que nao for
+    e isso nao é problema: o Value Object Documento remove tudo que nao for
     digito antes de validar os digitos verificadores.
 
-    Por que insistimos nisso? Porque e comum ver sistemas que CONFIAM na
+    Por que insistimos nisso? Porque é comum ver sistemas que CONFIAM na
     mascara para garantir o formato. Basta desativar o JavaScript, usar o
     celular com um teclado diferente ou enviar a requisicao por outra
     ferramenta, e o dado chega em qualquer formato.
 
-    >>> Regra: mascara e conveniencia. Validacao e no servidor. Sempre.
+    >>> Regra: mascara é conveniencia. Validacao é no servidor. Sempre.
 
     === POR QUE NAO USAR UMA BIBLIOTECA DE MASCARA? ===
     Porque sao 60 linhas de codigo para tres formatos. Adicionar uma dependencia
@@ -34,7 +34,7 @@
     }
 
     // CPF: 000.000.000-00   |   CNPJ: 00.000.000/0000-00
-    // O formato e escolhido pela QUANTIDADE de digitos, porque o mesmo campo
+    // O formato é escolhido pela QUANTIDADE de digitos, porque o mesmo campo
     // aceita pessoa fisica e juridica.
     function formatarDocumento(valor) {
         var digitos = apenasDigitos(valor).substring(0, 14);

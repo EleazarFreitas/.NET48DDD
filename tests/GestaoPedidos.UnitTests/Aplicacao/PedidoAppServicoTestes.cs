@@ -24,7 +24,7 @@ namespace GestaoPedidos.UnitTests.Aplicacao
     /// REGRAS DE DOMINIO e ja estao em Dominio/PedidoTestes.cs, onde rodam sem um
     /// unico duble.
     ///
-    /// Repetir regra de dominio no teste de Application e o vicio mais comum
+    /// Repetir regra de dominio no teste de Application é o vicio mais comum
     /// nesta camada: dobra o custo de mudar a regra e nao aumenta a protecao em
     /// nada. Se voce se pegar montando 4 dubles para testar um calculo, pare -
     /// aquele teste pertence ao dominio.
@@ -80,7 +80,7 @@ namespace GestaoPedidos.UnitTests.Aplicacao
         // =====================================================================
         // REPOSICAO DE ESTOQUE NO CANCELAMENTO
         //
-        // A DECISAO e do dominio (Pedido.CancelamentoDeveReporEstoque). O que
+        // A DECISAO é do dominio (Pedido.CancelamentoDeveReporEstoque). O que
         // estes dois testes verificam e se a Application OBEDECE essa decisao,
         // em vez de tomar a propria.
         // =====================================================================
@@ -146,12 +146,12 @@ namespace GestaoPedidos.UnitTests.Aplicacao
         // =====================================================================
 
         /// <summary>
-        /// DbUpdateConcurrencyException e detalhe do EF6. Se ela vazasse ate a
+        /// DbUpdateConcurrencyException é detalhe do EF6. Se ela vazasse ate a
         /// tela, o usuario veria lixo tecnico e nao saberia o que fazer.
-        /// Traduzir isso e responsabilidade da Application - e por isso da para
+        /// Traduzir isso é responsabilidade da Application - e por isso da para
         /// testar sem banco nenhum.
         ///
-        /// AQUI USAMOS Moq, E NAO UM DUBLE A MAO. E o criterio descrito em
+        /// AQUI USAMOS Moq, E NAO UM DUBLE A MAO. É o criterio descrito em
         /// Dubles/Dubles.cs: duble a mao para dependencia com estado reusada em
         /// muitos testes; Moq para simular UMA falha pontual como esta. Escrever
         /// uma UnidadeDeTrabalhoQueFalha so para um teste seria pior.
@@ -187,9 +187,9 @@ namespace GestaoPedidos.UnitTests.Aplicacao
         // =====================================================================
 
         /// <summary>
-        /// Auditoria e decisao da Application, nao do dominio - a entidade Pedido
+        /// Auditoria é decisao da Application, nao do dominio - a entidade Pedido
         /// nao sabe que existe trilha de auditoria. Perder o rastro de um
-        /// pagamento e problema de compliance, entao isso e testado.
+        /// pagamento é problema de compliance, entao isso é testado.
         /// </summary>
         [TestMethod]
         public void Confirmar_pagamento_registra_auditoria_do_tipo_Pagamento()
@@ -213,8 +213,8 @@ namespace GestaoPedidos.UnitTests.Aplicacao
         /// A listagem mostra o nome do cliente em cada linha. A versao ingenua
         /// chama ObterPorId dentro do laco: 100 pedidos = 100 SELECTs.
         ///
-        /// Este teste falha se alguem reintroduzir esse padrao. E raro testar
-        /// numero de consultas, mas aqui vale: o resultado na TELA e identico nos
+        /// Este teste falha se alguem reintroduzir esse padrao. É raro testar
+        /// numero de consultas, mas aqui vale: o resultado na TELA é identico nos
         /// dois casos, entao nenhum outro teste pegaria a regressao - so o
         /// cronometro em producao pegaria.
         /// </summary>
@@ -281,7 +281,7 @@ namespace GestaoPedidos.UnitTests.Aplicacao
         // =====================================================================
         // ENDERECO DE ENTREGA
         //
-        // O endereco do pedido e uma COPIA do endereco do cliente, tirada no
+        // O endereco do pedido é uma COPIA do endereco do cliente, tirada no
         // momento da venda. Estes testes cobrem as duas metades dessa decisao:
         // a copia acontece, e ela pode ser corrigida ate o pedido sair.
         // =====================================================================
@@ -334,7 +334,7 @@ namespace GestaoPedidos.UnitTests.Aplicacao
 
         /// <summary>
         /// Depois de ENVIADO, nao adianta mais: a mercadoria ja saiu. A decisao
-        /// e do agregado (Pedido.AlterarEnderecoDeEntrega) - este teste so
+        /// é do agregado (Pedido.AlterarEnderecoDeEntrega) - este teste so
         /// confirma que o caso de uso nao arruma um jeito de contorna-la.
         /// </summary>
         [TestMethod]
@@ -350,7 +350,7 @@ namespace GestaoPedidos.UnitTests.Aplicacao
         }
 
         /// <summary>
-        /// Mudar para onde a mercadoria vai e exatamente o tipo de alteracao que
+        /// Mudar para onde a mercadoria vai é exatamente o tipo de alteracao que
         /// se investiga depois ("o pedido foi entregue no endereco errado - quem
         /// mudou?"). Por isso a trilha precisa guardar os DOIS enderecos, e nao
         /// so a data.
@@ -375,7 +375,7 @@ namespace GestaoPedidos.UnitTests.Aplicacao
         // =====================================================================
 
         /// <summary>
-        /// A numeracao NAO pode se repetir, e ela e sequencial dentro do ano.
+        /// A numeracao NAO pode se repetir, e ela é sequencial dentro do ano.
         ///
         /// Este teste roda contra o duble em memoria, entao ele prova a
         /// SEQUENCIA - nao a protecao contra concorrencia. A protecao de

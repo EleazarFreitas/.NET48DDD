@@ -48,16 +48,16 @@ namespace GestaoPedidos.Application.Categorias
     /// <summary>
     /// Caso de uso de Categoria.
     ///
-    /// ESTA CLASSE E PROPOSITALMENTE MAIS MAGRA QUE A DE CLIENTE. Compare as duas:
+    /// ESTA CLASSE É PROPOSITALMENTE MAIS MAGRA QUE A DE CLIENTE. Compare as duas:
     /// aqui nao ha Value Objects, nao ha transacao explicita, os metodos tem 5
-    /// linhas. E nao e porque ficou "mal feita" - e porque o problema e menor.
+    /// linhas. E nao é porque ficou "mal feita" - é porque o problema é menor.
     ///
-    /// A licao: o padrao arquitetural e o MESMO (Controller -> Servico -> Dominio
+    /// A licao: o padrao arquitetural é o MESMO (Controller -> Servico -> Dominio
     /// -> Repositorio), mas a QUANTIDADE de codigo acompanha a complexidade do
     /// negocio. Aplicar a cerimonia completa de Cliente em Categoria seria copiar
-    /// a forma sem a necessidade. Consistencia e no desenho; volume e no problema.
+    /// a forma sem a necessidade. Consistencia é no desenho; volume é no problema.
     ///
-    /// Esta e a classe de referencia do CRUD mais simples do sistema - comece por
+    /// Esta é a classe de referencia do CRUD mais simples do sistema - comece por
     /// ela ao criar um caso de uso novo (docs/docs.md, secoes 10 e 25).
     /// </summary>
     public class CategoriaAppServico : ICategoriaAppServico
@@ -109,9 +109,9 @@ namespace GestaoPedidos.Application.Categorias
 
             // A auditoria vem DEPOIS do primeiro Salvar porque precisa do Id.
             // Aqui nao usamos transacao explicita: perder a linha de auditoria de
-            // uma categoria e um risco aceitavel, enquanto no Cliente (dado
-            // cadastral sensivel) nao e. Decisao consciente, nao descuido -
-            // e o tipo de trade-off que voce deve saber justificar em revisao.
+            // uma categoria é um risco aceitavel, enquanto no Cliente (dado
+            // cadastral sensivel) nao é. Decisao consciente, nao descuido -
+            // é o tipo de trade-off que voce deve saber justificar em revisao.
             _auditoria.Registrar(AcaoAuditada.Criacao, "Categoria", categoria.Id.ToString(),
                 string.Format("Categoria '{0}' criada.", categoria.Nome));
             _unidadeDeTrabalho.Salvar();
@@ -159,14 +159,14 @@ namespace GestaoPedidos.Application.Categorias
         }
 
         /// <summary>
-        /// Exclusao FISICA - e o unico lugar do sistema onde ela existe.
+        /// Exclusao FISICA - é o unico lugar do sistema onde ela existe.
         ///
         /// Por que aqui pode e em Cliente nao?
         /// Porque categoria sem produto nao deixa historico para tras: nao aparece
         /// em nenhum pedido antigo. Ja o cliente aparece.
         ///
         /// A verificacao abaixo produz a mensagem amigavel. A garantia de verdade
-        /// e a FOREIGN KEY de Produto -> Categoria: mesmo que este if falhasse, o
+        /// é a FOREIGN KEY de Produto -> Categoria: mesmo que este if falhasse, o
         /// SQL Server recusaria o DELETE. Sempre tenha as duas camadas.
         /// </summary>
         public void Excluir(int id)

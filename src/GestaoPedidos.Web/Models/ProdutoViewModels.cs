@@ -85,9 +85,9 @@ namespace GestaoPedidos.Web.Models
 
         [Required(ErrorMessage = "Informe o preco.")]
         // Range com valor minimo acima de zero: a regra "preco > 0" tambem existe
-        // no dominio (Produto.ValidarPreco). Aqui e para o usuario ver o erro no
-        // campo, sem ida ao servidor. Validacao em duas camadas nao e duplicacao
-        // ruim: uma e experiencia, a outra e garantia.
+        // no dominio (Produto.ValidarPreco). Aqui é para o usuario ver o erro no
+        // campo, sem ida ao servidor. Validacao em duas camadas nao é duplicacao
+        // ruim: uma é experiencia, a outra é garantia.
         [Range(0.01, 9999999, ErrorMessage = "O preco deve ser maior que zero.")]
         [Display(Name = "Preco")]
         public decimal Preco { get; set; }

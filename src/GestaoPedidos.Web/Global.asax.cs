@@ -68,7 +68,7 @@ namespace GestaoPedidos.Web
                 // ================================================================
                 //
                 // MigrateDatabaseToLatestVersion aplica as migrations pendentes na
-                // primeira vez que o banco e acessado. Em desenvolvimento isso e
+                // primeira vez que o banco é acessado. Em desenvolvimento isso é
                 // otimo: voce clona o repositorio, aperta F5 e o banco se monta
                 // sozinho, ja com os dados de exemplo.
                 //
@@ -79,7 +79,7 @@ namespace GestaoPedidos.Web
                 //     mesmo tempo e o banco pode ficar em estado inconsistente;
                 //   - nao ha como voltar atras se algo der errado.
                 //
-                // EM PRODUCAO, O CAMINHO CORRETO E:
+                // EM PRODUCAO, O CAMINHO CORRETO É:
                 //     Update-Database -Script
                 // gerar o SQL, revisar (procurando DropColumn/DropTable) e aplicar
                 // em janela controlada, com backup feito antes.
@@ -91,7 +91,7 @@ namespace GestaoPedidos.Web
             else
             {
                 // Em producao o EF NAO mexe no banco. Se o schema estiver
-                // desatualizado, a aplicacao falha ao consultar - e falhar e
+                // desatualizado, a aplicacao falha ao consultar - e falhar é
                 // melhor que alterar o banco de producao sem autorizacao.
                 Database.SetInitializer<BancoDeDados>(null);
             }
@@ -121,12 +121,12 @@ namespace GestaoPedidos.Web
             }
             catch (Exception)
             {
-                // Se o proprio log falhar, nao ha o que fazer - e engolir aqui e
+                // Se o proprio log falhar, nao ha o que fazer - e engolir aqui é
                 // a escolha certa. Deixar essa excecao subir substituiria o erro
-                // ORIGINAL (que e o que interessa) por um erro de logging,
+                // ORIGINAL (que é o que interessa) por um erro de logging,
                 // escondendo a causa real do problema.
                 //
-                // Este e o UNICO catch vazio aceitavel do projeto, e ele so e
+                // Este é o UNICO catch vazio aceitavel do projeto, e ele so é
                 // aceitavel porque estamos dentro do proprio tratador de erros.
             }
         }

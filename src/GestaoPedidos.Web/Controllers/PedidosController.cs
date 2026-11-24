@@ -20,7 +20,7 @@ namespace GestaoPedidos.Web.Controllers
     /// tem poucas linhas e apenas delega. Toda a regra (o que pode em cada
     /// status, estoque, transacao, concorrencia) esta no dominio e no
     /// PedidoAppServico. Compare este arquivo com PedidoAppServico.cs e veja a
-    /// diferenca de densidade - e proposital.
+    /// diferenca de densidade - é proposital.
     /// </summary>
     [Authorize]
     public class PedidosController : Controller
@@ -37,7 +37,7 @@ namespace GestaoPedidos.Web.Controllers
         ///
         /// Vale reparar no sinal: uma dependencia que existe so para preencher
         /// um controle de tela costuma indicar que a tela esta resolvendo do
-        /// jeito errado. A lista de parametros do construtor e um termometro
+        /// jeito errado. A lista de parametros do construtor é um termometro
         /// barato de acoplamento - use-o.
         /// </summary>
         public PedidosController(IPedidoAppServico pedidos, IProdutoAppServico produtos)
@@ -68,7 +68,7 @@ namespace GestaoPedidos.Web.Controllers
                 TermoDeBusca = termoDeBusca,
                 ClienteId = clienteId,
 
-                // O status vem como int da query string. O cast para o enum e
+                // O status vem como int da query string. O cast para o enum é
                 // seguro: um valor invalido simplesmente nao encontra pedidos.
                 Status = status.HasValue ? (StatusDoPedido?)status.Value : null,
                 DataInicial = dataInicial,
@@ -131,7 +131,7 @@ namespace GestaoPedidos.Web.Controllers
         /// POST /Pedidos/Novo
         ///
         /// Repare que nao existe mais nenhum CarregarClientes() aqui. O cliente
-        /// e escolhido por um campo de autocomplete que busca sob demanda
+        /// é escolhido por um campo de autocomplete que busca sob demanda
         /// (Scripts/app/pedidos.js -> GET /Clientes/Buscar), entao nao ha lista
         /// para reconstruir quando a validacao falha - que era, ate aqui, um dos
         /// esquecimentos mais faceis de cometer em formulario MVC.
@@ -237,7 +237,7 @@ namespace GestaoPedidos.Web.Controllers
         ///
         /// === POR QUE UMA TELA PROPRIA, E NAO UM MODAL COMO O CANCELAMENTO? ===
         /// Porque sao sete campos com validacao, e nao um campo de texto livre.
-        /// Modal e otimo para uma pergunta; formulario com validacao dentro de
+        /// Modal é otimo para uma pergunta; formulario com validacao dentro de
         /// modal vira um lugar onde as mensagens de erro se perdem atras do
         /// overlay. A regra pratica: se o erro precisa ser lido com calma, ele
         /// merece uma pagina.
@@ -250,7 +250,7 @@ namespace GestaoPedidos.Web.Controllers
 
             // O formulario nasce VAZIO de proposito, e nao preenchido com o
             // endereco atual. Quem chega aqui quer trocar o endereco - e um
-            // endereco novo digitado por cima de outro e a receita para o
+            // endereco novo digitado por cima de outro é a receita para o
             // "editei a rua e esqueci de trocar a cidade".
             //
             // O endereco atual aparece na tela como texto, para conferencia.
@@ -267,7 +267,7 @@ namespace GestaoPedidos.Web.Controllers
             if (!ModelState.IsValid)
             {
                 // Id e numero vem da ROTA, nunca do formulario - campo escondido
-                // e controlado por quem envia a requisicao. O mesmo cuidado de
+                // é controlado por quem envia a requisicao. O mesmo cuidado de
                 // ClientesController.Editar.
                 modelo.PedidoId = id;
 

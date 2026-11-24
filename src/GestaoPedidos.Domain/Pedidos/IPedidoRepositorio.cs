@@ -15,10 +15,10 @@ namespace GestaoPedidos.Domain.Pedidos
         /// Carrega o pedido COM itens e pagamento (Include no EF6).
         ///
         /// Por que dois metodos em vez de um so que sempre traz tudo?
-        /// Porque "sempre trazer tudo" e como nascem as telas lentas. E porque a
+        /// Porque "sempre trazer tudo" é como nascem as telas lentas. E porque a
         /// alternativa comum - lazy loading - esconde SELECTs dentro de um foreach
         /// e produz o problema N+1 sem ninguem perceber. Aqui a escolha de carregar
-        /// ou nao e EXPLICITA e visivel no nome do metodo.
+        /// ou nao é EXPLICITA e visivel no nome do metodo.
         /// Neste projeto o lazy loading esta DESLIGADO (veja BancoDeDados.cs).
         /// </summary>
         Pedido ObterCompletoPorId(int id);
@@ -42,8 +42,8 @@ namespace GestaoPedidos.Domain.Pedidos
         string GerarProximoNumero(int ano);
 
         /// <summary>
-        /// Nao existe Remover(pedido) neste contrato, e isso e proposital: um
-        /// pedido e um documento historico (e fiscal). Ele e CANCELADO - o que
+        /// Nao existe Remover(pedido) neste contrato, e isso é proposital: um
+        /// pedido é um documento historico (e fiscal). Ele é CANCELADO - o que
         /// preserva numero, itens, valores e motivo - nunca apagado.
         /// Veja Pedido.Cancelar.
         /// </summary>

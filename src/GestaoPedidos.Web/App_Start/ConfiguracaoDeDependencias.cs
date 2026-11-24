@@ -37,27 +37,27 @@ namespace GestaoPedidos.Web
     /// COMPOSITION ROOT - O PONTO DE COMPOSICAO DA APLICACAO
     /// ============================================================================
     ///
-    /// Este e o UNICO lugar do sistema que sabe qual classe concreta atende cada
+    /// Este é o UNICO lugar do sistema que sabe qual classe concreta atende cada
     /// interface. Nenhum Controller, nenhum servico e nenhum repositorio precisa
     /// saber disso - eles apenas pedem a interface no construtor.
     ///
-    /// === POR QUE ISSO E IMPORTANTE? ===
+    /// === POR QUE ISSO É IMPORTANTE? ===
     /// Quando alguem pergunta "quem implementa IEnviadorDeEmail?", a resposta esta
     /// em UM arquivo. Sem container, essa decisao estaria espalhada em dezenas de
     /// "new EnviadorDeEmailSmtp()" e trocar de implementacao exigiria caçar todos.
     ///
-    /// === COMO A CADEIA E MONTADA ===
+    /// === COMO A CADEIA É MONTADA ===
     /// Quando o MVC precisa criar um ClientesController, o Autofac:
     ///   1. ve que ele pede IClienteAppServico   -> cria ClienteAppServico
     ///   2. ClienteAppServico pede IClienteRepositorio -> cria ClienteRepositorio
     ///   3. ClienteRepositorio pede BancoDeDados -> cria (ou reusa) o DbContext
     ///   4. entrega tudo montado.
     ///
-    /// Voce nunca escreve esse encadeamento. Ele e deduzido dos construtores.
+    /// Voce nunca escreve esse encadeamento. Ele é deduzido dos construtores.
     ///
     /// === TEMPO DE VIDA (LIFETIME) - A PARTE QUE MAIS GERA BUG ===
     ///
-    ///   InstancePerRequest  : um objeto por requisicao HTTP. E o que usamos para
+    ///   InstancePerRequest  : um objeto por requisicao HTTP. É o que usamos para
     ///                         o DbContext e tudo que depende dele.
     ///   SingleInstance      : um so para a aplicacao inteira. So para coisas SEM
     ///                         ESTADO e THREAD-SAFE (config, log, relogio).
@@ -66,7 +66,7 @@ namespace GestaoPedidos.Web
     /// ERRO CLASSICO: registrar o DbContext como SingleInstance. A aplicacao
     /// funciona nos testes com um usuario e, em producao, duas requisicoes
     /// simultaneas corrompem o change tracker, geram erros aleatorios e a memoria
-    /// cresce sem parar (o cache do contexto nunca e liberado).
+    /// cresce sem parar (o cache do contexto nunca é liberado).
     ///
     /// ERRO INVERSO: registrar o DbContext como InstancePerDependency. Ai cada
     /// repositorio ganha o SEU contexto, e o "tudo ou nada" do caso de uso
@@ -116,14 +116,14 @@ namespace GestaoPedidos.Web
             // abrem normalmente, mas TODA tela que audita alguma coisa quebra.
             //
             // O modulo entrega esses tipos SEMPRE ligados a requisicao em
-            // andamento (HttpContext.Current), e nao um objeto fixo. E o que
+            // andamento (HttpContext.Current), e nao um objeto fixo. É o que
             // permite injetar o contexto pelo construtor - e, com isso, testar a
             // classe passando um dublê.
             // ================================================================
             construtor.RegisterModule<AutofacWebTypesModule>();
 
             // Registra todos os Controllers de MVC e de Web API automaticamente.
-            // Este e um dos poucos usos de "magia" (varredura por reflexao) que
+            // Este é um dos poucos usos de "magia" (varredura por reflexao) que
             // aceitamos: a alternativa seria listar 15 controllers a mao e
             // esquecer de registrar o proximo que alguem criar.
             construtor.RegisterControllers(assembly);
@@ -135,7 +135,7 @@ namespace GestaoPedidos.Web
 
         private static void RegistrarConfiguracaoELog(ContainerBuilder construtor)
         {
-            // SingleInstance: a configuracao e lida uma vez, e imutavel e
+            // SingleInstance: a configuracao é lida uma vez, é imutavel e
             // thread-safe. Reler o Web.config a cada requisicao seria desperdicio.
             var configuracao = new ConfiguracaoDoWebConfig();
             construtor.RegisterInstance(configuracao).As<IConfiguracaoDaAplicacao>().SingleInstance();
@@ -207,7 +207,7 @@ namespace GestaoPedidos.Web
             }
             else
             {
-                // A pasta e resolvida AQUI, e nao dentro da classe: assim a
+                // A pasta é resolvida AQUI, e nao dentro da classe: assim a
                 // Infrastructure nao precisa conhecer HostingEnvironment (ou seja,
                 // nao depende de estar rodando dentro do IIS) e continua testavel.
                 var pastaDeEmails = HostingEnvironment.MapPath("~/App_Data/Emails");

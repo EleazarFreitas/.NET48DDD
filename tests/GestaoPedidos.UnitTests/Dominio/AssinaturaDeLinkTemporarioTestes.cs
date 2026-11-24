@@ -10,19 +10,19 @@ namespace GestaoPedidos.UnitTests.Dominio
     /// TESTES DO LINK ASSINADO E TEMPORARIO
     /// ============================================================================
     ///
-    /// Este e um mecanismo de SEGURANCA, e teste de seguranca tem uma diferenca
+    /// Este é um mecanismo de SEGURANCA, e teste de seguranca tem uma diferenca
     /// importante em relacao a teste de funcionalidade:
     ///
-    ///   Em uma funcionalidade, o caso feliz e o principal e os erros sao
-    ///   variacoes. Em uma protecao, e o contrario: o caso feliz e uma linha, e
+    ///   Em uma funcionalidade, o caso feliz é o principal e os erros sao
+    ///   variacoes. Em uma protecao, é o contrario: o caso feliz é uma linha, e
     ///   o que realmente precisa de cobertura sao as TENTATIVAS DE BURLAR.
     ///
     /// Por isso ha um teste de "link valido funciona" e sete de ataque. Cada um
     /// corresponde a algo que alguem tentaria de verdade.
     ///
     /// Repare tambem que nao ha banco, arquivo, HTTP nem mock: entram strings,
-    /// sai um booleano. E o que torna possivel testar uma protecao de forma
-    /// exaustiva e instantanea - e uma boa razao para manter logica de seguranca
+    /// sai um booleano. É o que torna possivel testar uma protecao de forma
+    /// exaustiva e instantanea - é uma boa razao para manter logica de seguranca
     /// em funcoes puras sempre que der.
     /// </summary>
     [TestClass]
@@ -68,7 +68,7 @@ namespace GestaoPedidos.UnitTests.Dominio
         /// ATAQUE 1 - "peguei um link de imagem valido; vou trocar o nome do
         /// arquivo e ver o que mais tem nessa pasta".
         ///
-        /// E a razao de ser do mecanismo. Se este teste falhar, a assinatura
+        /// É a razao de ser do mecanismo. Se este teste falhar, a assinatura
         /// autoriza a PASTA e nao o ARQUIVO - o que equivale a nao ter protecao.
         /// </summary>
         [TestMethod]
@@ -112,9 +112,9 @@ namespace GestaoPedidos.UnitTests.Dominio
         }
 
         /// <summary>
-        /// ATAQUE 4 - o link e autentico, mas venceu. Guardar um link antigo
-        /// nao pode dar acesso permanente: a validade e a UNICA coisa que limita
-        /// o estrago de um link que vazou, porque assinatura nao e revogavel.
+        /// ATAQUE 4 - o link é autentico, mas venceu. Guardar um link antigo
+        /// nao pode dar acesso permanente: a validade é a UNICA coisa que limita
+        /// o estrago de um link que vazou, porque assinatura nao é revogavel.
         /// </summary>
         [TestMethod]
         public void Link_autentico_porem_expirado_e_recusado()
@@ -143,8 +143,8 @@ namespace GestaoPedidos.UnitTests.Dominio
         /// ATAQUE 6 - simplesmente OMITIR os parametros, na esperanca de que
         /// "nulo" seja tratado como "nao precisa conferir".
         ///
-        /// Esse tipo de falha e real e recorrente: a famosa vulnerabilidade de
-        /// JWT com "alg: none" e exatamente isso - um verificador que aceita a
+        /// Esse tipo de falha é real e recorrente: a famosa vulnerabilidade de
+        /// JWT com "alg: none" é exatamente isso - um verificador que aceita a
         /// ausencia de prova como prova.
         /// </summary>
         [TestMethod]
@@ -164,7 +164,7 @@ namespace GestaoPedidos.UnitTests.Dominio
         /// ATAQUE 7 - quem tem OUTRA chave (por exemplo, alguem que capturou a
         /// chave de JWT mas nao a de links) nao consegue forjar nada aqui.
         ///
-        /// E este teste que justifica, na pratica, a decisao de manter tres
+        /// É este teste que justifica, na pratica, a decisao de manter tres
         /// chaves separadas no Web.config em vez de uma so.
         /// </summary>
         [TestMethod]
@@ -188,7 +188,7 @@ namespace GestaoPedidos.UnitTests.Dominio
         /// mesma carga util ("produtosa.jpg") e, portanto, assinaturas iguais -
         /// o que permitiria usar um link de uma pasta em outra.
         ///
-        /// E um erro sutil, facil de introduzir numa "simplificacao" futura, e
+        /// É um erro sutil, facil de introduzir numa "simplificacao" futura, e
         /// invisivel em qualquer outro teste. Por isso ele tem um teste so dele.
         /// </summary>
         [TestMethod]
@@ -219,11 +219,11 @@ namespace GestaoPedidos.UnitTests.Dominio
         /// <summary>
         /// A mesma entrada sempre produz a mesma assinatura.
         ///
-        /// Parece trivial, mas e o que permite ao servidor NAO GUARDAR NADA: ele
+        /// Parece trivial, mas é o que permite ao servidor NAO GUARDAR NADA: ele
         /// recalcula a resposta em vez de consultar uma tabela de links
         /// emitidos. Se alguem introduzir um valor aleatorio (um "sal" por
         /// chamada, por exemplo), nada mais valida - e o sintoma seria "os links
-        /// funcionam as vezes", que e horrivel de diagnosticar.
+        /// funcionam as vezes", que é horrivel de diagnosticar.
         /// </summary>
         [TestMethod]
         public void Assinatura_e_deterministica()

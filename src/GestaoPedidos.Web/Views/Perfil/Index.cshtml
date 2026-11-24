@@ -17,7 +17,7 @@
                 <div class="card-body">
                     <div class="mb-3">
                         @Html.LabelFor(m => m.Email, new { @class = "form-label" })
-                        @* readonly: o e-mail e o login e tambem o destino dos codigos
+                        @* readonly: o e-mail é o login e tambem o destino dos codigos
                            2FA. Troca-lo exigiria reconfirmar o novo endereco - um
                            fluxo proprio que esta fora do escopo deste projeto. *@
                         <input type="email" class="form-control" value="@Model.Email" readonly />

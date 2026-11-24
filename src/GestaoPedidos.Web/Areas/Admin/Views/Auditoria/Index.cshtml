@@ -21,7 +21,7 @@
     ViewBag.TotalDeItens = Model.TotalDeItens;
 
     // Os parametros vem PRONTOS do ViewModel (ValoresDeRota): mesmo padrao
-    // das outras listagens. As datas saem em yyyy-MM-dd, que e o que o
+    // das outras listagens. As datas saem em yyyy-MM-dd, que é o que o
     // input type="date" envia - antes o DateTime ia cru para a query string,
     // na cultura do servidor, e a pagina 2 podia nao entender a pagina 1.
     ViewBag.ParametrosDeFiltro = Model.ValoresDeRota();

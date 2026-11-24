@@ -15,18 +15,18 @@ namespace GestaoPedidos.IntegrationTests
     /// NUMERACAO DE PEDIDO - o teste que SO existe contra o banco
     /// ============================================================================
     ///
-    /// A numeracao (PED-2026-000001) e gerada por um SELECT com os hints
+    /// A numeracao (PED-2026-000001) é gerada por um SELECT com os hints
     /// UPDLOCK e HOLDLOCK, dentro de uma transacao. Veja o comentario longo em
     /// PedidoRepositorio.GerarProximoNumero antes de ler estes testes.
     ///
     /// >>> POR QUE ISTO NAO PODE SER TESTADO COM DUBLE? <<<
     ///
-    /// Porque nao ha nada em C# para testar. O bloqueio de faixa e um
+    /// Porque nao ha nada em C# para testar. O bloqueio de faixa é um
     /// comportamento DO SQL SERVER: ele nao existe em um List&lt;Pedido&gt; em
     /// memoria, e um duble que "simulasse" o bloqueio estaria testando a minha
     /// imitacao do SQL Server, e nao o SQL Server.
     ///
-    /// E o exemplo mais claro do projeto sobre o limite do teste de unidade: o
+    /// É o exemplo mais claro do projeto sobre o limite do teste de unidade: o
     /// duble prova que a sequencia avanca; so o banco prova que ela nao se
     /// repete quando duas requisicoes chegam juntas.
     ///
@@ -37,9 +37,9 @@ namespace GestaoPedidos.IntegrationTests
     /// cabe nesta suite:
     ///
     ///   A classe base envolve cada teste em um TransactionScope que faz
-    ///   rollback no fim (e o que mantem os testes isolados). Duas conexoes
+    ///   rollback no fim (é o que mantem os testes isolados). Duas conexoes
     ///   concorrentes dentro desse escopo travariam uma na outra para sempre: a
-    ///   segunda esperaria um bloqueio que so e liberado no commit da primeira,
+    ///   segunda esperaria um bloqueio que so é liberado no commit da primeira,
     ///   e esse commit nunca acontece. O teste nao falharia - ele PENDURARIA a
     ///   suite ate o timeout.
     ///
@@ -72,7 +72,7 @@ namespace GestaoPedidos.IntegrationTests
         /// O teste NAO fixa o valor inicial ("tem que ser 000001") de proposito:
         /// o banco de testes ja tem pedidos da carga inicial, e um teste que
         /// depende do estado previo do banco falha na segunda execucao. O que
-        /// importa e a RELACAO entre um numero e o proximo.
+        /// importa é a RELACAO entre um numero e o proximo.
         /// </summary>
         [TestMethod]
         public void Numero_segue_o_formato_e_avanca_de_um_em_um()
@@ -95,7 +95,7 @@ namespace GestaoPedidos.IntegrationTests
         }
 
         /// <summary>
-        /// A numeracao e POR ANO: virar o ano recomeca a contagem.
+        /// A numeracao é POR ANO: virar o ano recomeca a contagem.
         ///
         /// Usamos um ano no futuro para o teste nao depender de quantos pedidos
         /// existem no ano corrente.
@@ -111,7 +111,7 @@ namespace GestaoPedidos.IntegrationTests
         }
 
         /// <summary>
-        /// O INDICE UNICO E A ULTIMA BARREIRA.
+        /// O INDICE UNICO É A ULTIMA BARREIRA.
         ///
         /// Mesmo que alguem chame GerarProximoNumero fora de uma transacao - e
         /// portanto sem a protecao do HOLDLOCK -, o banco recusa o numero
@@ -143,9 +143,9 @@ namespace GestaoPedidos.IntegrationTests
                 catch (DbUpdateException)
                 {
                     // Esperado: a violacao de constraint chega ao EF6 embrulhada
-                    // em DbUpdateException. E o unico caso do projeto em que
+                    // em DbUpdateException. É o unico caso do projeto em que
                     // esperamos um erro TECNICO no teste - porque o que esta
-                    // sendo verificado e uma garantia do banco, nao uma regra de
+                    // sendo verificado é uma garantia do banco, nao uma regra de
                     // negocio.
                 }
             }
@@ -169,7 +169,7 @@ namespace GestaoPedidos.IntegrationTests
         ///
         /// Criar cliente exigiria CPF e e-mail unicos e nao acrescentaria nada ao
         /// que este arquivo testa. Teste bom monta o MINIMO de cenario - cada
-        /// linha de montagem a mais e uma linha que pode quebrar por um motivo
+        /// linha de montagem a mais é uma linha que pode quebrar por um motivo
         /// que nao interessa ao teste.
         /// </summary>
         private static Cliente PrimeiroClienteDe(BancoDeDados contexto)

@@ -15,14 +15,14 @@ namespace GestaoPedidos.UnitTests.Dubles
     /// DUBLES DE TESTE (test doubles)
     /// ============================================================================
     ///
-    /// Um "duble" e uma implementacao falsa de uma dependencia, usada no lugar da
-    /// real durante o teste. E o que permite testar a regra de negocio sem banco,
+    /// Um "duble" é uma implementacao falsa de uma dependencia, usada no lugar da
+    /// real durante o teste. É o que permite testar a regra de negocio sem banco,
     /// sem e-mail e sem relogio do sistema.
     ///
     /// === POR QUE ESCREVER OS DUBLES A MAO, SE TEMOS O Moq? ===
     /// Usamos os dois, cada um onde rende mais:
     ///
-    ///   DUBLE A MAO (aqui)  -> quando ele guarda ESTADO e e reutilizado em muitos
+    ///   DUBLE A MAO (aqui)  -> quando ele guarda ESTADO e é reutilizado em muitos
     ///                          testes. Um repositorio em memoria fica muito mais
     ///                          legivel que 5 linhas de configuracao de mock por teste.
     ///
@@ -46,9 +46,9 @@ namespace GestaoPedidos.UnitTests.Dubles
         /// <summary>
         /// Avanca o tempo INSTANTANEAMENTE.
         ///
-        /// E isto que torna possivel testar "o codigo 2FA expira em 5 minutos"
+        /// É isto que torna possivel testar "o codigo 2FA expira em 5 minutos"
         /// sem que o teste demore 5 minutos. Sem IRelogio, essa regra
-        /// simplesmente nao seria testada - e regra nao testada e regra que um
+        /// simplesmente nao seria testada - e regra nao testada é regra que um
         /// dia para de funcionar sem ninguem perceber.
         /// </summary>
         public void Avancar(TimeSpan intervalo)
@@ -121,10 +121,10 @@ namespace GestaoPedidos.UnitTests.Dubles
         /// <summary>
         /// O duble guarda os dois tipos de chamada SEPARADAMENTE.
         ///
-        /// Nao e preciosismo: a diferenca entre Registrar e RegistrarEGravar e
+        /// Nao é preciosismo: a diferenca entre Registrar e RegistrarEGravar é
         /// exatamente a garantia transacional. Um duble que tratasse as duas
         /// como a mesma coisa deixaria passar um caso de uso que trocasse uma
-        /// pela outra - e a troca e invisivel no resultado final, so aparece se
+        /// pela outra - e a troca é invisivel no resultado final, so aparece se
         /// algo falhar no meio da operacao.
         /// </summary>
         public void RegistrarEGravar(AcaoAuditada acao, string entidade, string entidadeId, string detalhes)
@@ -145,7 +145,7 @@ namespace GestaoPedidos.UnitTests.Dubles
     /// Repositorio de clientes EM MEMORIA.
     ///
     /// Substitui o SQL Server nos testes de unidade. Repare que ele implementa a
-    /// MESMA interface que o repositorio real - e exatamente por isso que a
+    /// MESMA interface que o repositorio real - é exatamente por isso que a
     /// inversao de dependencia (interface no Domain, implementacao na
     /// Infrastructure) vale a pena: sem ela, este arquivo nao existiria e todo
     /// teste precisaria de um banco de verdade.
@@ -164,7 +164,7 @@ namespace GestaoPedidos.UnitTests.Dubles
         /// Contadores de acesso. Um duble pode fazer mais do que devolver dados:
         /// ele pode registrar COMO foi chamado.
         ///
-        /// E isso que permite escrever um teste que falha se alguem reintroduzir
+        /// É isso que permite escrever um teste que falha se alguem reintroduzir
         /// um N+1 - veja PedidoAppServicoTestes.Listar_busca_os_nomes_dos_
         /// clientes_sem_cair_em_N_mais_1. Sem estes contadores, o N+1 voltaria
         /// silenciosamente: o resultado na tela seria identico, so o numero de
@@ -211,7 +211,7 @@ namespace GestaoPedidos.UnitTests.Dubles
             // collation padrao do SQL Server / LocalDB
             // (SQL_Latin1_General_CP1_CI_AS).
             //
-            // Leia o sufixo com cuidado, porque ele e fonte classica de
+            // Leia o sufixo com cuidado, porque ele é fonte classica de
             // confusao: CI = Case Insensitive (ignora maiusculas);
             // AS = Accent SENSITIVE (DIFERENCIA acentos). "sao paulo" acha
             // "SAO PAULO", mas "Sao Paulo" NAO acha "São Paulo". Para ignorar
@@ -219,7 +219,7 @@ namespace GestaoPedidos.UnitTests.Dubles
             //
             // >>> SAIBA ONDE O SEU DUBLE MENTE. <<<
             // OrdinalIgnoreCase ignora caixa pela tabela Unicode inteira e
-            // tambem diferencia acento, entao neste ponto o duble e proximo do
+            // tambem diferencia acento, entao neste ponto o duble é proximo do
             // banco - mas nao identico: o banco compara pelas regras da
             // collation (equivalencias de caracteres, espacos finais ignorados
             // em comparacao de char/varchar), e o duble compara code points.
@@ -313,7 +313,7 @@ namespace GestaoPedidos.UnitTests.Dubles
         public IReadOnlyList<Produto> ListarDisponiveisParaVenda()
         {
             // Aqui o duble usa o METODO DO DOMINIO, em vez de repetir a condicao
-            // "Ativo && Estoque > 0". Nao e preciosismo: o repositorio real
+            // "Ativo && Estoque > 0". Nao é preciosismo: o repositorio real
             // precisa duplicar a regra como expressao LINQ (o EF6 nao traduz
             // metodo C# para SQL), e o duble nao tem essa limitacao. Usando o
             // metodo, o teste exercita a REGRA, e nao a copia dela.
@@ -338,15 +338,15 @@ namespace GestaoPedidos.UnitTests.Dubles
     ///
     /// === O QUE ESTE DUBLE NAO CONSEGUE SIMULAR (e isso importa) ===
     /// ObterPorId e ObterCompletoPorId devolvem AQUI o mesmo objeto, porque em
-    /// memoria os itens sempre estao carregados. No EF6 a diferenca e real: sem
+    /// memoria os itens sempre estao carregados. No EF6 a diferenca é real: sem
     /// Include(), pedido.Itens vem vazio.
     ///
     /// Ou seja: um teste de unidade NUNCA pegaria o bug de "esqueci o Include".
-    /// E por isso que esse caso especifico vive em
+    /// É por isso que esse caso especifico vive em
     /// IntegrationTests/PedidoFluxoTestes.Sem_include_os_itens_nao_sao_carregados,
     /// onde ha banco de verdade.
     ///
-    /// Saber o que o seu duble mente e tao importante quanto saber o que ele faz.
+    /// Saber o que o seu duble mente é tao importante quanto saber o que ele faz.
     /// </summary>
     public class PedidoRepositorioEmMemoria : IPedidoRepositorio
     {
@@ -410,8 +410,8 @@ namespace GestaoPedidos.UnitTests.Dubles
     /// <summary>
     /// Repositorio de categorias EM MEMORIA.
     ///
-    /// Mais simples que os outros porque Categoria e um agregado simples - e a
-    /// simplicidade do duble e um bom termometro: duble complicado costuma
+    /// Mais simples que os outros porque Categoria é um agregado simples - e a
+    /// simplicidade do duble é um bom termometro: duble complicado costuma
     /// denunciar um contrato complicado demais.
     /// </summary>
     public class CategoriaRepositorioEmMemoria : ICategoriaRepositorio
@@ -509,7 +509,7 @@ namespace GestaoPedidos.UnitTests.Dubles
                                        string expiraEmUnix, string assinatura)
         {
             // O duble responde sempre "sim". Isso NAO significa que a
-            // verificacao nao seja testada: ela e, exaustivamente, em
+            // verificacao nao seja testada: ela é, exaustivamente, em
             // Dominio/AssinaturaDeLinkTemporarioTestes.cs, onde a funcao pura
             // pode ser exercitada sem nenhuma montagem.
             return true;
@@ -528,10 +528,10 @@ namespace GestaoPedidos.UnitTests.Dubles
     /// Compare:
     ///
     ///   SEM fabrica: 8 linhas montando cliente, e o leitor precisa descobrir
-    ///                qual daqueles valores e relevante para o teste.
+    ///                qual daqueles valores é relevante para o teste.
     ///   COM fabrica: Construtor.Cliente(nome: "X") - fica obvio que so o nome importa.
     ///
-    /// Isso deixa o teste legivel, que e metade do valor de um teste.
+    /// Isso deixa o teste legivel, que é metade do valor de um teste.
     /// </summary>
     public static class Construtor
     {
@@ -568,11 +568,11 @@ namespace GestaoPedidos.UnitTests.Dubles
         /// <summary>
         /// Define o Id de uma entidade via reflexao.
         ///
-        /// Necessario porque o Id e atribuido pelo banco (identity) e a entidade
+        /// Necessario porque o Id é atribuido pelo banco (identity) e a entidade
         /// nao expoe um setter publico - o que esta certo: se expusesse,
         /// qualquer codigo poderia trocar a identidade de um registro.
         ///
-        /// Usar reflexao APENAS EM TESTES, para montar cenarios, e aceitavel.
+        /// Usar reflexao APENAS EM TESTES, para montar cenarios, é aceitavel.
         /// Se voce precisar disso no codigo de producao, ha algo errado no modelo.
         /// </summary>
         public static T ComId<T>(this T entidade, int id) where T : Entidade

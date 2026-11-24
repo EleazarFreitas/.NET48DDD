@@ -8,14 +8,14 @@ namespace GestaoPedidos.Domain.Produtos
     /// Ponto de modelagem importante: Produto referencia a categoria por
     /// CategoriaId (um int), e nao por um objeto Categoria.
     ///
-    /// Por que? Porque Categoria e OUTRO agregado. A regra "um agregado referencia
+    /// Por que? Porque Categoria é OUTRO agregado. A regra "um agregado referencia
     /// outro agregado por Id" evita dois problemas classicos:
     ///   1. carregar meio banco na memoria em cascata;
     ///   2. alguem alterar a categoria por dentro do produto
     ///      (produto.Categoria.Nome = "x") e furar as regras da Categoria.
     ///
     /// Para EXIBIR o nome da categoria na tela, a camada de leitura faz um join /
-    /// Include. Isso e consulta, nao alteracao - e consulta pode juntar o que quiser.
+    /// Include. Isso é consulta, nao alteracao - e consulta pode juntar o que quiser.
     /// </summary>
     public class Produto : Entidade
     {
@@ -34,17 +34,17 @@ namespace GestaoPedidos.Domain.Produtos
         /// Guardamos apenas o NOME do arquivo, nunca o caminho completo em disco.
         ///
         /// Motivos:
-        ///   - seguranca: caminho vindo do banco para o disco e um vetor classico
+        ///   - seguranca: caminho vindo do banco para o disco é um vetor classico
         ///     de path traversal (..\..\web.config);
         ///   - portabilidade: mudar a pasta de upload (ou ir para um storage em
         ///     nuvem) nao exige reescrever linha nenhuma do banco.
-        /// Quem sabe transformar nome em caminho e o IArmazenamentoDeArquivos.
+        /// Quem sabe transformar nome em caminho é o IArmazenamentoDeArquivos.
         /// </summary>
         public string NomeDoArquivoDeImagem { get; private set; }
 
         /// <summary>
         /// Controle de concorrencia otimista (coluna rowversion no SQL Server).
-        /// O estoque e o dado mais disputado do sistema: dois pedidos simultaneos
+        /// O estoque é o dado mais disputado do sistema: dois pedidos simultaneos
         /// podem brigar pelo ultimo item. Veja o comentario em BaixarEstoque() e
         /// o mapeamento em Infrastructure/Dados/Mapeamentos/ProdutoMap.cs.
         /// </summary>
@@ -99,7 +99,7 @@ namespace GestaoPedidos.Domain.Produtos
         /// Repare que a regra esta aqui dentro e nao no PedidoService. Se estivesse
         /// no service, qualquer novo caminho que desse baixa em estoque (uma API,
         /// uma importacao, um job noturno) precisaria lembrar de repetir a
-        /// verificacao - e um dia alguem esqueceria. Estando na entidade, e
+        /// verificacao - e um dia alguem esqueceria. Estando na entidade, é
         /// impossivel furar: nao existe outro caminho para mexer no estoque.
         ///
         /// ATENCAO (concorrencia): esta verificacao protege contra o estoque ficar
@@ -121,7 +121,7 @@ namespace GestaoPedidos.Domain.Produtos
             QuantidadeEmEstoque -= quantidade;
         }
 
-        /// <summary>Usada quando um pedido e cancelado: devolve os itens ao estoque.</summary>
+        /// <summary>Usada quando um pedido é cancelado: devolve os itens ao estoque.</summary>
         public void ReporEstoque(int quantidade)
         {
             ExcecaoDeDominio.Se(quantidade <= 0, "Quantidade para reposicao deve ser maior que zero.");
@@ -170,7 +170,7 @@ namespace GestaoPedidos.Domain.Produtos
         /// <summary>
         /// O produto pode ser OFERECIDO em um pedido novo?
         ///
-        /// === POR QUE ISSO E UMA PERGUNTA DE DOMINIO, E NAO DE TELA? ===
+        /// === POR QUE ISSO É UMA PERGUNTA DE DOMINIO, E NAO DE TELA? ===
         ///
         /// A tela de detalhe do pedido monta um combo "adicionar item". Antes,
         /// esse combo listava todos os produtos ATIVOS - inclusive os zerados.
@@ -178,7 +178,7 @@ namespace GestaoPedidos.Domain.Produtos
         /// problema ao clicar em "Finalizar", quando ReservaDeEstoque recusava.
         ///
         /// A correcao poderia ter sido feita na View ("esconda os com estoque 0").
-        /// Nao foi, e a razao importa: "o que pode ser vendido" e uma REGRA, e
+        /// Nao foi, e a razao importa: "o que pode ser vendido" é uma REGRA, e
         /// regra escrita na tela vale so naquela tela. A API, uma importacao ou
         /// uma tela futura repetiriam o filtro - ou esqueceriam dele.
         ///
@@ -213,7 +213,7 @@ namespace GestaoPedidos.Domain.Produtos
         {
             if (preco == null) throw new ExcecaoDeDominio("Preco e obrigatorio.");
 
-            // Dinheiro ja garante "nao negativo". Aqui a regra e mais forte e e de
+            // Dinheiro ja garante "nao negativo". Aqui a regra é mais forte e é de
             // NEGOCIO: nao vendemos produto a custo zero neste sistema.
             ExcecaoDeDominio.Se(preco.EhZero(), "Preco do produto deve ser maior que zero.");
         }

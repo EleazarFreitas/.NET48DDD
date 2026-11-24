@@ -65,11 +65,11 @@ namespace GestaoPedidos.Application.Pedidos
         ///
         /// Por que aqui e nao com [Display] no enum do dominio?
         /// Porque [Display] vem de System.ComponentModel.DataAnnotations e o texto
-        /// e uma decisao de APRESENTACAO. Deixar o dominio decidir como escrever
-        /// "Aguardando pagamento" na tela e misturar camadas - e amanha, com
+        /// é uma decisao de APRESENTACAO. Deixar o dominio decidir como escrever
+        /// "Aguardando pagamento" na tela é misturar camadas - e amanha, com
         /// varios idiomas, o dominio teria que saber de idioma tambem.
         ///
-        /// E PUBLICO porque o combo de filtro da listagem precisa montar a lista
+        /// É PUBLICO porque o combo de filtro da listagem precisa montar a lista
         /// de status com os mesmos textos. Deixa-lo privado obrigaria a camada
         /// Web a ter o proprio switch - e dois switches sobre o mesmo enum
         /// divergem no dia em que um status novo aparecer. Um lugar so.
@@ -153,14 +153,14 @@ namespace GestaoPedidos.Application.Pedidos
     ///
     /// Por que nao receber direto o Value Object Endereco do dominio?
     /// Porque Endereco.Criar RECUSA valores invalidos - e o que vem de um
-    /// formulario e, por definicao, possivelmente invalido. Se a fronteira
+    /// formulario é, por definicao, possivelmente invalido. Se a fronteira
     /// exigisse um Endereco ja pronto, alguem teria que construi-lo antes, e
     /// esse alguem seria o Controller: regra de validacao subindo para a camada
     /// de apresentacao.
     ///
-    /// Este DTO e o "formulario preenchido" atravessando a fronteira. A
+    /// Este DTO é o "formulario preenchido" atravessando a fronteira. A
     /// conversao (e a validacao junto com ela) acontece no Application Service.
-    /// E o mesmo padrao de DadosDoCliente - veja Clientes/ClienteDtos.cs.
+    /// É o mesmo padrao de DadosDoCliente - veja Clientes/ClienteDtos.cs.
     /// </summary>
     public class EnderecoDeEntregaInformado
     {
@@ -177,9 +177,9 @@ namespace GestaoPedidos.Application.Pedidos
     /// Dados de entrada da criacao de um pedido.
     ///
     /// Repare no que NAO esta aqui: itens. Um pedido nasce VAZIO, em rascunho, e
-    /// os itens sao adicionados depois, um a um. Isso nao e limitacao da tela -
-    /// e o ciclo de vida do agregado (veja StatusDoPedido.cs). Aceitar itens na
-    /// criacao daria dois caminhos para montar um pedido, e dois caminhos e o
+    /// os itens sao adicionados depois, um a um. Isso nao é limitacao da tela -
+    /// é o ciclo de vida do agregado (veja StatusDoPedido.cs). Aceitar itens na
+    /// criacao daria dois caminhos para montar um pedido, e dois caminhos é o
     /// dobro de lugares onde a regra pode divergir.
     /// </summary>
     public class NovoPedido
@@ -187,12 +187,12 @@ namespace GestaoPedidos.Application.Pedidos
         public int ClienteId { get; set; }
 
         /// <summary>
-        /// Quando true, o endereco de entrega e copiado do cadastro do cliente e
-        /// a propriedade Endereco e ignorada.
+        /// Quando true, o endereco de entrega é copiado do cadastro do cliente e
+        /// a propriedade Endereco é ignorada.
         /// </summary>
         public bool UsarEnderecoDoCliente { get; set; }
 
-        /// <summary>Usado apenas quando UsarEnderecoDoCliente e false.</summary>
+        /// <summary>Usado apenas quando UsarEnderecoDoCliente é false.</summary>
         public EnderecoDeEntregaInformado Endereco { get; set; }
 
         public NovoPedido()

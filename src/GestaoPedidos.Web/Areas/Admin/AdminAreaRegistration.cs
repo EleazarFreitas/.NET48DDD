@@ -5,22 +5,22 @@ namespace GestaoPedidos.Web.Areas.Admin
     /// <summary>
     /// Registro da AREA administrativa.
     ///
-    /// === O QUE E UMA AREA? ===
-    /// E um "sub-site" dentro da aplicacao, com Controllers e Views proprios.
+    /// === O QUE É UMA AREA? ===
+    /// É um "sub-site" dentro da aplicacao, com Controllers e Views proprios.
     /// Serve para separar modulos que tem publico e proposito diferentes.
     ///
-    /// Aqui a separacao e por NIVEL DE ACESSO: tudo que esta em /Admin exige a
+    /// Aqui a separacao é por NIVEL DE ACESSO: tudo que esta em /Admin exige a
     /// role Administrador. Ter a area separada torna essa fronteira VISIVEL na
-    /// estrutura de pastas - voce enxerga o que e administrativo so de olhar o
+    /// estrutura de pastas - voce enxerga o que é administrativo so de olhar o
     /// Solution Explorer.
     ///
     /// A URL fica /Admin/Usuarios/Index em vez de /Usuarios/Index, o que tambem
-    /// evita colisao de nomes: e perfeitamente possivel existir um
+    /// evita colisao de nomes: é perfeitamente possivel existir um
     /// ClientesController normal e um administrativo.
     ///
     /// ATENCAO: a area NAO protege nada sozinha. A protecao vem do
     /// [Authorize(Roles = "Administrador")] em ControllerAdministrativoBase.
-    /// Pasta separada e organizacao; autorizacao e codigo.
+    /// Pasta separada é organizacao; autorizacao é codigo.
     /// </summary>
     public class AdminAreaRegistration : AreaRegistration
     {

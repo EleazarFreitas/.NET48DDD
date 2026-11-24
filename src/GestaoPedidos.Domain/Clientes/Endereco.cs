@@ -8,7 +8,7 @@ namespace GestaoPedidos.Domain.Clientes
     /// Value Object de endereco.
     ///
     /// Por que VO e nao Entidade?
-    /// Porque nao faz sentido perguntar "qual e o Id deste endereco?". Um endereco
+    /// Porque nao faz sentido perguntar "qual é o Id deste endereco?". Um endereco
     /// nao tem vida propria: ele pertence ao cliente (ou ao pedido). Se o cliente
     /// muda de endereco, nos SUBSTITUIMOS o objeto inteiro - nao editamos campo a
     /// campo. Isso tambem facilita o historico: o pedido guarda uma COPIA do
@@ -32,7 +32,7 @@ namespace GestaoPedidos.Domain.Clientes
         public string Cep { get; private set; }
 
         // O EF6 precisa de um construtor sem parametros para materializar o objeto
-        // ao ler do banco. Ele e private para que o resto do sistema continue
+        // ao ler do banco. Ele é private para que o resto do sistema continue
         // obrigado a passar pelo Criar() e suas validacoes.
         private Endereco() { }
 

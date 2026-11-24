@@ -21,16 +21,16 @@ namespace GestaoPedidos.Infrastructure.Dados
     ///    "SELECT ... FROM Clientes WHERE Ativo = 1".
     /// 3. RASTREIA ALTERACOES (change tracking). Ao carregar um cliente, ele
     ///    guarda uma copia dos valores originais. No SaveChanges, compara e gera
-    ///    UPDATE apenas das colunas que mudaram. E por isso que nao existe um
+    ///    UPDATE apenas das colunas que mudaram. É por isso que nao existe um
     ///    metodo "Atualizar" nos nossos repositorios.
-    /// 4. E UMA UNIDADE DE TRABALHO. Um SaveChanges = uma transacao. Se qualquer
+    /// 4. É UMA UNIDADE DE TRABALHO. Um SaveChanges = uma transacao. Se qualquer
     ///    comando falhar, o banco faz rollback de todos.
-    /// 5. E UM CACHE DE IDENTIDADE. Pedir o cliente 5 duas vezes no mesmo contexto
+    /// 5. É UM CACHE DE IDENTIDADE. Pedir o cliente 5 duas vezes no mesmo contexto
     ///    devolve o MESMO objeto, e o segundo pedido nem vai ao banco.
     ///
     /// === TEMPO DE VIDA: UM POR REQUISICAO ===
-    /// Isto e configurado no container de DI (InstancePerRequest). Motivos:
-    ///   - um DbContext NAO e thread-safe;
+    /// Isto é configurado no container de DI (InstancePerRequest). Motivos:
+    ///   - um DbContext NAO é thread-safe;
     ///   - se fosse singleton, o cache cresceria sem parar ate estourar a memoria
     ///     e voce veria dados velhos (um usuario alterando registro e outro vendo
     ///     a versao antiga);
@@ -47,13 +47,13 @@ namespace GestaoPedidos.Infrastructure.Dados
     /// Database.UseTransaction nos dois -, mas ai cada caso de uso precisaria
     /// lembrar de montar esse compartilhamento. Com um contexto so, a garantia
     /// vem de graca. (Transacao DISTRIBUIDA, via MSDTC, so seria necessaria
-    /// com duas CONEXOES abertas ao mesmo tempo - que e exatamente o que
+    /// com duas CONEXOES abertas ao mesmo tempo - que é exatamente o que
     /// acontece no UsuariosController da area Admin; veja o comentario la.)
     /// </summary>
     public class BancoDeDados : IdentityDbContext<Usuario>
     {
         /// <summary>
-        /// "GestaoPedidos" e o NOME da connection string no Web.config, nao a
+        /// "GestaoPedidos" é o NOME da connection string no Web.config, nao a
         /// string em si. Nunca deixe servidor/usuario/senha dentro do codigo:
         /// alem de ser risco de seguranca (vai para o controle de versao), impede
         /// ter um banco por ambiente.
@@ -65,26 +65,26 @@ namespace GestaoPedidos.Infrastructure.Dados
             // Com lazy loading ligado (o padrao do EF6), acessar pedido.Itens
             // dispara um SELECT escondido. Dentro de um foreach sobre 100 pedidos,
             // isso vira 100 consultas sem ninguem escrever uma linha de consulta:
-            // e o problema N+1, e a causa mais comum de tela lenta com EF.
+            // é o problema N+1, e a causa mais comum de tela lenta com EF.
             //
             // Pior: funciona perfeitamente com os 10 registros de teste e so
             // aparece em producao.
             //
             // Desligando, quem precisa de dados relacionados PRECISA pedir com
             // Include(). Fica explicito, visivel na revisao de codigo e sob
-            // controle. O custo e digitar Include - barato pelo que evita.
+            // controle. O custo é digitar Include - barato pelo que evita.
             Configuration.LazyLoadingEnabled = false;
             Configuration.ProxyCreationEnabled = false;
         }
 
-        // Cada DbSet e uma tabela consultavel. Sao "internal" de proposito: so a
+        // Cada DbSet é uma tabela consultavel. Sao "internal" de proposito: so a
         // Infrastructure acessa. Se fossem public, um Controller poderia receber o
         // BancoDeDados e sair fazendo consulta direto da camada de apresentacao -
         // exatamente o que a arquitetura em camadas existe para impedir.
         //
         // === POR QUE "get { return Set<T>(); }" E NAO "{ get; set; }"? ===
         //
-        // Esta e uma pegadinha real do EF6 que custa tempo de quem nao conhece.
+        // Esta é uma pegadinha real do EF6 que custa tempo de quem nao conhece.
         //
         // Na inicializacao, o DbContext procura as propriedades DbSet da classe e
         // as preenche sozinho - mas ele SO ENXERGA AS PUBLICAS. Com
@@ -123,8 +123,8 @@ namespace GestaoPedidos.Infrastructure.Dados
             // O Endereco do cliente, por exemplo, nao cria "EnderecosClientes" -
             // ele adiciona Logradouro, Cidade, Uf... direto em Clientes.
             //
-            // E exatamente o que queremos: o endereco nao tem vida propria, nao
-            // tem Id e nao e consultado sozinho. Transformar todo Value Object em
+            // É exatamente o que queremos: o endereco nao tem vida propria, nao
+            // tem Id e nao é consultado sozinho. Transformar todo Value Object em
             // tabela geraria dezenas de JOINs para montar uma tela simples.
             modelBuilder.ComplexType<Email>();
             modelBuilder.ComplexType<Documento>();

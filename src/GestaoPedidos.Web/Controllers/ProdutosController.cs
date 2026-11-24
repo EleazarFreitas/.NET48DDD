@@ -71,7 +71,7 @@ namespace GestaoPedidos.Web.Controllers
             // mandar a foto a um cliente por e-mail ou mensagem.
             //
             // Gerado a cada carregamento de pagina, de proposito: assinatura nao
-            // e revogavel, entao quanto mais curto o prazo, menor o estrago de
+            // é revogavel, entao quanto mais curto o prazo, menor o estrago de
             // um link que vaze. Guardar o link no banco para "reaproveitar" so
             // aumentaria a janela.
             //
@@ -170,7 +170,7 @@ namespace GestaoPedidos.Web.Controllers
             // a pagina recarregava e nada dizia que deu certo - ele so
             // descobria procurando o produto na lista.
             //
-            // Consistencia de feedback nao e enfeite: e o que permite confiar na
+            // Consistencia de feedback nao é enfeite: é o que permite confiar na
             // ausencia de mensagem como sinal de que algo deu errado.
             TempData["MensagemDeSucesso"] = "Produto reativado.";
 
@@ -200,12 +200,12 @@ namespace GestaoPedidos.Web.Controllers
         /// recebesse direto, a camada de casos de uso passaria a depender do
         /// ASP.NET - e so seria testavel dentro de uma requisicao HTTP de verdade.
         ///
-        /// Esta e a funcao de uma FRONTEIRA: tipos de framework param aqui.
+        /// Esta é a funcao de uma FRONTEIRA: tipos de framework param aqui.
         /// A conversao custa 12 linhas e mantem tres camadas limpas.
         ///
-        /// Retorna null quando nenhum arquivo foi enviado. Isso e importante na
+        /// Retorna null quando nenhum arquivo foi enviado. Isso é importante na
         /// EDICAO: null significa "manter a imagem atual", e nao "apagar a imagem".
-        /// Confundir os dois e um bug classico - o usuario edita o preco e perde
+        /// Confundir os dois é um bug classico - o usuario edita o preco e perde
         /// a foto do produto.
         /// </summary>
         private static ArquivoParaUpload ConverterArquivo(HttpPostedFileBase arquivo)
@@ -226,7 +226,7 @@ namespace GestaoPedidos.Web.Controllers
         ///
         /// Precisa ser chamado tambem quando a validacao FALHA: ao devolver a
         /// View com erro, o ViewBag foi reiniciado e o combo apareceria vazio.
-        /// Esquecer isso e um dos erros mais comuns em formularios MVC - o
+        /// Esquecer isso é um dos erros mais comuns em formularios MVC - o
         /// usuario erra um campo e o combo some.
         /// </summary>
         private void CarregarCategorias(int? selecionada)

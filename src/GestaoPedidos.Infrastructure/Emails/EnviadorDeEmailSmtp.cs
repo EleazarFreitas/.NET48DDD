@@ -10,15 +10,15 @@ namespace GestaoPedidos.Infrastructure.Emails
     /// A configuracao (host, porta, credenciais, SSL) vem da secao
     /// &lt;system.net&gt;&lt;mailSettings&gt; do Web.config - o SmtpClient sem
     /// parametros le essa secao sozinho. Fazemos assim por dois motivos:
-    ///   - e o mecanismo padrao do .NET Framework, entao qualquer pessoa que
+    ///   - é o mecanismo padrao do .NET Framework, entao qualquer pessoa que
     ///     conheca ASP.NET sabe onde mexer;
     ///   - a SENHA DO SMTP nao passa pelo nosso codigo em momento nenhum, o que
     ///     reduz a chance de ela acabar em um log ou em uma mensagem de erro.
     ///
     /// === AVISO PARA PRODUCAO DE VERDADE ===
-    /// Este envio e SINCRONO: a requisicao HTTP do usuario fica esperando o
+    /// Este envio é SINCRONO: a requisicao HTTP do usuario fica esperando o
     /// servidor SMTP responder. Se o SMTP estiver lento, a tela de login trava
-    /// junto. Em um sistema com volume real, o certo e enfileirar a mensagem
+    /// junto. Em um sistema com volume real, o certo é enfileirar a mensagem
     /// (tabela de fila, MSMQ, Service Bus) e ter um processo separado enviando,
     /// com politica de retry.
     ///
@@ -43,7 +43,7 @@ namespace GestaoPedidos.Infrastructure.Emails
             // "using" em ambos: MailMessage e SmtpClient seguram conexao e handles
             // nao gerenciados. Sem Dispose, a aplicacao vaza conexoes ate o
             // servidor SMTP recusar novas - um bug que so aparece depois de horas
-            // no ar e e dificil de diagnosticar.
+            // no ar e é dificil de diagnosticar.
             using (var email = new MailMessage())
             using (var cliente = new SmtpClient())
             {
@@ -71,7 +71,7 @@ namespace GestaoPedidos.Infrastructure.Emails
                     // RELANCAMOS. Nunca engula esta excecao: se o e-mail com o
                     // codigo 2FA nao saiu, o usuario ficaria numa tela pedindo um
                     // codigo que jamais vai chegar, sem entender o motivo.
-                    // Falhar de forma visivel e melhor que falhar em silencio.
+                    // Falhar de forma visivel é melhor que falhar em silencio.
                     //
                     // Note o "excecao" como InnerException: sem isso, perdemos a
                     // causa original e o log nao ajuda a diagnosticar nada.

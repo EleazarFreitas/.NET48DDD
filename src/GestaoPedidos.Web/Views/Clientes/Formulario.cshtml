@@ -7,7 +7,7 @@
     FORMULARIO DE REFERENCIA.
 
     O MESMO arquivo atende "Novo" e "Editar" - as duas telas sao identicas, a
-    unica diferenca e para onde o POST vai. Criar dois .cshtml quase iguais
+    unica diferenca é para onde o POST vai. Criar dois .cshtml quase iguais
     significaria corrigir todo ajuste em dois lugares (e esquecer um deles).
 
     === OS HELPERS DO RAZOR E POR QUE USA-LOS ===
@@ -58,15 +58,15 @@
                 <div class="col-md-4">
                     @Html.LabelFor(m => m.Documento, new { @class = "form-label" })
                     @*
-                        data-mascara e lido por Scripts/app/mascaras.js.
+                        data-mascara é lido por Scripts/app/mascaras.js.
 
-                        A mascara e SO VISUAL. O valor enviado pode conter pontos
+                        A mascara é SO VISUAL. O valor enviado pode conter pontos
                         e tracos, e o Value Object Documento remove tudo que nao
                         for digito antes de validar. Nunca confie na mascara para
                         garantir formato - ela nao existe se o JavaScript falhar.
                     *@
                     @{
-                        // Atributos montados em codigo porque "readonly" e um
+                        // Atributos montados em codigo porque "readonly" é um
                         // atributo BOOLEANO do HTML: ele vale pela PRESENCA, nao
                         // pelo valor. Passar readonly = null no objeto anonimo
                         // ainda renderiza readonly="" (campo travado no "Novo"),

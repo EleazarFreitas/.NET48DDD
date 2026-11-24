@@ -5,7 +5,7 @@
 .DESCRIPTION
     Execute uma unica vez apos clonar o repositorio.
 
-    O script e SEGURO: ele nao apaga banco nem dados. Se o banco ja existir,
+    O script é SEGURO: ele nao apaga banco nem dados. Se o banco ja existir,
     apenas aplica as migrations que faltam.
 
 .EXAMPLE
@@ -76,7 +76,7 @@ if (-not $nuget) {
         Escrever-Aviso 'nuget.exe nao encontrado no PATH. Baixando...'
         New-Item -ItemType Directory -Force -Path $pastaFerramentas | Out-Null
 
-        # TLS 1.2 e obrigatorio: o nuget.org recusa conexoes mais antigas, e o
+        # TLS 1.2 é obrigatorio: o nuget.org recusa conexoes mais antigas, e o
         # PowerShell 5 nao usa TLS 1.2 por padrao.
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
         Invoke-WebRequest -Uri 'https://dist.nuget.org/win-x86-commandline/latest/nuget.exe' -OutFile $nuget
@@ -136,13 +136,13 @@ Escrever-Etapa 'Criando/atualizando o banco de dados'
 # um arquivo LOCAL, que o .gitignore nao versiona: cada maquina gera o seu.
 #
 # E ja aconteceu de ele sair errado, com um binding http E um https na MESMA
-# porta. Uma porta TCP e HTTP ou HTTPS, nunca as duas: o http.sys registra o
+# porta. Uma porta TCP é HTTP ou HTTPS, nunca as duas: o http.sys registra o
 # primeiro binding e ignora o segundo. O IIS Express passa a servir HTTP puro
 # na porta de HTTPS, e o F5 morre com ERR_SSL_PROTOCOL_ERROR - que PARECE erro
-# de certificado, mas e erro de protocolo. O diagnostico completo esta em
+# de certificado, mas é erro de protocolo. O diagnostico completo esta em
 # docs\docs.md, secao 24.
 #
-# Esta etapa detecta e corrige isso. Ela e uma CONVENIENCIA, nao um
+# Esta etapa detecta e corrige isso. Ela é uma CONVENIENCIA, nao um
 # pre-requisito: se qualquer coisa der errado aqui, avisamos e seguimos, porque
 # nada do que veio antes depende dela.
 # ---------------------------------------------------------------------------
@@ -151,7 +151,7 @@ Escrever-Etapa 'Conferindo a configuracao do IIS Express'
 try {
     $csprojWeb = Join-Path $raiz 'src\GestaoPedidos.Web\GestaoPedidos.Web.csproj'
 
-    # A porta e LIDA DO CSPROJ, nunca fixada aqui. Script e projeto divergirem
+    # A porta é LIDA DO CSPROJ, nunca fixada aqui. Script e projeto divergirem
     # foi exatamente a origem do bug que esta etapa existe para evitar - repetir
     # o numero aqui seria plantar a proxima divergencia.
     $portaSsl = ([xml](Get-Content $csprojWeb)).Project.PropertyGroup.IISExpressSSLPort |
@@ -168,7 +168,7 @@ try {
     else {
         # PreserveWhitespace ANTES do Load, senao o Save() reindenta o arquivo
         # inteiro e a "correcao de uma linha" vira um diff de centenas.
-        # Mexer o minimo no arquivo de outra ferramenta e boa educacao.
+        # Mexer o minimo no arquivo de outra ferramenta é boa educacao.
         $xml = New-Object System.Xml.XmlDocument
         $xml.PreserveWhitespace = $true
         $xml.Load($configIis)

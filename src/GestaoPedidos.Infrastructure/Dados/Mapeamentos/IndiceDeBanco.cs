@@ -12,14 +12,14 @@ namespace GestaoPedidos.Infrastructure.Dados.Mapeamentos
     ///         new IndexAnnotation(new IndexAttribute("UX_Clientes_Email") { IsUnique = true }))
     ///
     /// Repetida em cada um dos 17 indices dos mapeamentos, ela vira ruido e esconde o que importa (o nome do indice
-    /// e se ele e unico). Esta classe existe so para isso: legibilidade.
+    /// e se ele é unico). Esta classe existe so para isso: legibilidade.
     ///
-    /// Repare que ela NAO e uma abstracao nem uma camada - e um atalho de 10
-    /// linhas, sem interface, sem injecao. Esse e o tipo de "helper" que se
+    /// Repare que ela NAO é uma abstracao nem uma camada - é um atalho de 10
+    /// linhas, sem interface, sem injecao. Esse é o tipo de "helper" que se
     /// justifica: resolve uma repeticao real e nao esconde comportamento nenhum.
     ///
     /// === POR QUE INDICES IMPORTAM ===
-    /// Um indice e como o indice remissivo de um livro: sem ele, para achar todos
+    /// Um indice é como o indice remissivo de um livro: sem ele, para achar todos
     /// os clientes ativos, o SQL Server le a tabela INTEIRA (table scan).
     ///
     /// Crie indice em:

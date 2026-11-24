@@ -34,15 +34,15 @@ namespace GestaoPedidos.Application.Pedidos
     }
 
     /// <summary>
-    /// Casos de uso de Pedido. E o servico mais interessante do projeto, porque
-    /// e aqui que aparecem os problemas de verdade:
+    /// Casos de uso de Pedido. É o servico mais interessante do projeto, porque
+    /// é aqui que aparecem os problemas de verdade:
     ///
     ///   - coordenacao entre VARIOS agregados (Pedido + Produtos + Cliente);
     ///   - transacao envolvendo mais de um SaveChanges;
     ///   - concorrencia (dois pedidos disputando o ultimo item do estoque);
     ///   - a regra de negocio continuando no DOMINIO, nao migrando para ca.
     ///
-    /// Leia Finalizar() com atencao: e o metodo que melhor mostra a divisao
+    /// Leia Finalizar() com atencao: é o metodo que melhor mostra a divisao
     /// de responsabilidades entre Application e Domain em todo o sistema.
     /// </summary>
     public class PedidoAppServico : IPedidoAppServico
@@ -56,17 +56,17 @@ namespace GestaoPedidos.Application.Pedidos
         private readonly ILogAplicacao _log;
 
         /// <summary>
-        /// O servico de dominio e criado com "new" aqui, e isso e proposital.
+        /// O servico de dominio é criado com "new" aqui, e isso é proposital.
         ///
-        /// Por que ele nao e injetado como os outros?
-        /// Porque ReservaDeEstoque nao tem dependencia nenhuma: e logica pura,
+        /// Por que ele nao é injetado como os outros?
+        /// Porque ReservaDeEstoque nao tem dependencia nenhuma: é logica pura,
         /// deterministica, sem estado e sem I/O. Nao ha nada para substituir em
         /// teste (queremos justamente testar a regra de verdade) e nao ha segunda
         /// implementacao possivel.
         ///
-        /// Ou seja: "nunca use new" nao e a regra. A regra e "nao use new para
+        /// Ou seja: "nunca use new" nao é a regra. A regra é "nao use new para
         /// criar dependencias que acessam o mundo externo (banco, arquivo, rede,
-        /// relogio) ou que voce precisa trocar". Para logica pura, new e o certo -
+        /// relogio) ou que voce precisa trocar". Para logica pura, new é o certo -
         /// injetar aqui so adicionaria uma interface e uma linha no container sem
         /// nenhum ganho.
         /// </summary>
@@ -142,7 +142,7 @@ namespace GestaoPedidos.Application.Pedidos
             Pedido pedido = null;
 
             // ================================================================
-            // A TRANSACAO AQUI NAO E OPCIONAL - ELA FAZ PARTE DA NUMERACAO
+            // A TRANSACAO AQUI NAO É OPCIONAL - ELA FAZ PARTE DA NUMERACAO
             // ================================================================
             //
             // GerarProximoNumero trava a faixa de numeros do ano no banco com
@@ -152,7 +152,7 @@ namespace GestaoPedidos.Application.Pedidos
             // simultaneas voltariam a gerar o mesmo numero.
             //
             // Ou seja: a garantia esta repartida entre dois arquivos, e o outro
-            // e Infrastructure/Dados/Repositorios/PedidoRepositorio.cs. Leia o
+            // é Infrastructure/Dados/Repositorios/PedidoRepositorio.cs. Leia o
             // comentario de la antes de mexer em qualquer um dos dois.
             //
             // A transacao tambem resolve o de sempre: a auditoria precisa do Id,
@@ -162,7 +162,7 @@ namespace GestaoPedidos.Application.Pedidos
             {
                 var numero = _pedidos.GerarProximoNumero(_relogio.AgoraUtc.Year);
 
-                // A regra "cliente inativo nao compra" e verificada DENTRO de
+                // A regra "cliente inativo nao compra" é verificada DENTRO de
                 // Pedido.Criar. Nao repetimos o if aqui: duplicar a regra em duas
                 // camadas garante que um dia elas vao divergir.
                 pedido = Pedido.Criar(numero, cliente, endereco, _relogio.AgoraUtc);
@@ -189,7 +189,7 @@ namespace GestaoPedidos.Application.Pedidos
 
             // Toda a regra (status permite alterar? produto ativo? ja existe o
             // item? quantidade valida?) esta dentro do agregado. Aqui so buscamos
-            // os dados e delegamos - e exatamente isso que "Controller fino" e
+            // os dados e delegamos - é exatamente isso que "Controller fino" e
             // "Application fino" significam.
             pedido.AdicionarItem(produto, quantidade);
 
@@ -218,18 +218,18 @@ namespace GestaoPedidos.Application.Pedidos
         /// ALTERAR O ENDERECO DE ENTREGA.
         ///
         /// === POR QUE ESTE CASO DE USO EXISTE? ===
-        /// Porque o endereco do pedido e uma COPIA feita no momento da venda
+        /// Porque o endereco do pedido é uma COPIA feita no momento da venda
         /// (veja o comentario sobre "documento historico" em ItemDoPedido.cs).
         /// Isso resolve o problema de o pedido antigo nao mudar quando o cliente
         /// se muda - mas cria outro: um erro de digitacao, ou um "entregue no
         /// meu trabalho", ficariam congelados para sempre.
         ///
         /// Repare que NAO ha nenhum "if" de negocio aqui. Ate que ponto do ciclo
-        /// de vida a troca e permitida (nao vale para pedido ja enviado, nem
-        /// cancelado) e decisao do agregado, e esta dentro de
+        /// de vida a troca é permitida (nao vale para pedido ja enviado, nem
+        /// cancelado) é decisao do agregado, e esta dentro de
         /// Pedido.AlterarEnderecoDeEntrega. Este metodo so busca, converte e
         /// grava - inclusive a auditoria, que aqui importa: mudar para onde a
-        /// mercadoria vai e exatamente o tipo de alteracao que se investiga
+        /// mercadoria vai é exatamente o tipo de alteracao que se investiga
         /// depois.
         /// </summary>
         public void AlterarEnderecoDeEntrega(int pedidoId, EnderecoDeEntregaInformado dados)
@@ -281,7 +281,7 @@ namespace GestaoPedidos.Application.Pedidos
             var pedido = ObterCompletoOuFalhar(pedidoId);
 
             // UMA consulta para todos os produtos do pedido, em vez de uma por
-            // item. Com 20 itens, a diferenca e 1 SELECT contra 20.
+            // item. Com 20 itens, a diferenca é 1 SELECT contra 20.
             var idsDosProdutos = pedido.Itens.Select(i => i.ProdutoId).ToList();
             var produtos = _produtos.ObterPorIds(idsDosProdutos);
 
@@ -300,7 +300,7 @@ namespace GestaoPedidos.Application.Pedidos
 
                     // 3. Pedido, itens, estoque dos produtos e auditoria: TUDO em
                     //    um unico SaveChanges, dentro de uma unica transacao.
-                    //    Se qualquer parte falhar, nada e gravado - nao existe
+                    //    Se qualquer parte falhar, nada é gravado - nao existe
                     //    "pedido finalizado com estoque nao baixado".
                     _unidadeDeTrabalho.Salvar();
                 });
@@ -311,7 +311,7 @@ namespace GestaoPedidos.Application.Pedidos
                 // a nossa leitura e a nossa gravacao. O RowVersion pegou isso.
                 //
                 // Nao tentamos "resolver" automaticamente: reaplicar a baixa as
-                // cegas poderia deixar o estoque negativo, que e exatamente o que
+                // cegas poderia deixar o estoque negativo, que é exatamente o que
                 // estamos evitando. Transformamos em mensagem clara para o usuario
                 // tentar de novo com os dados atualizados.
                 _log.Aviso("Conflito de concorrencia ao finalizar o pedido {PedidoId}.", pedidoId);
@@ -368,7 +368,7 @@ namespace GestaoPedidos.Application.Pedidos
 
         /// <summary>
         /// Cancelar um pedido ja finalizado precisa DEVOLVER os itens ao estoque.
-        /// Quem sabe se ha o que devolver e o proprio pedido
+        /// Quem sabe se ha o que devolver é o proprio pedido
         /// (CancelamentoDeveReporEstoque) - por isso nao ha um "if (status == ...)"
         /// aqui. Perguntamos ao dominio em vez de decidir por ele.
         /// </summary>

@@ -11,8 +11,8 @@ namespace GestaoPedidos.Web.Controllers
     /// secao 25): ele mostra o esqueleto minimo de um CRUD completo em MVC 5,
     /// sem nada superfluo.
     ///
-    /// Compare com ClientesController: o padrao e identico, mas aqui ha menos
-    /// codigo simplesmente porque o problema e menor. Consistencia esta no
+    /// Compare com ClientesController: o padrao é identico, mas aqui ha menos
+    /// codigo simplesmente porque o problema é menor. Consistencia esta no
     /// desenho; volume acompanha a complexidade real.
     /// </summary>
     [Authorize]

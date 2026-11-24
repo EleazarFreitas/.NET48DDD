@@ -8,8 +8,8 @@
     // e o erro que aparece ("Unexpected { after @ character") aponta para uma
     // linha diferente da causa, o que torna o diagnostico penoso.
     //
-    // Preparar os dados no cabecalho e mais robusto e deixa o markup limpo:
-    // a View passa a so DESENHAR, que e o papel dela.
+    // Preparar os dados no cabecalho é mais robusto e deixa o markup limpo:
+    // a View passa a so DESENHAR, que é o papel dela.
     ViewBag.PaginaAtual = Model.PaginaAtual;
     ViewBag.TotalDePaginas = Model.TotalDePaginas;
     ViewBag.TotalDeItens = Model.TotalDeItens;
@@ -22,7 +22,7 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">Produtos</h1>
-    @* Esconder o botao e cosmetico: quem protege de verdade e o
+    @* Esconder o botao é cosmetico: quem protege de verdade é o
        [Authorize(Roles = "Administrador")] nas actions de escrita de
        ProdutosController. Um Vendedor que digitar /Produtos/Novo na barra de
        endereco recebe "acesso negado" - a View so evita oferecer um caminho
@@ -85,8 +85,8 @@ else
                 <td>@produto.NomeDaCategoria</td>
                 <td class="text-end">@produto.PrecoFormatado</td>
                 <td class="text-end">
-                    @* EstoqueBaixo e uma propriedade do DTO: a decisao de
-                       DESTACAR e de apresentacao, e por isso mora la e nao na
+                    @* EstoqueBaixo é uma propriedade do DTO: a decisao de
+                       DESTACAR é de apresentacao, e por isso mora la e nao na
                        entidade. Veja o comentario em ProdutoDto. *@
                     <span class="@(produto.EstoqueBaixo ? "text-danger fw-bold" : "")">
                         @produto.QuantidadeEmEstoque

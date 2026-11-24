@@ -16,7 +16,7 @@ namespace GestaoPedidos.Domain.Produtos
         ///     foreach (var item in pedido.Itens)
         ///         var p = _produtos.ObterPorId(item.ProdutoId);   // 20 SELECTs
         ///
-        /// Com este metodo, e 1 SELECT com WHERE Id IN (...).
+        /// Com este metodo, é 1 SELECT com WHERE Id IN (...).
         /// Veja Application/Pedidos/PedidoAppServico.cs (Finalizar).
         /// </summary>
         IReadOnlyList<Produto> ObterPorIds(IEnumerable<int> ids);
@@ -30,9 +30,9 @@ namespace GestaoPedidos.Domain.Produtos
         ///
         /// O criterio esta em Produto.DisponivelParaVenda() - aqui ele apenas
         /// vira um WHERE, para que o filtro aconteca no banco e nao em memoria.
-        /// Duplicar a condicao ("Ativo && Estoque > 0") nos dois lugares e o
+        /// Duplicar a condicao ("Ativo && Estoque > 0") nos dois lugares é o
         /// preco de o EF6 nao conseguir traduzir um metodo da entidade para SQL;
-        /// por isso o metodo do dominio continua sendo a fonte da verdade e e
+        /// por isso o metodo do dominio continua sendo a fonte da verdade e é
         /// ele que os testes exercitam.
         /// </summary>
         IReadOnlyList<Produto> ListarDisponiveisParaVenda();
@@ -40,8 +40,8 @@ namespace GestaoPedidos.Domain.Produtos
         bool ExisteProdutoNaCategoria(int categoriaId);
 
         /// <summary>
-        /// Nao existe Remover(produto) aqui, e isso e proposital: um produto
-        /// aparece em pedidos historicos, entao ele e INATIVADO, nunca apagado.
+        /// Nao existe Remover(produto) aqui, e isso é proposital: um produto
+        /// aparece em pedidos historicos, entao ele é INATIVADO, nunca apagado.
         /// Um metodo de exclusao no contrato seria um convite a quebrar o
         /// historico - e a propria FK do banco recusaria o DELETE.
         /// </summary>

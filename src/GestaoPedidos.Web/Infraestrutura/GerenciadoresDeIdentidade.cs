@@ -14,12 +14,12 @@ namespace GestaoPedidos.Web.Infraestrutura
     /// <summary>
     /// Configura o UserManager do ASP.NET Identity.
     ///
-    /// O UserManager e a porta de entrada para tudo que envolve usuario: criar,
+    /// O UserManager é a porta de entrada para tudo que envolve usuario: criar,
     /// validar senha, confirmar e-mail, bloquear por tentativas, gerenciar roles.
-    /// Ele NAO e escrito por nos - e do framework. O que fazemos aqui e definir
+    /// Ele NAO é escrito por nos - é do framework. O que fazemos aqui é definir
     /// as POLITICAS que ele vai aplicar.
     ///
-    /// Leia as politicas abaixo: cada uma e uma decisao de seguranca real.
+    /// Leia as politicas abaixo: cada uma é uma decisao de seguranca real.
     /// </summary>
     public class GerenciadorDeUsuarios : UserManager<Usuario>
     {
@@ -30,7 +30,7 @@ namespace GestaoPedidos.Web.Infraestrutura
 
         /// <summary>
         /// Fabrica chamada pelo OWIN uma vez por requisicao.
-        /// A assinatura e exigida por app.CreatePerOwinContext (Startup.Auth.cs).
+        /// A assinatura é exigida por app.CreatePerOwinContext (Startup.Auth.cs).
         /// </summary>
         public static GerenciadorDeUsuarios Criar(
             IdentityFactoryOptions<GerenciadorDeUsuarios> opcoes, IOwinContext contexto)
@@ -41,22 +41,22 @@ namespace GestaoPedidos.Web.Infraestrutura
             // === VALIDACAO DO NOME DE USUARIO ===
             gerenciador.UserValidator = new UserValidator<Usuario>(gerenciador)
             {
-                AllowOnlyAlphanumericUserNames = false, // o UserName aqui e o e-mail
+                AllowOnlyAlphanumericUserNames = false, // o UserName aqui é o e-mail
                 RequireUniqueEmail = true               // dois cadastros, dois e-mails
             };
 
             // === POLITICA DE SENHA ===
             //
             // Estes numeros seguem a recomendacao pratica atual: o que mais
-            // importa e o COMPRIMENTO. Uma senha longa e simples ("cavalobateria
-            // grampo correto") e muito mais forte que uma curta cheia de simbolos
+            // importa é o COMPRIMENTO. Uma senha longa e simples ("cavalobateria
+            // grampo correto") é muito mais forte que uma curta cheia de simbolos
             // ("P@ss1!"), porque a quantidade de tentativas cresce
             // exponencialmente com o tamanho.
             //
-            // Exigir simbolo e comum em politicas corporativas, mas na pratica
+            // Exigir simbolo é comum em politicas corporativas, mas na pratica
             // empurra o usuario para padroes previsiveis (trocar a por @, pôr "!"
             // no fim). Mantemos aqui porque muitos ambientes exigem, mas o
-            // RequiredLength e a defesa que realmente conta.
+            // RequiredLength é a defesa que realmente conta.
             gerenciador.PasswordValidator = new PasswordValidator
             {
                 RequiredLength = 8,
@@ -86,7 +86,7 @@ namespace GestaoPedidos.Web.Infraestrutura
             // registrado, conclui que nao ha segundo fator aplicavel - fazendo o
             // login direto mesmo com TwoFactorEnabled marcado no banco.
             //
-            // E uma falha SILENCIOSA: a tela mostra o 2FA ativado, o banco
+            // É uma falha SILENCIOSA: a tela mostra o 2FA ativado, o banco
             // concorda, e mesmo assim a senha sozinha entra. Veja a explicacao
             // completa em Infraestrutura/ProvedorDeSegundoFator.cs.
             gerenciador.RegisterTwoFactorProvider("Codigo por e-mail", new ProvedorDeSegundoFator());
@@ -94,7 +94,7 @@ namespace GestaoPedidos.Web.Infraestrutura
             // Provedor de tokens para o link de REDEFINICAO DE SENHA. Os tokens
             // sao assinados e tem validade propria (TokenLifespan, abaixo).
             //
-            // NOTA: isto e diferente do nosso codigo numerico, usado no 2FA E na
+            // NOTA: isto é diferente do nosso codigo numerico, usado no 2FA E na
             // confirmacao de e-mail. Aqui sao tokens longos, enviados em LINK;
             // la sao 6 digitos, digitados pelo usuario. Veja
             // Domain/Seguranca/CodigoDeVerificacao.cs.
@@ -115,12 +115,12 @@ namespace GestaoPedidos.Web.Infraestrutura
 
     /// <summary>
     /// Cuida do processo de LOGIN: validar credenciais, aplicar lockout, decidir
-    /// se o segundo fator e necessario e emitir o cookie.
+    /// se o segundo fator é necessario e emitir o cookie.
     ///
     /// === AUTENTICACAO x AUTORIZACAO (a confusao mais comum) ===
     ///
-    ///   AUTENTICACAO = "quem e voce?"     -> e o que esta classe faz.
-    ///   AUTORIZACAO  = "o que voce pode?" -> e o [Authorize] nos Controllers.
+    ///   AUTENTICACAO = "quem é voce?"     -> é o que esta classe faz.
+    ///   AUTORIZACAO  = "o que voce pode?" -> é o [Authorize] nos Controllers.
     ///
     /// Estar autenticado NAO significa poder tudo. Um Vendedor autenticado nao
     /// acessa a area /Admin. Sao perguntas diferentes, respondidas em lugares

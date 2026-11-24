@@ -10,14 +10,14 @@ namespace GestaoPedidos.Infrastructure.Dados
     /// <summary>
     /// Implementacao de IUnidadeDeTrabalho sobre o DbContext do EF6.
     ///
-    /// Repare como ela e FINA: o DbContext ja e um Unit Of Work, entao aqui nao
+    /// Repare como ela é FINA: o DbContext ja é um Unit Of Work, entao aqui nao
     /// reinventamos nada. O valor desta classe esta em duas coisas:
     ///
     ///   1. permitir que a camada Application confirme as alteracoes sem
     ///      referenciar o EntityFramework;
     ///   2. TRADUZIR as excecoes do EF em excecoes do nosso dominio.
     ///
-    /// O item 2 e o que realmente justifica o arquivo. Sem ele, um
+    /// O item 2 é o que realmente justifica o arquivo. Sem ele, um
     /// DbUpdateConcurrencyException subiria ate o Controller e, para trata-lo, a
     /// camada Web precisaria referenciar o EF6 - e as camadas virariam enfeite.
     /// </summary>
@@ -45,14 +45,14 @@ namespace GestaoPedidos.Infrastructure.Dados
             }
             catch (DbEntityValidationException excecao)
             {
-                // Esta excecao e MUITO comum e a mensagem padrao dela e inutil:
+                // Esta excecao é MUITO comum e a mensagem padrao dela é inutil:
                 // "Validation failed for one or more entities", sem dizer QUAL
                 // campo de QUAL entidade falhou. Muita gente perde horas por causa
                 // disso. Aqui abrimos os detalhes e montamos uma mensagem util.
                 //
                 // Na pratica, cair aqui quase sempre significa que uma regra do
                 // MAPEAMENTO foi violada (texto maior que o HasMaxLength, campo
-                // IsRequired nulo). E um erro de programacao, nao do usuario -
+                // IsRequired nulo). É um erro de programacao, nao do usuario -
                 // por isso NAO viramos ExcecaoDeDominio: queremos 500 e log.
                 var detalhes = excecao.EntityValidationErrors
                     .SelectMany(e => e.ValidationErrors)
@@ -73,7 +73,7 @@ namespace GestaoPedidos.Infrastructure.Dados
         ///
         /// Por isso NAO ha um catch aqui: deixamos a excecao subir de proposito.
         /// Um "catch (Exception) { }" engoliria o erro e o commit nunca aconteceria,
-        /// deixando quem chamou achando que gravou. Esse e o exemplo classico de
+        /// deixando quem chamou achando que gravou. Esse é o exemplo classico de
         /// como esconder uma excecao transforma um erro visivel em um bug invisivel.
         /// </summary>
         public void ExecutarEmTransacao(Action acao)

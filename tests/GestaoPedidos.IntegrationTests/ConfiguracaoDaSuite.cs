@@ -10,12 +10,12 @@ namespace GestaoPedidos.IntegrationTests
     ///
     /// === POR QUE ESTA EM UMA CLASSE PROPRIA? ===
     /// Porque o MSTest so reconhece [AssemblyInitialize] dentro de uma classe
-    /// marcada com [TestClass]. A classe base dos testes e abstrata e nao leva
+    /// marcada com [TestClass]. A classe base dos testes é abstrata e nao leva
     /// esse atributo, entao o metodo la seria IGNORADO SILENCIOSAMENTE.
     ///
-    /// O sintoma dessa armadilha e confuso: todos os testes falham com erros de
+    /// O sintoma dessa armadilha é confuso: todos os testes falham com erros de
     /// banco inexistente, e nada indica que a preparacao nao rodou. Vale
-    /// conhecer - e o tipo de detalhe que consome uma tarde.
+    /// conhecer - é o tipo de detalhe que consome uma tarde.
     ///
     /// === POR QUE CRIAR O BANCO AQUI E NAO EM CADA TESTE? ===
     /// Porque CREATE DATABASE nao pode acontecer dentro de uma transacao, e cada
@@ -33,7 +33,7 @@ namespace GestaoPedidos.IntegrationTests
             //
             // Na primeira execucao isso cria o banco inteiro e roda o seed, o que
             // leva alguns segundos. Nas execucoes seguintes nao ha nada a fazer e
-            // a chamada e praticamente instantanea.
+            // a chamada é praticamente instantanea.
             Database.SetInitializer(new MigrateDatabaseToLatestVersion<BancoDeDados, Configuration>());
 
             using (var banco = new BancoDeDados())

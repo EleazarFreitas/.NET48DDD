@@ -19,7 +19,7 @@ namespace GestaoPedidos.Application.Produtos
 
         /// <summary>
         /// Nulo quando o usuario nao enviou imagem nova. Nesse caso a imagem
-        /// existente e mantida - um erro comum de CRUD e apagar a imagem antiga
+        /// existente é mantida - um erro comum de CRUD é apagar a imagem antiga
         /// so porque o campo de upload veio vazio no POST de edicao.
         /// </summary>
         public ArquivoParaUpload Imagem { get; set; }
@@ -42,7 +42,7 @@ namespace GestaoPedidos.Application.Produtos
 
         /// <summary>
         /// Regra de EXIBICAO (nao de negocio): destacar estoque baixo na tela.
-        /// Ela esta no DTO, e nao na entidade, porque e uma decisao visual. Se um
+        /// Ela esta no DTO, e nao na entidade, porque é uma decisao visual. Se um
         /// dia "estoque baixo" disparar reposicao automatica, ai vira regra de
         /// negocio e MUDA DE LUGAR para dentro do Produto.
         /// </summary>
@@ -162,7 +162,7 @@ namespace GestaoPedidos.Application.Produtos
                                         dados.QuantidadeEmEstoque);
 
             // O upload acontece ANTES do Salvar. Se o arquivo for recusado (tipo
-            // invalido, tamanho excedido), a excecao interrompe tudo e nada e
+            // invalido, tamanho excedido), a excecao interrompe tudo e nada é
             // gravado - nao fica produto sem imagem por engano.
             if (dados.Imagem != null)
                 produto.DefinirImagem(_arquivos.Salvar(dados.Imagem, PastaDeImagens));
@@ -171,9 +171,9 @@ namespace GestaoPedidos.Application.Produtos
 
             // Dois SaveChanges em UMA transacao, pelo mesmo motivo do Cliente: a
             // auditoria precisa do Id, que so existe depois do INSERT. Produto
-            // define preco e estoque - "quem criou este produto, e quando" e
+            // define preco e estoque - "quem criou este produto, e quando" é
             // uma pergunta que a trilha precisa responder sempre, entao o
-            // "cadastro gravado sem auditoria" nao e um risco aceitavel aqui
+            // "cadastro gravado sem auditoria" nao é um risco aceitavel aqui
             // (compare com CategoriaAppServico.Criar, que abre mao disso de
             // forma deliberada e explica por que).
             _unidadeDeTrabalho.ExecutarEmTransacao(() =>
@@ -206,7 +206,7 @@ namespace GestaoPedidos.Application.Produtos
             // usuario nao mexeu nela. Por isso comparamos antes de agir: sem
             // esta comparacao, toda edicao de preco geraria uma linha de
             // auditoria dizendo que o estoque mudou de 10 para 10 - e uma trilha
-            // cheia de ruido e uma trilha que ninguem le.
+            // cheia de ruido é uma trilha que ninguem le.
             var estoqueAnterior = produto.QuantidadeEmEstoque;
 
             if (dados.QuantidadeEmEstoque != estoqueAnterior)
@@ -214,7 +214,7 @@ namespace GestaoPedidos.Application.Produtos
                 produto.AjustarEstoque(dados.QuantidadeEmEstoque);
 
                 // Auditoria PROPRIA, separada do "produto alterado". Mexer em
-                // estoque e a operacao que mais se investiga depois - ela
+                // estoque é a operacao que mais se investiga depois - ela
                 // precisa ter os dois numeros, e nao so a data.
                 _auditoria.Registrar(AcaoAuditada.Alteracao, "Produto", produto.Id.ToString(),
                     string.Format("Estoque do produto '{0}' ajustado de {1} para {2}.",
@@ -227,7 +227,7 @@ namespace GestaoPedidos.Application.Produtos
 
                 produto.DefinirImagem(_arquivos.Salvar(dados.Imagem, PastaDeImagens));
 
-                // A imagem antiga so e apagada DEPOIS que a nova foi gravada com
+                // A imagem antiga so é apagada DEPOIS que a nova foi gravada com
                 // sucesso. Na ordem inversa, uma falha no upload deixaria o produto
                 // sem imagem nenhuma - um dado perdido para sempre.
                 if (!string.IsNullOrEmpty(imagemAnterior))
@@ -256,10 +256,10 @@ namespace GestaoPedidos.Application.Produtos
             var produto = ObterOuFalhar(id);
             produto.Reativar();
 
-            // Reativar e tao auditavel quanto inativar: voltar um produto ao
+            // Reativar é tao auditavel quanto inativar: voltar um produto ao
             // catalogo muda o que o sistema oferece para venda. A versao
             // anterior deste metodo nao registrava nada - a trilha mostrava
-            // produtos sendo inativados e nunca voltando, o que e pior do que
+            // produtos sendo inativados e nunca voltando, o que é pior do que
             // nao ter trilha, porque parece completa.
             _auditoria.Registrar(AcaoAuditada.Reativacao, "Produto", produto.Id.ToString(),
                 string.Format("Produto '{0}' reativado.", produto.Nome));

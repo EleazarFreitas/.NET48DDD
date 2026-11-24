@@ -61,27 +61,27 @@ namespace GestaoPedidos.Infrastructure.Dados.Mapeamentos
             // O EF6 nao consegue preencher um campo privado (_itens) nem uma
             // IReadOnlyList: ele exige uma ICollection publica para materializar a
             // lista vinda do banco. (Mapeamento por campo so existe no EF Core, e
-            // este projeto e propositalmente EF6.)
+            // este projeto é propositalmente EF6.)
             //
             // A alternativa seria expor "public List<ItemDoPedido> Itens { get; set; }"
             // e deixar qualquer Controller dar .Add() por fora, furando as regras do
             // agregado. Preferimos concentrar o remendo em UMA propriedade bem
             // documentada a desmontar a encapsulacao do agregado inteiro.
             //
-            // Ignore: "Itens" e uma projecao somente-leitura, nao uma coluna nem
+            // Ignore: "Itens" é uma projecao somente-leitura, nao uma coluna nem
             // uma navegacao real. Sem esta linha o EF6 tentaria mapea-la e falharia.
             Ignore(p => p.Itens);
 
             HasMany(p => p.ItensParaPersistencia)
                 .WithRequired()
                 .HasForeignKey(i => i.PedidoId)
-                // AQUI o cascade e o comportamento CORRETO: um item nao existe sem
-                // o seu pedido. Apagou o pedido, os itens vao junto. Essa e a marca
+                // AQUI o cascade é o comportamento CORRETO: um item nao existe sem
+                // o seu pedido. Apagou o pedido, os itens vao junto. Essa é a marca
                 // de um agregado - as partes internas compartilham o ciclo de vida
                 // da raiz.
                 .WillCascadeOnDelete(true);
 
-            // 1-para-1 por chave compartilhada: a PK de Pagamentos E o PedidoId.
+            // 1-para-1 por chave compartilhada: a PK de Pagamentos É o PedidoId.
             // Assim o BANCO garante que nao existam dois pagamentos para o mesmo
             // pedido. Veja o comentario em Domain/Pedidos/Pagamento.cs.
             HasOptional(p => p.Pagamento)
@@ -109,14 +109,14 @@ namespace GestaoPedidos.Infrastructure.Dados.Mapeamentos
             Property(i => i.ProdutoId)
                 .HasColumnAnnotation("Index", IndiceDeBanco.Criar("IX_ItensDePedido_ProdutoId"));
 
-            // Nao existe FK de ItemDoPedido para Produto, e isso e proposital.
+            // Nao existe FK de ItemDoPedido para Produto, e isso é proposital.
             // O item guarda uma COPIA de nome e preco justamente para nao depender
             // do cadastro atual do produto. Uma FK impediria excluir do catalogo um
             // produto que ja foi vendido, e o item guarda o ProdutoId apenas como
             // referencia informativa (usada na reposicao de estoque).
             //
-            // Repare que NAO existe coluna "Subtotal": ele e calculado
-            // (preco x quantidade). Valor derivado que vira coluna e valor que um
+            // Repare que NAO existe coluna "Subtotal": ele é calculado
+            // (preco x quantidade). Valor derivado que vira coluna é valor que um
             // dia fica dessincronizado.
         }
     }
@@ -128,8 +128,8 @@ namespace GestaoPedidos.Infrastructure.Dados.Mapeamentos
             ToTable("Pagamentos");
             HasKey(p => p.PedidoId);
 
-            // A PK e a FK ao mesmo tempo. DatabaseGeneratedOption.None porque o
-            // valor vem do pedido - nao e um identity gerado pelo SQL Server.
+            // A PK é a FK ao mesmo tempo. DatabaseGeneratedOption.None porque o
+            // valor vem do pedido - nao é um identity gerado pelo SQL Server.
             Property(p => p.PedidoId).HasDatabaseGeneratedOption(
                 System.ComponentModel.DataAnnotations.Schema.DatabaseGeneratedOption.None);
 

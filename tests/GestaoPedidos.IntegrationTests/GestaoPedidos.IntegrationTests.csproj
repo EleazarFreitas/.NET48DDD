@@ -12,7 +12,7 @@
   rollback de transacao, path traversal no disco, assinatura do token
   anti-forgery).
 
-  ProjectTypeGuids contem o GUID de projeto de teste ({3AC096D0-...}), que e o
+  ProjectTypeGuids contem o GUID de projeto de teste ({3AC096D0-...}), que é o
   que faz o Visual Studio reconhecer a montagem como suite de testes.
 
   Referencia Domain, Application, Infrastructure E Web. A referencia a Web
@@ -172,11 +172,11 @@
 
       POR QUE SO O PROJETO DE INTEGRACAO REFERENCIA A WEB?
       Porque testar o filtro anti-forgery exige infraestrutura de verdade: um
-      HttpContext e a machine key que assina o token. Isso e exatamente a
+      HttpContext e a machine key que assina o token. Isso é exatamente a
       definicao de teste de integracao neste projeto.
 
       O projeto de UNIDADE continua sem conhecer Web, EF6 ou System.Web - e
-      essa propriedade (rodar em milissegundos, sem nada instalado) e um dos
+      essa propriedade (rodar em milissegundos, sem nada instalado) é um dos
       pontos didaticos do curso. Veja docs/docs.md secao 23.
     -->
     <ProjectReference Include="..\..\src\GestaoPedidos.Web\GestaoPedidos.Web.csproj">

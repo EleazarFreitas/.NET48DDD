@@ -9,12 +9,12 @@ namespace GestaoPedidos.Web.Infraestrutura
     /// Implementacao web de IUsuarioAtual: le quem esta logado a partir do
     /// HttpContext da requisicao.
     ///
-    /// Esta classe e a FRONTEIRA entre o ASP.NET e a camada Application. Ela e o
+    /// Esta classe é a FRONTEIRA entre o ASP.NET e a camada Application. Ela é o
     /// unico lugar do sistema (fora dos Controllers) que toca em HttpContext.
-    /// Graças a ela, os casos de uso podem perguntar "quem e o usuario?" sem
+    /// Graças a ela, os casos de uso podem perguntar "quem é o usuario?" sem
     /// depender de web - e continuam testaveis.
     ///
-    /// Repare que o HttpContextBase e recebido pelo CONSTRUTOR, e nao lido de
+    /// Repare que o HttpContextBase é recebido pelo CONSTRUTOR, e nao lido de
     /// HttpContext.Current dentro dos metodos. A diferenca importa: com
     /// HttpContext.Current, escrever um teste para esta classe seria praticamente
     /// impossivel; recebendo por parametro, basta passar um dublê.
@@ -55,7 +55,7 @@ namespace GestaoPedidos.Web.Infraestrutura
             {
                 if (!EstaAutenticado) return null;
 
-                // Name e o UserName do Identity, que neste sistema E o e-mail.
+                // Name é o UserName do Identity, que neste sistema É o e-mail.
                 return LerClaim(ClaimTypes.Name) ?? _contexto.User.Identity.Name;
             }
         }
@@ -68,8 +68,8 @@ namespace GestaoPedidos.Web.Infraestrutura
         /// mostra o IP do PROXY, nao o do usuario - e toda a auditoria ficaria com
         /// o mesmo IP. Nesse cenario, le-se o cabecalho X-Forwarded-For.
         ///
-        /// Nao lemos X-Forwarded-For aqui de proposito: esse cabecalho e enviado
-        /// pelo CLIENTE e pode ser forjado. So e confiavel quando um proxy que
+        /// Nao lemos X-Forwarded-For aqui de proposito: esse cabecalho é enviado
+        /// pelo CLIENTE e pode ser forjado. So é confiavel quando um proxy que
         /// VOCE controla o reescreve. Confiar nele sem proxy proprio significa
         /// deixar qualquer um escolher o IP que aparece na sua auditoria.
         /// </summary>

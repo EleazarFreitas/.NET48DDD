@@ -14,7 +14,7 @@ namespace GestaoPedidos.Domain.Produtos
         /// <summary>
         /// Lista usada para preencher o &lt;select&gt; do cadastro de produto.
         ///
-        /// Nao ha paginacao aqui de proposito: a quantidade de categorias e
+        /// Nao ha paginacao aqui de proposito: a quantidade de categorias é
         /// pequena e limitada por natureza. Paginar um combo de 15 itens seria
         /// complexidade sem beneficio. Se um dia houver 5.000 categorias, a tela
         /// vira um autocomplete - e ai este metodo muda junto.

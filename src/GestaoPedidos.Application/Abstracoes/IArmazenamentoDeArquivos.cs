@@ -6,10 +6,10 @@ namespace GestaoPedidos.Application.Abstracoes
     /// <summary>
     /// Arquivo recebido em um upload.
     ///
-    /// Note que NAO e o HttpPostedFileBase do ASP.NET. Se fosse, a camada
+    /// Note que NAO é o HttpPostedFileBase do ASP.NET. Se fosse, a camada
     /// Application passaria a depender de System.Web e ficaria impossivel de
     /// testar fora de uma requisicao HTTP. O Controller converte o tipo da Web
-    /// para este tipo neutro na fronteira - essa e a funcao de uma fronteira.
+    /// para este tipo neutro na fronteira - essa é a funcao de uma fronteira.
     /// </summary>
     public class ArquivoParaUpload
     {
@@ -24,9 +24,9 @@ namespace GestaoPedidos.Application.Abstracoes
     /// navegador.
     ///
     /// O TipoDeConteudo vem de CA, e nao do que o navegador informou no upload:
-    /// o cabecalho Content-Type enviado pelo cliente e dado do usuario e pode
+    /// o cabecalho Content-Type enviado pelo cliente é dado do usuario e pode
     /// mentir. Deduzir a partir da extensao - que por sua vez ja passou pela
-    /// lista de permissao e pela conferencia de magic bytes na gravacao - e o
+    /// lista de permissao e pela conferencia de magic bytes na gravacao - é o
     /// unico caminho em que confiamos.
     /// </summary>
     public class ArquivoArmazenado
@@ -56,7 +56,7 @@ namespace GestaoPedidos.Application.Abstracoes
     {
         /// <summary>
         /// Salva o arquivo e devolve o NOME gerado (nunca o caminho completo).
-        /// Lanca ExcecaoDeDominio quando o arquivo e recusado por regra de seguranca.
+        /// Lanca ExcecaoDeDominio quando o arquivo é recusado por regra de seguranca.
         /// </summary>
         string Salvar(ArquivoParaUpload arquivo, string pasta);
 
@@ -65,7 +65,7 @@ namespace GestaoPedidos.Application.Abstracoes
         /// <summary>
         /// URL para exibir o arquivo em uma tag img DENTRO DO SISTEMA.
         ///
-        /// Ela passa por ArquivosController, que exige sessao (a checagem e feita
+        /// Ela passa por ArquivosController, que exige sessao (a checagem é feita
         /// dentro da action, nao com [Authorize] na classe) - ou seja, so
         /// funciona para quem esta logado. Para e-mail e consumidores externos,
         /// use ObterUrlAssinada.
@@ -77,15 +77,15 @@ namespace GestaoPedidos.Application.Abstracoes
         ///
         /// === POR QUE ISTO EXISTE ===
         /// As imagens ficam em App_Data e so sao servidas por um Controller que
-        /// exige sessao. Isso protege dado pessoal (um avatar e dado pessoal),
+        /// exige sessao. Isso protege dado pessoal (um avatar é dado pessoal),
         /// mas impede usar a imagem em um e-mail: o cliente de e-mail nao tem
         /// cookie de sessao, e a imagem chega quebrada.
         ///
         /// A resposta preguicosa seria tirar a exigencia de sessao e abrir a
-        /// pasta inteira. Esta e a resposta certa: um link que prova, sozinho, que o
+        /// pasta inteira. Esta é a resposta certa: um link que prova, sozinho, que o
         /// servidor o autorizou - para UM arquivo e por POUCO tempo.
         ///
-        /// Como e feito (HMAC sobre pasta+nome+validade) e quais sao os limites
+        /// Como é feito (HMAC sobre pasta+nome+validade) e quais sao os limites
         /// do mecanismo estao em Domain/Seguranca/AssinaturaDeLinkTemporario.cs.
         /// </summary>
         string ObterUrlAssinada(string nomeDoArquivo, string pasta, TimeSpan validade);
@@ -106,12 +106,12 @@ namespace GestaoPedidos.Application.Abstracoes
         /// Porque os arquivos ficam em App_Data, que o ASP.NET bloqueia para
         /// acesso HTTP direto - de proposito, para ninguem baixar o banco de
         /// dados nem arquivos internos. Entao alguem precisa LER o arquivo e
-        /// devolver o conteudo: e o ArquivosController, e este e o metodo que
+        /// devolver o conteudo: é o ArquivosController, e este é o metodo que
         /// ele usa.
         ///
         /// O metodo devolve null (em vez de lancar) quando o arquivo nao existe,
-        /// porque "nao existe" e uma resposta normal para quem serve arquivo:
-        /// vira 404. Excecao fica para o que e anormal - nome invalido, extensao
+        /// porque "nao existe" é uma resposta normal para quem serve arquivo:
+        /// vira 404. Excecao fica para o que é anormal - nome invalido, extensao
         /// fora da lista, caminho tentando escapar da pasta.
         ///
         /// >>> QUEM CHAMA NAO PRECISA (E NAO DEVE) VALIDAR O NOME. <<<
@@ -120,7 +120,7 @@ namespace GestaoPedidos.Application.Abstracoes
         /// verifica o caminho resolvido. Colocar essa validacao tambem no
         /// Controller espalharia a regra - e um dia as duas copias divergiriam.
         ///
-        /// O chamador e responsavel por fechar o Stream devolvido.
+        /// O chamador é responsavel por fechar o Stream devolvido.
         /// </summary>
         ArquivoArmazenado Abrir(string nomeDoArquivo, string pasta);
     }

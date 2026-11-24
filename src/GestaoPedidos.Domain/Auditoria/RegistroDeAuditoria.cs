@@ -20,7 +20,7 @@ namespace GestaoPedidos.Domain.Auditoria
     /// <summary>
     /// Trilha de AUDITORIA DE NEGOCIO: "quem fez o que, com qual registro, quando".
     ///
-    /// LOG TECNICO NAO E AUDITORIA - essa distincao confunde muita gente:
+    /// LOG TECNICO NAO É AUDITORIA - essa distincao confunde muita gente:
     ///
     ///   LOG TECNICO (Serilog, arquivo .txt)     AUDITORIA (esta tabela)
     ///   ------------------------------------    -------------------------------
@@ -30,11 +30,11 @@ namespace GestaoPedidos.Domain.Auditoria
     ///   Sem garantia transacional               Grava na MESMA transacao do fato
     ///   Texto livre                             Estruturado e consultavel
     ///
-    /// O ponto do "mesma transacao" e o que mais importa: se a alteracao do cliente
+    /// O ponto do "mesma transacao" é o que mais importa: se a alteracao do cliente
     /// for desfeita por um erro, o registro de auditoria tem que ser desfeito junto.
     /// Um log em arquivo nao daria essa garantia e a trilha mentiria.
     ///
-    /// Por isso a auditoria e uma ENTIDADE, gravada pelo mesmo SaveChanges.
+    /// Por isso a auditoria é uma ENTIDADE, gravada pelo mesmo SaveChanges.
     /// Veja Application/Auditoria/AuditoriaServico.cs.
     /// </summary>
     public class RegistroDeAuditoria : Entidade
@@ -47,7 +47,7 @@ namespace GestaoPedidos.Domain.Auditoria
         /// <summary>
         /// Guardamos tambem o e-mail, duplicando o dado de proposito: se o usuario
         /// for excluido amanha, a trilha ainda precisa dizer QUEM fez a acao.
-        /// Auditoria e historica - ela nao pode depender de um JOIN que pode sumir.
+        /// Auditoria é historica - ela nao pode depender de um JOIN que pode sumir.
         /// </summary>
         public string UsuarioEmail { get; private set; }
 
@@ -62,7 +62,7 @@ namespace GestaoPedidos.Domain.Auditoria
         /// Descricao legivel do que mudou.
         ///
         /// CUIDADO: nunca coloque aqui senha, token, codigo 2FA ou dado sensivel.
-        /// Auditoria e lida por mais gente que o log tecnico, e fica guardada por
+        /// Auditoria é lida por mais gente que o log tecnico, e fica guardada por
         /// muito mais tempo.
         /// </summary>
         public string Detalhes { get; private set; }

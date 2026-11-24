@@ -26,7 +26,7 @@ namespace GestaoPedidos.Web.Controllers
     ///   - calcular valores de negocio;
     ///   - enviar e-mail, gravar arquivo, chamar servico externo.
     ///
-    /// Se voce precisar de qualquer um desses, o lugar e o Application Service.
+    /// Se voce precisar de qualquer um desses, o lugar é o Application Service.
     ///
     /// === COMO SABER SE O CONTROLLER ESTA "GORDO"? ===
     /// Se uma action passa de ~15 linhas, ou se voce precisou de um "if" que fala
@@ -53,7 +53,7 @@ namespace GestaoPedidos.Web.Controllers
         ///   - o Controller passaria a depender da Infrastructure;
         ///   - testar seria impossivel sem um banco de verdade.
         ///
-        /// Quem entrega a implementacao e o Autofac
+        /// Quem entrega a implementacao é o Autofac
         /// (App_Start/ConfiguracaoDeDependencias.cs).
         /// </summary>
         public ClientesController(IClienteAppServico clientes)
@@ -70,17 +70,17 @@ namespace GestaoPedidos.Web.Controllers
         ///
         /// O valor padrao "pagina = 1" cobre o primeiro acesso, sem query string.
         ///
-        /// === "tamanho" VEM DA URL. ISSO E SEGURO? ===
+        /// === "tamanho" VEM DA URL. ISSO É SEGURO? ===
         ///
-        /// E, por causa de Paginacao.NormalizarTamanhoEscolhido: ele so aceita
+        /// É, por causa de Paginacao.NormalizarTamanhoEscolhido: ele so aceita
         /// 10, 25 ou 50 e devolve o padrao para qualquer outro valor. Um
         /// "?tamanho=999999" nao vira SELECT de um milhao de linhas - vira uma
         /// pagina de 25, sem erro e sem drama.
         ///
         /// O raciocinio que importa aqui: o problema nunca foi "o usuario
-        /// escolher quantos itens ver" - isso e uma funcionalidade legitima. O
-        /// problema e aceitar um NUMERO ARBITRARIO vindo de fora. Lista fechada
-        /// resolve os dois: o usuario escolhe, e o que ele escolhe e sempre um
+        /// escolher quantos itens ver" - isso é uma funcionalidade legitima. O
+        /// problema é aceitar um NUMERO ARBITRARIO vindo de fora. Lista fechada
+        /// resolve os dois: o usuario escolhe, e o que ele escolhe é sempre um
         /// dos valores que voce testou.
         /// </summary>
         public ActionResult Index(string termoDeBusca, string cidade, bool? apenasAtivos,
@@ -108,7 +108,7 @@ namespace GestaoPedidos.Web.Controllers
         /// GET /Clientes/Detalhes/5
         ///
         /// O "int id" vem do SEGMENTO da rota ({controller}/{action}/{id}), nao
-        /// da query string. Quem define isso e RouteConfig.cs.
+        /// da query string. Quem define isso é RouteConfig.cs.
         /// </summary>
         public ActionResult Detalhes(int id)
         {
@@ -134,38 +134,38 @@ namespace GestaoPedidos.Web.Controllers
         ///
         /// === PADRAO PRG (POST / REDIRECT / GET) ===
         /// Repare que, no sucesso, NAO devolvemos uma View: fazemos
-        /// RedirectToAction. Isso e o padrao PRG e resolve um problema real:
+        /// RedirectToAction. Isso é o padrao PRG e resolve um problema real:
         ///
         /// Sem ele, depois de salvar o usuario fica em uma URL de POST. Se ele
         /// apertar F5, o navegador pergunta "deseja reenviar o formulario?" e,
-        /// se confirmar, O CLIENTE E CADASTRADO DE NOVO. O mesmo acontece ao
+        /// se confirmar, O CLIENTE É CADASTRADO DE NOVO. O mesmo acontece ao
         /// clicar em "voltar".
         ///
-        /// Com o redirect, a pagina final e um GET comum: F5 apenas recarrega a
+        /// Com o redirect, a pagina final é um GET comum: F5 apenas recarrega a
         /// listagem, sem duplicar nada.
         ///
         /// REGRA: toda action de POST que altera dados termina em RedirectToAction
         /// no caminho de sucesso.
         /// </summary>
         [HttpPost]
-        // O token anti-forgery e exigido GLOBALMENTE (veja App_Start/FilterConfig.cs),
-        // entao nao e preciso repetir [ValidateAntiForgeryToken] em cada POST -
+        // O token anti-forgery é exigido GLOBALMENTE (veja App_Start/FilterConfig.cs),
+        // entao nao é preciso repetir [ValidateAntiForgeryToken] em cada POST -
         // e nao ha risco de alguem esquecer.
         public ActionResult Novo(ClienteFormViewModel modelo)
         {
             // === ModelState: a validacao das DataAnnotations do ViewModel ===
             //
             // Ele diz se os campos obrigatorios vieram, se o tamanho bate, se o
-            // e-mail tem formato de e-mail. NAO valida regra de negocio - isso e
+            // e-mail tem formato de e-mail. NAO valida regra de negocio - isso é
             // do dominio.
             //
-            // >>> ESQUECER ESTE "if" E UM DOS BUGS MAIS COMUNS DO MVC. <<<
+            // >>> ESQUECER ESTE "if" É UM DOS BUGS MAIS COMUNS DO MVC. <<<
             // Sem ele, a action segue com dados invalidos, o dominio lanca
             // excecao e o usuario recebe uma tela de erro em vez de um campo
             // marcado em vermelho.
             if (!ModelState.IsValid)
                 // Devolvemos a MESMA View com o modelo preenchido, para o usuario
-                // nao perder o que digitou. Devolver uma View vazia aqui e uma
+                // nao perder o que digitou. Devolver uma View vazia aqui é uma
                 // crueldade comum em formularios grandes.
                 return View("Formulario", modelo);
 
@@ -194,8 +194,8 @@ namespace GestaoPedidos.Web.Controllers
             {
                 // Garantimos o Id vindo da ROTA, e nao do formulario.
                 //
-                // Por que isso importa? Porque o Id do formulario e um campo
-                // escondido e campo escondido e controlado pelo usuario. Sem esta
+                // Por que isso importa? Porque o Id do formulario é um campo
+                // escondido e campo escondido é controlado pelo usuario. Sem esta
                 // linha, alguem poderia abrir a edicao do cliente 5 e enviar
                 // Id=9 no corpo, alterando outro registro.
                 modelo.Id = id;
@@ -247,12 +247,12 @@ namespace GestaoPedidos.Web.Controllers
         /// pedidos (chamada por AJAX, veja Scripts/app/pedidos.js).
         ///
         /// === JsonRequestBehavior.AllowGet - ENTENDA ANTES DE USAR ===
-        /// Por padrao o MVC RECUSA devolver JSON em um GET. O motivo historico e
+        /// Por padrao o MVC RECUSA devolver JSON em um GET. O motivo historico é
         /// um ataque chamado JSON hijacking, em que outro site incluia a URL com
         /// <script src="..."> e lia os dados.
         ///
         /// Navegadores modernos ja nao permitem isso, e aqui os dados sao apenas
-        /// id e nome de clientes para um usuario JA AUTENTICADO. Por isso e
+        /// id e nome de clientes para um usuario JA AUTENTICADO. Por isso é
         /// aceitavel.
         ///
         /// NUNCA use AllowGet para devolver dado sensivel (documento, dados

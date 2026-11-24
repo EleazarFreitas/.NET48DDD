@@ -63,8 +63,8 @@ namespace GestaoPedidos.Web.Controllers
 
         public ActionResult AcessoNegado()
         {
-            // 403 = "eu sei quem voce e, mas voce nao pode".
-            // Diferente de 401 = "nao sei quem voce e, faca login".
+            // 403 = "eu sei quem voce é, mas voce nao pode".
+            // Diferente de 401 = "nao sei quem voce é, faca login".
             Response.StatusCode = 403;
             Response.TrySkipIisCustomErrors = true;
             return View();

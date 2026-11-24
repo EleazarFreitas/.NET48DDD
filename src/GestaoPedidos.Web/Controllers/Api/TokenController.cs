@@ -38,7 +38,7 @@ namespace GestaoPedidos.Web.Controllers.Api
     /// ============================================================================
     ///
     /// Este projeto usa OS DOIS mecanismos, cada um onde faz sentido. Entender
-    /// POR QUE e mais importante do que decorar como implementar.
+    /// POR QUE é mais importante do que decorar como implementar.
     ///
     /// ┌──────────────────┬─────────────────────────┬──────────────────────────┐
     /// │                  │ COOKIE (nossas telas)   │ JWT (nossa API)          │
@@ -54,7 +54,7 @@ namespace GestaoPedidos.Web.Controllers.Api
     /// └──────────────────┴─────────────────────────┴──────────────────────────┘
     ///
     /// === O ERRO MAIS COMUM DE QUEM ESTA COMECANDO ===
-    /// Trocar o cookie por JWT em uma aplicacao MVC tradicional "porque JWT e
+    /// Trocar o cookie por JWT em uma aplicacao MVC tradicional "porque JWT é
     /// moderno". Isso PIORA o sistema:
     ///
     ///   - o token precisa ser guardado no navegador. Em localStorage? Qualquer
@@ -68,16 +68,16 @@ namespace GestaoPedidos.Web.Controllers.Api
     ///
     /// === POR QUE ESTE ENDPOINT DISPENSA ANTI-FORGERY? ===
     /// Porque CSRF explora credenciais enviadas AUTOMATICAMENTE pelo navegador.
-    /// Um JWT no header Authorization nunca e automatico: o atacante teria que
+    /// Um JWT no header Authorization nunca é automatico: o atacante teria que
     /// conhecer o token, e se ele ja tem o token, nao precisa de CSRF.
     ///
     /// ============================================================================
-    /// === COMO O 2FA FUNCIONA AQUI - E POR QUE NAO E IGUAL AO DAS TELAS ===
+    /// === COMO O 2FA FUNCIONA AQUI - E POR QUE NAO É IGUAL AO DAS TELAS ===
     /// ============================================================================
     ///
-    /// A REGRA DO SISTEMA E UMA SO: se o usuario ligou o segundo fator, a senha
+    /// A REGRA DO SISTEMA É UMA SO: se o usuario ligou o segundo fator, a senha
     /// sozinha NAO da acesso - por nenhuma porta. O que muda entre a web e a API
-    /// e apenas como o estado intermediario e carregado.
+    /// é apenas como o estado intermediario é carregado.
     ///
     ///   NAS TELAS (cookie):  senha certa -> cookie TEMPORARIO de 2FA (10 min)
     ///                        -> tela do codigo -> cookie de sessao definitivo.
@@ -92,23 +92,23 @@ namespace GestaoPedidos.Web.Controllers.Api
     ///        -> 200 { access_token }
     ///
     /// === POR QUE A SEGUNDA CHAMADA REPETE E-MAIL E SENHA? ===
-    /// Porque a API e SEM ESTADO. Se ela aceitasse "codigo" sozinho, quem
+    /// Porque a API é SEM ESTADO. Se ela aceitasse "codigo" sozinho, quem
     /// interceptasse um codigo de 6 digitos entraria sem saber a senha - o
     /// segundo fator viraria o UNICO fator. Repetir a senha garante que os dois
     /// fatores sao apresentados juntos.
     ///
-    /// Esse e o mesmo motivo pelo qual as telas usam um cookie temporario
+    /// Esse é o mesmo motivo pelo qual as telas usam um cookie temporario
     /// ASSINADO em vez de passar o id do usuario na URL.
     ///
     /// === POR QUE REAPROVEITAMOS O CODIGO DAS TELAS? ===
-    /// Porque a regra de negocio e a mesma, e ela mora no dominio
+    /// Porque a regra de negocio é a mesma, e ela mora no dominio
     /// (Domain/Seguranca/CodigoDeVerificacao.cs): hash HMAC, expiracao de 5
     /// minutos, 5 tentativas, uso unico, invalidacao do anterior e limite de
     /// envios. Escrever um segundo mecanismo "para a API" significaria duplicar
     /// seis regras de seguranca - e a copia divergiria na primeira manutencao.
     ///
-    /// >>> ESTE E O PONTO DA ARQUITETURA EM CAMADAS. <<<
-    /// O dominio nao sabe o que e cookie nem o que e JWT, entao serve aos dois.
+    /// >>> ESTE É O PONTO DA ARQUITETURA EM CAMADAS. <<<
+    /// O dominio nao sabe o que é cookie nem o que é JWT, entao serve aos dois.
     /// </summary>
     [RoutePrefix("api/token")]
     public class TokenController : ApiController
@@ -157,7 +157,7 @@ namespace GestaoPedidos.Web.Controllers.Api
         {
             // ModelState tambem existe na Web API. Sem esta verificacao, um corpo
             // vazio produziria NullReferenceException e um 500 - quando o certo
-            // e um 400 dizendo que a requisicao do cliente estava errada.
+            // é um 400 dizendo que a requisicao do cliente estava errada.
             if (!ModelState.IsValid) return BadRequest(ModelState);
 
             var usuario = await Usuarios.FindByNameAsync(pedido.Email);
@@ -198,7 +198,7 @@ namespace GestaoPedidos.Web.Controllers.Api
             // Senha correta: o contador de falhas volta a zero AGORA, antes do
             // segundo fator.
             //
-            // O momento importa, e a referencia e o fluxo das telas: o
+            // O momento importa, e a referencia é o fluxo das telas: o
             // PasswordSignInAsync do Identity zera o contador assim que a senha
             // confere, ANTES de decidir sobre o 2FA. Se aqui zerassemos so
             // depois do codigo, quem errasse a senha 4 vezes e depois acertasse
@@ -237,12 +237,12 @@ namespace GestaoPedidos.Web.Controllers.Api
             var token = _gerador.Gerar(usuario.Id, usuario.Email, roles);
 
             // O log registra QUE um token foi emitido e para quem - jamais o
-            // token em si. Um log com tokens e um log que da acesso ao sistema.
+            // token em si. Um log com tokens é um log que da acesso ao sistema.
             _log.Seguranca("Token de API emitido. UsuarioId={UsuarioId}", usuario.Id);
 
             return Ok(new
             {
-                // Nomes em snake_case seguindo a convencao OAuth 2.0, que e o que
+                // Nomes em snake_case seguindo a convencao OAuth 2.0, que é o que
                 // bibliotecas cliente esperam encontrar.
                 access_token = token.Token,
                 token_type = "Bearer",
@@ -273,7 +273,7 @@ namespace GestaoPedidos.Web.Controllers.Api
                 // isso so ajudaria quem esta abusando.
                 //
                 // 429 Too Many Requests. O enum HttpStatusCode do .NET Framework
-                // 4.8 nao tem esse valor (ele e mais antigo que a RFC 6585), por
+                // 4.8 nao tem esse valor (ele é mais antigo que a RFC 6585), por
                 // isso o cast explicito - e nao porque "429 nao existe".
                 if (!enviou)
                     return Content((HttpStatusCode)429,
@@ -314,20 +314,20 @@ namespace GestaoPedidos.Web.Controllers.Api
         /// <summary>
         /// Recusa generica de credenciais.
         ///
-        /// A mensagem e sempre a mesma para "e-mail nao existe", "senha errada" e
+        /// A mensagem é sempre a mesma para "e-mail nao existe", "senha errada" e
         /// "conta bloqueada". Diferenciar permitiria a um atacante descobrir
         /// quais e-mails tem conta (enumeracao de usuarios) e quais contas ele ja
-        /// conseguiu bloquear. E o mesmo cuidado da tela de login.
+        /// conseguiu bloquear. É o mesmo cuidado da tela de login.
         ///
-        /// No LOG interno registramos o e-mail - ele e a nossa trilha de
+        /// No LOG interno registramos o e-mail - ele é a nossa trilha de
         /// investigacao, nao a resposta ao cliente. Mas jamais a senha.
         /// </summary>
         private IHttpActionResult RecusarPorCredenciais(string email)
         {
             _log.Seguranca("Falha ao emitir token de API. Email={Email}", email);
 
-            // 401 e a resposta certa: "nao sei quem voce e".
-            // (403 seria "sei quem voce e, mas voce nao pode".)
+            // 401 é a resposta certa: "nao sei quem voce é".
+            // (403 seria "sei quem voce é, mas voce nao pode".)
             return Content(HttpStatusCode.Unauthorized, new { erro = "Credenciais invalidas." });
         }
     }

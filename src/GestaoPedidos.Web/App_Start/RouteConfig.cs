@@ -6,7 +6,7 @@ namespace GestaoPedidos.Web
     /// <summary>
     /// ROTEAMENTO: como uma URL vira uma chamada de metodo em um Controller.
     ///
-    /// Este e o PRIMEIRO passo do fluxo de uma requisicao:
+    /// Este é o PRIMEIRO passo do fluxo de uma requisicao:
     ///
     ///     /Clientes/Detalhes/5
     ///        |        |       |
@@ -16,7 +16,7 @@ namespace GestaoPedidos.Web
     ///
     /// A convencao "{controller}/{action}/{id}" cobre praticamente tudo neste
     /// projeto. Nao criamos rotas customizadas porque nao ha necessidade - e
-    /// rota customizada e uma fonte classica de confusao ("por que essa URL cai
+    /// rota customizada é uma fonte classica de confusao ("por que essa URL cai
     /// no controller errado?").
     ///
     /// A ORDEM IMPORTA: o ASP.NET testa as rotas de cima para baixo e usa a
@@ -35,9 +35,9 @@ namespace GestaoPedidos.Web
             // tentaria achar um "WebResourceController" e devolveria 404.
             //
             // O que esta linha NAO faz: proteger /Web.config ou /Global.asax.
-            // Quem recusa servir esses arquivos e o HttpForbiddenHandler que o
+            // Quem recusa servir esses arquivos é o HttpForbiddenHandler que o
             // ASP.NET ja registra para .config, .asax, .cs, .csproj etc. - e
-            // para App_Data, que e o motivo de os uploads morarem la (veja
+            // para App_Data, que é o motivo de os uploads morarem la (veja
             // ArquivosController).
             rotas.IgnoreRoute("{resource}.axd/{*pathInfo}");
 
@@ -63,8 +63,8 @@ namespace GestaoPedidos.Web
             // === A RESTRICAO DE PASTA ===
             // A constraint barra "/arquivos/qualquer-outra-coisa/x.jpg" antes
             // mesmo de chegar ao Controller. Ela NAO substitui a validacao do
-            // ArquivosController: e a primeira de duas barreiras, e a que
-            // realmente vale e a de la, porque continua existindo se alguem
+            // ArquivosController: é a primeira de duas barreiras, e a que
+            // realmente vale é a de la, porque continua existindo se alguem
             // mexer nesta rota no futuro.
             //
             // === "MAS A URL TERMINA EM .jpg - O IIS NAO VAI INTERCEPTAR?" ===

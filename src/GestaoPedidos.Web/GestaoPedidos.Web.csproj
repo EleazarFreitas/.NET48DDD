@@ -2,11 +2,11 @@
 <!--
   PROJETO WEB - a camada de apresentacao.
 
-  E o unico projeto executavel da solucao: ele referencia os outros tres e e
-  onde a aplicacao e "montada" (veja App_Start/ConfiguracaoDeDependencias.cs).
+  É o unico projeto executavel da solucao: ele referencia os outros tres e é
+  onde a aplicacao é "montada" (veja App_Start/ConfiguracaoDeDependencias.cs).
 
   Repare no ProjectTypeGuids abaixo: o primeiro GUID marca o projeto como
-  "Aplicacao Web ASP.NET". E ele que faz o Visual Studio oferecer F5 com IIS
+  "Aplicacao Web ASP.NET". É ele que faz o Visual Studio oferecer F5 com IIS
   Express, depuracao de Views e o menu de publicacao.
 -->
 <Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
@@ -42,13 +42,13 @@
 
       SslPort ja ESTEVE FALTANDO deste arquivo - e a propria frase "estava
       faltando" ficou aqui por um bom tempo com o elemento ainda ausente.
-      Comentario que descreve uma correcao nao e a correcao: confira o
-      bloco WebProjectProperties no fim do arquivo. E o valor que o Visual
+      Comentario que descreve uma correcao nao é a correcao: confira o
+      bloco WebProjectProperties no fim do arquivo. É o valor que o Visual
       Studio le para gerar o binding HTTPS no applicationhost.config
       (em .vs\GestaoPedidos\config\). Sem ele o VS improvisou e gerou DOIS
       bindings na mesma porta 44380 - um http e um https.
 
-      Uma porta TCP e HTTP ou HTTPS, nunca as duas: o http.sys registra o
+      Uma porta TCP é HTTP ou HTTPS, nunca as duas: o http.sys registra o
       primeiro binding e ignora o segundo. O IIS Express passou a servir HTTP
       puro na 44380, o F5 abria https://localhost:44380 e o navegador dava
       ERR_SSL_PROTOCOL_ERROR - erro de PROTOCOLO, nao de certificado.
@@ -70,7 +70,7 @@
     COMANDO ela vem vazia, e sem este bloco o build falha com MSB4226.
 
     Por isso o fallback abaixo: ele procura os targets dentro da instalacao do
-    Visual Studio. E exatamente o bloco que os templates oficiais de projeto Web
+    Visual Studio. É exatamente o bloco que os templates oficiais de projeto Web
     trazem - mantemos aqui pelo mesmo motivo.
   -->
   <PropertyGroup>

@@ -7,28 +7,28 @@ namespace GestaoPedidos.Domain.Clientes
     /// Contrato de persistencia do agregado Cliente.
     ///
     /// POR QUE A INTERFACE FICA NO DOMAIN E A IMPLEMENTACAO NA INFRASTRUCTURE?
-    /// Esse e o ponto mais importante de arquitetura do projeto inteiro.
+    /// Esse é o ponto mais importante de arquitetura do projeto inteiro.
     ///
     /// O dominio precisa DIZER o que precisa ("me devolva o cliente 10"), mas nao
-    /// pode SABER como isso e feito (EF6? Dapper? arquivo? API?). Se a interface
+    /// pode SABER como isso é feito (EF6? Dapper? arquivo? API?). Se a interface
     /// morasse na Infrastructure, o Domain teria que referenciar a Infrastructure
     /// e a seta de dependencia apontaria para o lado errado:
     ///
     ///     ERRADO:  Domain ---> Infrastructure  (dominio amarrado ao EF6)
     ///     CERTO:   Domain <--- Infrastructure  (EF6 implementa o contrato do dominio)
     ///
-    /// Isso se chama Inversao de Dependencia, e o beneficio e concreto:
+    /// Isso se chama Inversao de Dependencia, e o beneficio é concreto:
     /// nos testes de unidade trocamos o repositorio por um dublê em memoria e
     /// testamos a regra de negocio sem banco nenhum.
     /// Veja tests/GestaoPedidos.UnitTests/Aplicacao/ClienteAppServicoTestes.cs
     /// (o duble em memoria esta em tests/GestaoPedidos.UnitTests/Dubles/Dubles.cs).
     ///
     /// NOTE O QUE ESTE CONTRATO **NAO** TEM:
-    /// nao existe Salvar()/SaveChanges() aqui. Gravar e responsabilidade da
+    /// nao existe Salvar()/SaveChanges() aqui. Gravar é responsabilidade da
     /// Unidade de Trabalho (IUnidadeDeTrabalho), porque um caso de uso pode alterar
     /// varios agregados e precisa gravar tudo em UMA transacao.
     ///
-    /// E TAMBEM NAO E UM "REPOSITORIO GENERICO" IRepositorio&lt;T&gt;:
+    /// E TAMBEM NAO É UM "REPOSITORIO GENERICO" IRepositorio&lt;T&gt;:
     /// um repositorio generico com Get/Add/Update/Delete/Query nao passa de um
     /// DbSet com outro nome - ele nao esconde nada, nao expressa o negocio e ainda
     /// tenta parecer arquitetura. Aqui cada metodo existe porque um caso de uso
@@ -49,7 +49,7 @@ namespace GestaoPedidos.Domain.Clientes
         ///         var c = _clientes.ObterPorId(pedido.ClienteId);   // 1 SELECT por linha
         ///
         /// Com 100 pedidos na pagina, sao 100 idas ao banco para preencher uma
-        /// coluna. Com este metodo, e 1 SELECT com WHERE Id IN (...).
+        /// coluna. Com este metodo, é 1 SELECT com WHERE Id IN (...).
         ///
         /// Veja Application/Pedidos/PedidoAppServico.cs (Listar).
         /// </summary>
@@ -59,7 +59,7 @@ namespace GestaoPedidos.Domain.Clientes
         /// Usado para garantir a invariante "nao existem dois clientes com o mesmo
         /// CPF/CNPJ". O parametro idParaIgnorar existe por causa da EDICAO: ao
         /// editar o cliente 5, encontrar o proprio cliente 5 com aquele documento
-        /// nao e duplicidade. Esquecer esse detalhe e um bug classico de CRUD.
+        /// nao é duplicidade. Esquecer esse detalhe é um bug classico de CRUD.
         /// </summary>
         bool ExisteComDocumento(string numeroDoDocumento, int? idParaIgnorar = null);
 
@@ -73,7 +73,7 @@ namespace GestaoPedidos.Domain.Clientes
         /// === POR QUE OS FILTROS SAO PARAMETROS, E NAO UM OBJETO DE FILTRO? ===
         /// Porque FiltroDeClientes mora na camada Application, e o Domain nao
         /// pode enxergar a Application (a seta aponta ao contrario). Quando a
-        /// lista de parametros crescer a ponto de incomodar, o caminho e um
+        /// lista de parametros crescer a ponto de incomodar, o caminho é um
         /// objeto de criterios DENTRO do proprio Domain - nao importar o da
         /// Application.
         /// </summary>
@@ -101,7 +101,7 @@ namespace GestaoPedidos.Domain.Clientes
         /// que nao faz nada.
         ///
         /// NAO EXISTE Remover(cliente): o cliente aparece em pedidos historicos,
-        /// entao ele e INATIVADO (Cliente.Inativar), nunca apagado. A FK de
+        /// entao ele é INATIVADO (Cliente.Inativar), nunca apagado. A FK de
         /// Pedidos -> Clientes recusaria o DELETE de qualquer forma. Um contrato
         /// que oferece uma operacao impossivel so serve para alguem tentar.
         /// </summary>

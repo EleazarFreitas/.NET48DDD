@@ -8,8 +8,8 @@
     // e o erro que aparece ("Unexpected { after @ character") aponta para uma
     // linha diferente da causa, o que torna o diagnostico penoso.
     //
-    // Preparar os dados no cabecalho e mais robusto e deixa o markup limpo:
-    // a View passa a so DESENHAR, que e o papel dela.
+    // Preparar os dados no cabecalho é mais robusto e deixa o markup limpo:
+    // a View passa a so DESENHAR, que é o papel dela.
     ViewBag.PaginaAtual = Model.PaginaAtual;
     ViewBag.TotalDePaginas = Model.TotalDePaginas;
     ViewBag.TotalDeItens = Model.TotalDeItens;
@@ -82,7 +82,7 @@ else
 
                     @* Excluir so aparece para Administrador - e o Controller
                        tambem exige a role. A View esconde por conveniencia;
-                       quem protege de verdade e o [Authorize(Roles=...)]. *@
+                       quem protege de verdade é o [Authorize(Roles=...)]. *@
                     @if (User.IsInRole("Administrador"))
                     {
                         using (Html.BeginForm("Excluir", "Categorias",

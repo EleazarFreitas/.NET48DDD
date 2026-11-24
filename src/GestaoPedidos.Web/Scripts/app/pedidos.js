@@ -17,7 +17,7 @@
            v
         lista de sugestoes na tela
 
-    Note que o endpoint chamado e o MESMO Application Service usado pelas telas.
+    Note que o endpoint chamado é o MESMO Application Service usado pelas telas.
     Nao existe uma "consulta paralela" so para o AJAX - seria mais um lugar para
     a regra divergir.
 
@@ -25,7 +25,7 @@
     Nao valida nada, nao calcula nada, nao decide nada. Ele so pede dados e
     desenha o resultado. Toda decisao esta no servidor.
 
-    === ONDE ELE E USADO ===
+    === ONDE ELE É USADO ===
     Em Views/Pedidos/Novo.cshtml, no campo de escolha do cliente. Ele substituiu
     um <select> que carregava no maximo 100 clientes - com 101 cadastrados, o
     centesimo primeiro sumia da tela sem nenhum aviso.
@@ -122,8 +122,8 @@
                 // seja, foi digitado por alguem. Inserindo como HTML, um nome
                 // como <img src=x onerror=alert(1)> executaria script na tela.
                 //
-                // Isso e XSS, e o Razor protege automaticamente nas Views - mas
-                // no JavaScript a responsabilidade e sua. .text() escapa; .html() nao.
+                // Isso é XSS, e o Razor protege automaticamente nas Views - mas
+                // no JavaScript a responsabilidade é sua. .text() escapa; .html() nao.
                 var linha = $('<div class="item"></div>')
                     .text(item.texto + ' - ' + item.documento)
                     .on('click', function () {

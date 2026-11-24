@@ -21,7 +21,7 @@ namespace GestaoPedidos.Web.Infraestrutura
     /// fator e faz o login DIRETO - mesmo com a coluna TwoFactorEnabled marcada
     /// no banco.
     ///
-    /// >>> Esse e um comportamento silencioso e perigoso: voce ativa o 2FA na
+    /// >>> Esse é um comportamento silencioso e perigoso: voce ativa o 2FA na
     /// >>> tela, o banco registra, e o login continua passando so com a senha.
     /// >>> Nada falha, nada avisa. Se voce nao testar o fluxo completo, vai
     /// >>> acreditar que o sistema esta protegido quando nao esta.
@@ -49,7 +49,7 @@ namespace GestaoPedidos.Web.Infraestrutura
         /// <summary>
         /// A UNICA pergunta que este provedor realmente responde.
         ///
-        /// Exigir EmailConfirmed e essencial: o codigo e enviado por e-mail, entao
+        /// Exigir EmailConfirmed é essencial: o codigo é enviado por e-mail, entao
         /// permitir 2FA para um endereco nao confirmado poderia trancar o usuario
         /// para fora da propria conta (ou mandar o codigo para o e-mail errado).
         ///
@@ -57,8 +57,8 @@ namespace GestaoPedidos.Web.Infraestrutura
         /// Se o usuario marcar "2FA" no perfil mas NAO tiver confirmado o e-mail,
         /// este metodo devolve false, o Identity conclui que nao ha segundo fator
         /// aplicavel e o login passa so com a senha. A tela continua mostrando o
-        /// 2FA ligado. E o mesmo tipo de falha silenciosa descrita acima, so que
-        /// por outro caminho - e e o motivo de a tela de perfil exibir o estado da
+        /// 2FA ligado. É o mesmo tipo de falha silenciosa descrita acima, so que
+        /// por outro caminho - e é o motivo de a tela de perfil exibir o estado da
         /// confirmacao de e-mail ao lado da opcao de 2FA.
         /// </summary>
         public Task<bool> IsValidProviderForUserAsync(UserManager<Usuario, string> gerenciador, Usuario usuario)
@@ -67,7 +67,7 @@ namespace GestaoPedidos.Web.Infraestrutura
         }
 
         /// <summary>
-        /// Nao utilizado: quem gera e envia o codigo e o ServicoDeCodigoDeVerificacao,
+        /// Nao utilizado: quem gera e envia o codigo é o ServicoDeCodigoDeVerificacao,
         /// chamado explicitamente por ContaController.EnviarCodigo.
         /// </summary>
         public Task<string> GenerateAsync(string proposito, UserManager<Usuario, string> gerenciador, Usuario usuario)
@@ -81,7 +81,7 @@ namespace GestaoPedidos.Web.Infraestrutura
         /// A validacao verdadeira acontece em ContaController.VerificarCodigo, que
         /// chama o dominio. Se este metodo aceitasse algum valor, existiria um
         /// segundo caminho de validacao - sem expiracao, sem limite de tentativas
-        /// e sem uso unico. Em seguranca, um caminho alternativo nao vigiado e
+        /// e sem uso unico. Em seguranca, um caminho alternativo nao vigiado é
         /// exatamente por onde o problema entra.
         /// </summary>
         public Task<bool> ValidateAsync(string proposito, string token,
@@ -90,7 +90,7 @@ namespace GestaoPedidos.Web.Infraestrutura
             return Task.FromResult(false);
         }
 
-        /// <summary>Nao utilizado: o e-mail e enviado junto com a geracao do codigo.</summary>
+        /// <summary>Nao utilizado: o e-mail é enviado junto com a geracao do codigo.</summary>
         public Task NotifyAsync(string token, UserManager<Usuario, string> gerenciador, Usuario usuario)
         {
             return Task.FromResult(0);

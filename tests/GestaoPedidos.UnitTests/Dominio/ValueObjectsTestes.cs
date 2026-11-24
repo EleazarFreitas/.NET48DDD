@@ -21,7 +21,7 @@ namespace GestaoPedidos.UnitTests.Dominio
             var semMascara = Documento.De("52998224725");
 
             // Value Objects sao comparados pelo CONTEUDO, entao os dois sao iguais.
-            // Isso tambem prova que guardamos apenas os digitos: a mascara e
+            // Isso tambem prova que guardamos apenas os digitos: a mascara é
             // problema de apresentacao, nao de dominio.
             Assert.AreEqual(comMascara, semMascara);
             Assert.AreEqual("52998224725", comMascara.Numero);
@@ -48,7 +48,7 @@ namespace GestaoPedidos.UnitTests.Dominio
         public void Recusa_cpf_com_todos_os_digitos_iguais()
         {
             // "111.111.111-11" PASSA no calculo dos digitos verificadores, mas
-            // nao e um CPF real. Se este teste falhar, alguem removeu a
+            // nao é um CPF real. Se este teste falhar, alguem removeu a
             // verificacao de digitos repetidos - e o sistema passaria a aceitar
             // documentos obviamente falsos.
             Assert.ThrowsException<ExcecaoDeDominio>(() => Documento.De("11111111111"));
@@ -116,7 +116,7 @@ namespace GestaoPedidos.UnitTests.Dominio
         {
             // 2,345 -> 2,35 (e nao 2,34).
             //
-            // O padrao do .NET e "banker's rounding", que arredondaria para 2,34
+            // O padrao do .NET é "banker's rounding", que arredondaria para 2,34
             // e surpreenderia o usuario. Este teste existe para garantir que
             // ninguem troque MidpointRounding.AwayFromZero por descuido - o tipo
             // de mudanca que passa despercebida e gera divergencia de centavos.
@@ -138,7 +138,7 @@ namespace GestaoPedidos.UnitTests.Dominio
         [TestMethod]
         public void Subtracao_que_resultaria_em_negativo_e_recusada()
         {
-            // Proposital: um desconto maior que o total e erro de regra, e nao um
+            // Proposital: um desconto maior que o total é erro de regra, e nao um
             // total negativo que deveria seguir viagem silenciosamente.
             Assert.ThrowsException<ExcecaoDeDominio>(
                 () => Dinheiro.De(10m).Subtrair(Dinheiro.De(20m)));

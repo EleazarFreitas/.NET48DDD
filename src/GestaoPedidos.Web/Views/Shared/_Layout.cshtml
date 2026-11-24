@@ -1,17 +1,17 @@
 @*
     LAYOUT PRINCIPAL - o "molde" de todas as telas.
 
-    Toda View que nao diga o contrario e renderizada DENTRO deste arquivo, no
+    Toda View que nao diga o contrario é renderizada DENTRO deste arquivo, no
     ponto onde esta @RenderBody(). Por isso o menu, o rodape e os alertas sao
     escritos UMA vez aqui, e nao repetidos em 40 telas.
 
-    Quem define que este e o layout padrao e Views/_ViewStart.cshtml.
+    Quem define que este é o layout padrao é Views/_ViewStart.cshtml.
 
     === O QUE VOCE PRECISA SABER SOBRE RAZOR ===
       @variavel          -> imprime o valor JA ESCAPADO (protege contra XSS)
       @Html.Raw(x)       -> imprime SEM escapar. PERIGOSO - veja o aviso abaixo.
       @{ ... }           -> bloco de codigo C#
-      @RenderBody()      -> onde a View filha e inserida
+      @RenderBody()      -> onde a View filha é inserida
       @RenderSection()   -> ponto de extensao opcional (ex.: scripts da pagina)
 *@
 <!DOCTYPE html>
@@ -43,14 +43,14 @@
                     @*
                         AUTORIZACAO NA VIEW: o menu Admin so aparece para quem tem a role.
 
-                        >>> ATENCAO: ISTO NAO E SEGURANCA. <<<
+                        >>> ATENCAO: ISTO NAO É SEGURANCA. <<<
                         Esconder o link so melhora a experiencia - evita mostrar uma
                         opcao que resultaria em "acesso negado". Qualquer pessoa pode
                         digitar /Admin/Usuarios na barra de enderecos.
-                        Quem REALMENTE protege e o [Authorize(Roles = "Administrador")]
+                        Quem REALMENTE protege é o [Authorize(Roles = "Administrador")]
                         em ControllerAdministrativoBase.
 
-                        Regra: autorizacao na View e cosmetica; no Controller e seguranca.
+                        Regra: autorizacao na View é cosmetica; no Controller é seguranca.
                         Nunca dependa apenas do primeiro.
                     *@
                     @if (User.IsInRole("Administrador"))
@@ -76,7 +76,7 @@
                             <li><hr class="dropdown-divider" /></li>
                             <li>
                                 @*
-                                    Logout e um FORMULARIO POST, nao um link.
+                                    Logout é um FORMULARIO POST, nao um link.
                                     Com link (GET), outro site poderia deslogar o usuario
                                     com uma simples tag <img>. Veja ContaController.Sair.
                                 *@

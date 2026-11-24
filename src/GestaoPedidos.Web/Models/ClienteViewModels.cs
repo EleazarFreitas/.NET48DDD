@@ -44,7 +44,7 @@ namespace GestaoPedidos.Web.Models
         [Required(ErrorMessage = "Informe o e-mail.")]
         // [EmailAddress] gera a validacao no navegador (experiencia melhor).
         // Ele NAO substitui o Value Object Email do dominio: a validacao do lado
-        // do cliente e conveniencia e pode ser burlada com qualquer ferramenta
+        // do cliente é conveniencia e pode ser burlada com qualquer ferramenta
         // de requisicao. A garantia real esta no dominio.
         [EmailAddress(ErrorMessage = "Informe um e-mail valido.")]
         [StringLength(160)]
@@ -192,12 +192,12 @@ namespace GestaoPedidos.Web.Models
         /// Porque montar a query string a mao no Razor
         /// ("?termoDeBusca=@Model.TermoDeBusca&cidade=...") esquece um
         /// parametro toda vez que alguem cria um filtro novo - e o esquecimento
-        /// e silencioso: a tela continua funcionando, so que trocar de pagina
+        /// é silencioso: a tela continua funcionando, so que trocar de pagina
         /// perde o filtro. Com um metodo so, o filtro novo entra em um lugar e
         /// passa a valer na paginacao inteira.
         ///
         /// Filtro vazio nao entra no dicionario, para a URL nao encher de
-        /// "&cidade=&apenasAtivos=" - URL suja e dificil de ler quando voce
+        /// "&cidade=&apenasAtivos=" - URL suja é dificil de ler quando voce
         /// precisa depurar exatamente o que a tela pediu.
         /// </summary>
         public Dictionary<string, object> ValoresDeRota()

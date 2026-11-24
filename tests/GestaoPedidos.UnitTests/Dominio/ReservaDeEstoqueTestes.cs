@@ -13,11 +13,11 @@ namespace GestaoPedidos.UnitTests.Dominio
     ///
     /// >>> REPARE: NAO HA UM UNICO MOCK NESTA CLASSE. <<<
     ///
-    /// E possivel porque ReservaDeEstoque nao depende de repositorio nenhum -
-    /// ela recebe os produtos JA CARREGADOS. Quem busca no banco e a camada de
-    /// aplicacao; quem decide e o dominio.
+    /// É possivel porque ReservaDeEstoque nao depende de repositorio nenhum -
+    /// ela recebe os produtos JA CARREGADOS. Quem busca no banco é a camada de
+    /// aplicacao; quem decide é o dominio.
     ///
-    /// Essa separacao e o que torna a regra mais critica do sistema (baixa de
+    /// Essa separacao é o que torna a regra mais critica do sistema (baixa de
     /// estoque) testavel em milissegundos, sem banco e sem configuracao.
     /// Se o servico recebesse IProdutoRepositorio, cada teste aqui comecaria com
     /// 5 linhas de mock - e o teste passaria a depender de COMO buscamos, e nao
@@ -63,7 +63,7 @@ namespace GestaoPedidos.UnitTests.Dominio
 
             // A mensagem precisa dizer QUAL produto faltou e QUANTO ha disponivel.
             // Um "estoque insuficiente" generico obriga o usuario a descobrir
-            // sozinho qual dos 20 itens do pedido e o problema.
+            // sozinho qual dos 20 itens do pedido é o problema.
             StringAssert.Contains(excecao.Message, "Notebook");
             StringAssert.Contains(excecao.Message, "2");
         }
@@ -130,7 +130,7 @@ namespace GestaoPedidos.UnitTests.Dominio
             var pedido = CriarPedidoCom();
             pedido.AdicionarItem(produto, 1);
 
-            // O produto e inativado DEPOIS de entrar no pedido (situacao real:
+            // O produto é inativado DEPOIS de entrar no pedido (situacao real:
             // o item foi adicionado ao carrinho e o catalogo mudou em seguida).
             produto.Inativar();
 
